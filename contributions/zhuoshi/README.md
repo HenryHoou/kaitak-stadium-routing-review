@@ -13,7 +13,7 @@ The team's original M1–M5 prototype is available at [commit f748130](https://g
 
 ## Install and open the dashboard
 
-Tested with Python 3.13.9 and Node 24.14. The roadway and building inputs, third-party seat geometry and the 60-minute recording are supplied separately in the team data asset **course-data.zip**. Extract its contents here before building the dashboard. Its three top-level paths are `data/`, `recordings/` and `m5_dashboard/`. File sizes and SHA-256 hashes are in the data manifest. The west-half live testbed uses the M1 assets already in the repository.
+Tested with Python 3.13.9 and Node 24.14. The roadway and building inputs, third-party seat geometry and the 60-minute recording are supplied separately in the team data asset [**course-data.zip**](https://github.com/zhuoshi52-bit/kaitak-stadium-twin/releases/download/zhuoshi-course-v1/course-data.zip). Extract its contents here before building the dashboard. Its three top-level paths are `data/`, `recordings/` and `m5_dashboard/`. File sizes and SHA-256 hashes are in the data manifest. The west-half live testbed uses the M1 assets already in the repository.
 
 ~~~powershell
 python -m venv .venv
@@ -50,7 +50,7 @@ For the north-stage CPU experiment, build the graph once after extracting the da
 - **Full precinct.** At 60 minutes, 20,100 spectators had reached a transport destination, 24,900 were still active, and all 45,000 had started. Five active people had stayed at the same position for the last five minutes. The maximum occupancy was two active spectators per 0.6 m cell and height band. The run took 197.62 seconds with the graph already built. The 90% arrival time and clearance time were not observed.
 - **Assisted movement.** Stand spectators use their prepared local walking distance and release into available concourse space. Pitch and downstream walkers use individual motion. After a two-minute wait, an agent may be repositioned along connected walking surfaces onto a spot with an available onward step. There were 89,790 such events affecting 25,241 people. Of the arrivals, 4,087 had received assistance. The saved event table identifies each move. Door coverage is incomplete, with 206 source strokes lacking a supported crossing. Some station approach elevations and receiving areas are inferred. Treat this as an assisted, uncalibrated scenario.
 - **Comparison window.** The one-hour run starts from the same demand and seeds as the earlier 30-minute experiment. It is a fresh run. Its 30-minute count is 8,090, compared with 8,040 in the earlier replay. Use samples within a single recording for time comparisons.
-- **Assets and provenance.** Original and inferred geometry, model assumptions and source inventory are supplied with the dashboard assets. Share the course data separately with the group. The Git branch contains application code, the west-half prototype assets and compact experiment evidence.
+- **Assets and provenance.** Original and inferred geometry, model assumptions and source inventory are supplied with the dashboard assets. Download the matching [Blender source](https://github.com/zhuoshi52-bit/kaitak-stadium-twin/releases/download/zhuoshi-course-v1/Kai_Tak_Peak_Routes.blend) and full-venue data from the [versioned release](https://github.com/zhuoshi52-bit/kaitak-stadium-twin/releases/tag/zhuoshi-course-v1). The Git branch contains application code, the west-half prototype assets and compact experiment evidence.
 
 ## Verification
 
