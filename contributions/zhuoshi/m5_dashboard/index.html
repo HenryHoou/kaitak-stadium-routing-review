@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kai Tak Stadium · Egress Twin</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="loading"><div class="ring"></div><span id="loading-text">Loading venue model</span></div>
+
+  <header id="top">
+    <div class="brand">
+      <div class="mark"></div>
+      <div>
+        <h1>Kai Tak Main Stadium</h1>
+        <p>Concert egress twin · <span id="scope"></span></p>
+      </div>
+    </div>
+    <div id="kpis"></div>
+    <div id="status"><span class="dot"></span><span id="status-text">Connecting</span></div>
+  </header>
+
+  <aside id="left" class="panel">
+    <h2>Scenario <small>testbed input</small></h2>
+    <label id="stage-layout-label">Stage layout<select id="f-layout"></select></label>
+    <label>Simulation model
+      <select id="f-backend">
+        <option value="meso">Zone flow (mesoscopic)</option>
+        <option value="jupedsim" selected>JuPedSim (individual trajectories)</option>
+        <option value="recorded_assembly">Full venue · 60-minute recorded run</option>
+      </select>
+    </label>
+    <label>Gate closed during egress
+      <select id="f-gate"></select>
+    </label>
+    <label>Crowd compliance <output id="o-p"></output>
+      <input id="f-p" type="range" min="0.2" max="0.8" step="0.05" value="0.5" />
+    </label>
+    <label>Approval
+      <select id="f-approval">
+        <option value="manual">Duty manager approves</option>
+        <option value="auto">Batch rule approves</option>
+        <option value="none">No guidance (baseline)</option>
+      </select>
+    </label>
+    <label>Speed
+      <select id="f-speed">
+        <option value="5">5× real time</option>
+        <option value="10">10×</option>
+        <option value="20">20×</option>
+        <option value="60">60×</option>
+      </select>
+    </label>
+    <label class="check"><input id="f-drop" type="checkbox" /> Camera outage at 3:20 for 2 min (C08, C10)</label>
+    <div class="row">
+      <button id="b-start" class="primary">Start egress</button>
+      <button id="b-stop" disabled>Stop</button>
+    </div>
+    <h2>View</h2>
+    <div class="switcher" aria-label="Scene view"><button id="stadium-view" aria-pressed="true">Stadium</button><button id="path-view" aria-pressed="false">Spectator paths</button></div>
+    <div class="row wrap" id="views"></div>
+    <button id="building-open" hidden>Building circulation</button>
+    <section id="building-tools" hidden aria-label="Building circulation">
+      <label>Model version<select id="assembly-version"><option value="inferred">Inferred completion</option><option value="source">Source reconstruction</option><option value="original">Original online model</option></select></label>
+      <label>View<select id="building-angle"><option value="oblique">Stadium cutaway</option><option value="plan">Top view · north up</option></select></label>
+      <label>Floor<select id="building-level"><option value="all">All public surfaces</option>
+        <option value="L0">L0 · concert floor</option><option value="L2">L2 · main concourse</option>
+        <option value="L3">L3 · South Terrace</option><option value="L5">L5 · upper gallery</option></select></label>
+      <label hidden>Facility<select id="building-facility"></select></label>
+      <label class="check"><input type="checkbox" id="assembly-seats" checked> Original seat identities</label>
+      <label class="check"><input type="checkbox" id="assembly-annotations" checked> Source walls, door lines and fixtures</label>
+      <label class="check"><input type="checkbox" id="assembly-markers" checked> Source and interface review markers</label>
+      <label class="check"><input type="checkbox" id="assembly-approaches" checked> Complete external areas</label>
+      <div id="assembly-simulation-settings" hidden>
+        <label class="check"><input type="checkbox" id="assembly-walking-surface"> Runtime walking surfaces</label>
+        <label class="check"><input type="checkbox" id="assembly-arrival-regions" checked> Transport arrival regions</label>
+        <label>Arrival region<select id="assembly-terminal"></select></label>
+        <p id="assembly-simulation-note" class="note"></p>
+      </div>
+      <label class="check" title="Original team event rigging is retained separately. Hidden by default in the architectural cutaway."><input type="checkbox" id="assembly-rigging"> Original overhead event rigging</label>
+      <label>Find a seat<input id="assembly-seat-id" type="text" placeholder="Section-Row-Seat" aria-label="Original seat ID"></label>
+      <button id="assembly-find-seat" type="button">Locate seat</button>
+      <button id="assembly-event-floor" type="button">Concert floor</button>
+      <label>Seating entrance<select id="assembly-entrance"><option value="">Select an entrance</option></select></label>
+      <div class="button-row">
+        <button id="assembly-entrance-front" type="button">View opening</button>
+        <button id="assembly-entrance-rear" type="button">Concourse side</button>
+      </div>
+      <p id="assembly-selection" class="note" aria-live="polite">Click a seat or an amber review marker to inspect it.</p>
+      <details id="assembly-arrival" hidden>
+        <summary>Audience movement</summary>
+        <label>Simulation run<select id="arrival-replay-run"></select></label>
+        <details id="arrival-acceptance" hidden>
+          <summary>Acceptance checks</summary>
+          <ul id="arrival-acceptance-list"></ul>
+        </details>
+        <p id="arrival-operating-note" class="note"></p>
+        <div id="arrival-live-control" hidden>
+          <label class="check"><input id="arrival-live-follow" type="checkbox" checked> Show latest simulation state</label>
+          <p id="arrival-live-status" class="note" role="status"></p>
+          <p id="arrival-live-proposal" class="note"></p>
+          <div class="row"><button id="arrival-live-approve" type="button" disabled>Approve</button><button id="arrival-live-reject" type="button" disabled>Reject</button></div>
+          <label>Stadium gate<select id="arrival-live-gate"></select></label>
+          <div class="row"><button id="arrival-live-close" type="button">Close gate</button><button id="arrival-live-open" type="button">Open gate</button></div>
+          <button id="arrival-live-rerouted" type="button" disabled>Follow rerouted spectator</button>
+          <p class="note">Pink spectators have actually changed route after approval. Amber marks the selected spectator.</p>
+        </div>
+        <div class="row"><button id="arrival-replay-play" type="button">Play</button><select id="arrival-replay-speed" aria-label="Replay speed"><option value="1">1×</option><option value="5">5×</option><option value="10" selected>10×</option><option value="50">50×</option><option value="100">100×</option></select></div>
+        <label>Spectator size <input id="arrival-marker-size" type="range" min="2" max="12" value="6" step=".5"></label>
+        <input id="arrival-replay-time" type="range" min="0" max="1" value="0" step="any" aria-label="Audience replay time">
+        <p id="arrival-replay-status" class="note" role="status"></p>
+        <label>Spectator ID<input id="arrival-person" type="number" min="1" value="1"></label>
+        <div class="row"><button id="arrival-person-show" type="button">Follow from start</button><button id="arrival-person-overview" type="button">View full route</button></div>
+        <label class="check"><input id="arrival-person-follow" type="checkbox"> Follow spectator</label>
+        <label class="check"><input id="arrival-person-cut" type="checkbox" checked> Cut above followed spectator</label>
+        <button id="arrival-person-end" type="button">View destination</button>
+        <p id="arrival-person-info" class="note"></p>
+      </details>
+      <div id="row-walk-tools" hidden>
+        <label>Starting row<select id="building-row"></select></label>
+        <button id="building-walk" type="button">Walk to concourse</button>
+        <span id="building-walk-state" role="status"></span>
+        <input id="row-walk-progress" aria-label="Row to concourse progress" type="range" min="0" max="1000" value="0">
+      </div>
+      <div class="building-key" aria-label="Facility colours"><span>Lift</span><span>Escalator</span><span>Stair</span></div>
+      <p id="building-info" class="note" aria-live="polite"></p>
+      <div id="assembly-downloads" aria-label="Model downloads"></div>
+      <details class="building-references"><summary>Drawings and photographs</summary>
+        <a href="https://www.cstb.gov.hk/file_manager/en/documents/policies/s16_A_K22_17_0_gist.pdf#page=10" target="_blank" rel="noopener">Main stadium sections A–A and B–B · 2016 reference design, p. 10</a>
+        <a href="https://www.hfc.org.hk/filemanager/files/TFKT-MPSC-2015_11_11_ppt.pdf#page=9" target="_blank" rel="noopener">Main stadium floor plans and sections · 2015 concept, p. 9</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Inside_the_Kai_Tak_stadium.jpg" target="_blank" rel="noopener">Upper-stand openings · interior photograph</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Inside_the_Kai_Tak_stadium_(1).jpg" target="_blank" rel="noopener">Seating and stair detail · second interior view</a>
+        <a href="https://www.hiphing.com.hk/en/projects/details.php?id=323" target="_blank" rel="noopener">Seating bowl · Hip Hing</a>
+        <a href="https://github.com/andrewmmc/concert/blob/84e802c1ce6e480d72f7f419532b4532cc58c9c0/misc/kts/stadium_seating_plan.pdf" target="_blank" rel="noopener">Numbered aisles and seating rows · August 2024, not to scale</a>
+        <a href="https://hksevens.com/assets/uploads/uploads/images/250325-HK7s-2025-Map-one-pager.pdf" target="_blank" rel="noopener">Upper-level aisle numbers · HK7s map</a>
+        <a href="https://hksevens.com/assets/uploads/uploads/images/250312_KTS-Map-General-Ticket-app-v2.8.pdf" target="_blank" rel="noopener">Event gates · Hong Kong Sevens 2025</a>
+      </details>
+      <small>Seating-plan proportions · elevations, clear widths and lift stops are provisional.</small>
+    </section>
+    <details id="station-planner"><summary>Station walking routes</summary>
+      <label>Start inside the stadium<select id="route-origin"><option value="">At the gate</option></select></label>
+      <label>Stadium gate<select id="route-gate"></select></label>
+      <label>Station entrance<select id="route-end"><option>Kai Tak</option><option>Sung Wong Toi</option></select></label>
+      <div id="route-playback" hidden>
+        <p id="walk-phase" aria-live="polite"></p>
+        <label>Walk progress<input type="range" id="walk-distance" min="0" max="1000" value="0"></label>
+        <div class="row"><button id="walk-play">Play walk</button><button id="walk-overview">Full route</button></div>
+      </div>
+      <p id="route-info" class="note" aria-live="polite"></p>
+      <small>Map from Lands Department · © OpenStreetMap contributors</small>
+    </details>
+    <label class="check"><input id="stadium-tracks" type="checkbox" checked /> Live JuPedSim paths</label>
+    <label class="check"><input id="f-shell" type="checkbox" /> Show roof and facade</label>
+    <label class="check"><input id="f-fx" type="checkbox" checked /> Post-processing</label>
+    <div class="legend">
+      <div class="ramp"></div>
+      <div class="ticks"><span>0</span><span>1</span><span class="lim">2.2</span><span>4 p/m²</span></div>
+      <p><i class="sw dash"></i> Dashed: no camera, estimated</p>
+      <p><i class="sw grey"></i> Grey: camera data over 10 s old</p>
+      <p id="estimated-key"><i class="sw dots"></i> Dots estimated from zone counts</p>
+      <p><i class="sw board"></i> Sign: approved message; red if its gate is closed</p>
+    </div>
+  </aside>
+
+  <aside id="right" class="panel">
+    <h2>Guidance <small>M4 proposes, the duty manager decides</small></h2>
+    <div id="pending"></div>
+    <section id="track-inspector" hidden aria-label="Live spectator paths">
+      <h2>Live paths <small>JuPedSim</small></h2>
+      <div class="path-key"><span>Waiting</span><span>Original route</span><span>Followed guidance</span><span>Closure detour</span></div>
+      <p id="track-counts"></p><p id="track-person"></p>
+      <div class="row"><button id="next-guided" disabled>Locate guided spectator</button>
+      <label class="check"><input id="reroutes-only" type="checkbox" /> Reroutes only</label></div>
+    </section>
+    <h2>Log</h2>
+    <ol id="log"></ol>
+  </aside>
+
+  <section id="paths" class="panel" hidden aria-label="Spectator paths">
+    <div class="path-head"><h2>Spectator paths <small>JuPedSim</small></h2><button id="leave-paths">Back to stadium</button></div>
+    <div class="path-layout"><div class="path-map"><canvas id="map" aria-label="West stadium spectator paths"></canvas>
+    <div class="path-play"><button id="play">Pause</button><output id="time">0 s</output><input id="seek" aria-label="Simulation time" type="range" min="0" max="1" step=".1"><select id="speed" aria-label="Playback speed"><option>1</option><option selected>3</option><option>8</option></select><span>×</span></div></div>
+    <aside class="path-tools"><label>Trajectory source<select id="mode"><option value="demo">Recorded example · 384 people</option><option value="live">Current live run</option><option value="archive">Run archive · individual replay</option></select></label>
+    <label id="archive-label" hidden>Recorded run<select id="archive-run"></select></label>
+    <p id="note"></p><p id="approval"></p><button id="approve" class="approve" hidden>Approve proposal</button>
+    <h2>Inspect a spectator</h2><label>Spectator ID <input id="who" type="number" min="1" value="1"></label><button id="pick">Locate</button>
+    <p id="detail"></p><div class="row wrap"><button id="example">Replay a reroute</button><button id="zoom">Zoom in</button></div><p id="message" role="status"></p>
+    <div class="path-key"><span>Waiting</span><span>Original route</span><span>Followed guidance</span><span>Closure detour</span></div>
+    <p>Click a person to trace their path. Motion is interpolated between five-second position samples.</p></aside></div>
+  </section>
+  <footer id="bottom">
+    <section class="panel chart">
+      <div class="chart-tools"><label for="chart-mode">Chart</label><select id="chart-mode"><option value="live">Live density</option><option value="density">North stage comparison · density</option><option value="exits">North stage comparison · departures</option></select></div>
+      <div class="plot"><canvas id="chart"></canvas></div>
+      <div id="live-key" class="key"><span class="k now">Estimate (p/m²)</span><span class="k fc">2-min forecast</span><span class="k truth">Testbed truth</span><span class="k lim">Limit 2.2</span></div>
+      <div id="pair-key" hidden><div class="key"><span class="k now">No guidance</span><span class="k guided">Guidance · p = 0.5</span></div><p id="pair-note"></p></div>
+    </section>
+    <section class="panel gates">
+      <h2>Gates <small>people counted in</small></h2>
+      <div id="gates"></div>
+    </section>
+    <section class="panel eval">
+      <div class="chart-tools"><label for="evaluation-mode">Evaluation</label><select id="evaluation-mode"><option value="live">Twin vs testbed</option><option value="checks">Verification checks</option></select></div>
+      <div id="eval"></div>
+    </section>
+  </footer>
+
+  <div id="tip"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

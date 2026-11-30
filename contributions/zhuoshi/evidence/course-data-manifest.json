@@ -1,0 +1,677 @@
+{
+  "archive": "course-data.zip",
+  "bytes": 392098324,
+  "sha256": "e4d4b82408bbc544dddaeb6b5fcbae2b04b1aff821547bf90eb97b375cdbeaad",
+  "files": [
+    {
+      "path": "data/demand/prepared.sqlite",
+      "bytes": 296452096,
+      "sha256": "05b5f66bf6b6a67caaf8311abb63d9f005c30246d6488dff20b800b6c663a9f4"
+    },
+    {
+      "path": "data/model/Arrival-event-north_end-area-atlas.json",
+      "bytes": 110711473,
+      "sha256": "c482b329fc412d031a185ce1720d7d5fce6a76d505b51c61e5199971e78ab892"
+    },
+    {
+      "path": "data/model/Arrival-event-north_end-transfer-profiles.json",
+      "bytes": 1127698,
+      "sha256": "f58d2a00a03b20784cc16f94ded59c2a1a1a051ec5e48f467a9b9cbd7d7abe14"
+    },
+    {
+      "path": "data/model/Bowl-access.json",
+      "bytes": 7920393,
+      "sha256": "839971b39003816d70818d69737243e2bb55f365fa9604543c1ef9439b68ed0f"
+    },
+    {
+      "path": "data/model/Bowl-area-contacts.json",
+      "bytes": 1201031,
+      "sha256": "61d4326d0567b11fa1808cb809a2aac1b5d27855255c47dbc0e2d0ae975467f7"
+    },
+    {
+      "path": "data/model/External-assembly.json",
+      "bytes": 32186866,
+      "sha256": "caa8b8dc64b3014bf8b12681ad009a911ba188907e4b66a57393fd580bac0b08"
+    },
+    {
+      "path": "data/model/Ground-height-interpolation.json",
+      "bytes": 529,
+      "sha256": "b5d4a4f35833718d1f7f403a607655cad3d3a09cd59238c7567a2738ec60d7ba"
+    },
+    {
+      "path": "data/model/Heights.json",
+      "bytes": 9434,
+      "sha256": "b6db40550b44795ad809f5161fc0acf08483a80e783152e4384341aaff1dfafe"
+    },
+    {
+      "path": "data/model/Local-exit-domains-event-north_end.json",
+      "bytes": 87486850,
+      "sha256": "f4720b2984b682793d7a2d51b2c86c1f1d07c7995231728f74a2b1585dacb6b5"
+    },
+    {
+      "path": "data/model/Public-floor-areas.json",
+      "bytes": 2607236,
+      "sha256": "4886d1774fd7cd45eefbb1b23d3b1236ab856ffe3a01d535d336ac1efe975633"
+    },
+    {
+      "path": "data/model/Site-height-fields-constrained.json",
+      "bytes": 2174821,
+      "sha256": "892608fae9c2507f549cbf3f39c4c41424dbbfdb73d3513f6781a3cf06a35267"
+    },
+    {
+      "path": "data/model/Vertical-assembly.json",
+      "bytes": 5059327,
+      "sha256": "cf819e41bd8bd6ddd057a6886708d7b2e9c5909f8708f4991b0c66d7aaf0774e"
+    },
+    {
+      "path": "data/routes/app-3d4d8fb50b24.json",
+      "bytes": 4986,
+      "sha256": "3d4d8fb50b245d179896a60a96cbb82a0fc776cf2fa88910a9a7c64c504caee4"
+    },
+    {
+      "path": "data/routes/app-c90093166aea.json",
+      "bytes": 4582,
+      "sha256": "7487a638f0b91de91c0dcab573e47e3611e4bceb48e265bb9927b4cae2b62338"
+    },
+    {
+      "path": "data/source/Native-model.json",
+      "bytes": 7331232,
+      "sha256": "bc6a9a261c7c01e146be2598f15a55a388fab1bce36d5032b6dfbd2c37ab906f"
+    },
+    {
+      "path": "data/source/Source-interfaces.json",
+      "bytes": 1137319,
+      "sha256": "a42f27c4fd0596b0c9aa42cb90bbfba93ba81d7616782f3906529c56ae47edf2"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/All-captured-resolution-audit.json",
+      "bytes": 261049,
+      "sha256": "5c0b9bf20e2036bf60bb3c8d8b9165edf785179c606e0acb2d07417e9d8eeb5d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Annotations.json",
+      "bytes": 14268446,
+      "sha256": "e7446ee16195f6e6cbfc7c9648572bd37a63981ca1e8aa4f9ac5ee32465dc524"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Assumptions.json",
+      "bytes": 267707,
+      "sha256": "b30d0d3f6510cd55035119bc8eab746cd8884752c7d1b08be778795586ae8f1c"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Direct-pitch-evidence.json",
+      "bytes": 6850,
+      "sha256": "f50ce44ba7ae21634de4b6aacdc76fd0e66912ca3bfece0216152c38af0199d6"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Entrances.json",
+      "bytes": 7689,
+      "sha256": "0f380535661e3c825258e4ae4f804094e6f996a35f9f9c78a1874dc95a4a1959"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Event-floor-north_end.json",
+      "bytes": 11939991,
+      "sha256": "65db2d88ac58440a54564b5ef45a9548cc3786aeba0266b04504429d75d72a8c"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Event-floor-south_end.json",
+      "bytes": 11947396,
+      "sha256": "4bce224e9162024ba4f724b8d72f749b964b37babd0b93db89a70c45735128cb"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/graded-78b6917f69504252a361a622fc802e35.glb",
+      "bytes": 557996,
+      "sha256": "145e3b585371e8949f932ef35d1f17c51f5dee633370072731aa05a29ed9c2cc"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/graded-c1c13d80c61d45baaba87f51c01a094c.glb",
+      "bytes": 1210384,
+      "sha256": "ea12f5876272059606e7398c66a9ecbd802f1d4a6d14511a5820328b157d2849"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/graded-e6035108e2b84ebc89d463423e7ae7a1.glb",
+      "bytes": 430508,
+      "sha256": "1a4f808d93f741404a15918da8c5df57fc0b11c7101e236608612eed69c24482"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-17cb4cdd2aeb409d978d329a3e67464e.glb",
+      "bytes": 1932,
+      "sha256": "ca962b70d5b4d6e26c1797c41bc59a64127e02b0a00d3c9e54a46a41e4dd67e9"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-1ca33ac8f3d449f9ab8d4d50f9a4cdaa.glb",
+      "bytes": 128756,
+      "sha256": "3b2515b71c87223fa512cb1199396ad5d5d12403649e747932bbecee02f2f133"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-1d1e2d1d6407401d831602eb0339e6bb.glb",
+      "bytes": 20208,
+      "sha256": "dd6925c3e1f7e5c580ea9c2487f869d304a4785c3c5b1236d8b5ee763a1c1439"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-283e0fe7bbe54f98a516805519c77672.glb",
+      "bytes": 7504,
+      "sha256": "22384eb3e05d1f963c4816f4fac46e8752d0124aa7526f86cc568ca485de4d3a"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-2aa6b5730ba6436e8ac0fa24b8f48d78.glb",
+      "bytes": 55136,
+      "sha256": "df14ea3aba92a803f4f36ddce903a509b165fa3c7e8f7179505d2b1c0cbe3903"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-354854c90aea48ec8ba6be3f76d498af.glb",
+      "bytes": 90048,
+      "sha256": "844b2e5889ca9091b96668a0646801d9be9e8ed078b0c82c2b8a0ecfd974c718"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-36c8ecf6e56c4360825ee8cc805ecf90.glb",
+      "bytes": 172004,
+      "sha256": "38ca5c91ef11aa0c3d7f5a47259078f9633df9e0d64dc5eca2f92251fc7ec613"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-38c5de0b2d8f45c484bc69fa6fe5dd87.glb",
+      "bytes": 65760,
+      "sha256": "cd18c4852c75606c2007b4efa5cfe9009f68b0a0bf54ebb7da9e2b4395f48a8d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-3c4beac35d5344c1b106dfe1eb56f7aa.glb",
+      "bytes": 32020,
+      "sha256": "c250cde10a5c90cc0e3d387c8041a49b51c06a5ded4e4eed97e199395105179c"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-42f8ccfd0e5645e29cc1f4becc6b12f8.glb",
+      "bytes": 48740,
+      "sha256": "a05e821a606575ab87b4283cf2db6855df749ad82c3bddbbaee50ae62c5a7765"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-43730840d6834d53ba5369673ef61e07.glb",
+      "bytes": 2000,
+      "sha256": "53bfbd622b59a62719a75af5631525675457c14bae527a78c7752e11c65d2fac"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-4412c728e25e4d43b702bc5a9d460dc3.glb",
+      "bytes": 109548,
+      "sha256": "b2631e6788fddf65317017ca240e792cb8da68d399ebeaf3982a8387e4d7d7e0"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-45cd1ebaf06d4d31bc59ca24fa4b5f87.glb",
+      "bytes": 60300,
+      "sha256": "50df219651250822e32e6e0dc2c64601716b0c865e1f1ebaf08692323f10883f"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-45db6e469d7d456f8692c7f81f6523d5.glb",
+      "bytes": 109300,
+      "sha256": "1f851ce0c2b608c06e7b1f4d0e42eec16648580ff1e458637f14d9e44ec76a52"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-46119bc33fc046d8a94f050fc33d602a.glb",
+      "bytes": 10796,
+      "sha256": "648bcd2a05997085b8fd4529186c1f31f04375577ff2f13e624250ddce9b74fd"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-596ee0e446c24220b2b16b81cdaf33dd.glb",
+      "bytes": 47096,
+      "sha256": "f143bffe5d27c9ae1433a30f4a1d781a6b6d43138788b66e306cfd71e4abeaac"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-5ae6af0a76ad48d4afff25bf4e327632.glb",
+      "bytes": 22828,
+      "sha256": "895434fce0ac7746c26c707d8d1f27c4dea9a8ecb97f2b4f95ad50ea4fdbb9dd"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-5fc58ef6e214436680dbc9b982432da7.glb",
+      "bytes": 1944,
+      "sha256": "f9b61ad400849ab6332bc9f45c2038d3e6689abce8957cc9e73116e3e21ea5a2"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-6542057cff00496d81345fbaac94ce9b.glb",
+      "bytes": 199608,
+      "sha256": "49fe9e1474668e68b5b2ea5f096bf943c80448481b2e7d1daed2048a4a7ec5c2"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-6cebd4b4ff1b461f8e1358f89a1dbe2a.glb",
+      "bytes": 288940,
+      "sha256": "7ce838d6d90e075398a7fd60310e66d174dd497f8648b8fcd9c6a88bd630b28d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-70af5a81710249a89bf31115fc09e765.glb",
+      "bytes": 44988,
+      "sha256": "c6490ae18b08c49987fa734f967355ed1b3a7e36c2df614df12f690e25bdb2cd"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-737a9f30b9b64cc9b1477800f9aef595.glb",
+      "bytes": 22912,
+      "sha256": "8b3bd2ae047b75f692657dc95a879d7c31fccc175599f1210f4a438f37321392"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-78b6917f69504252a361a622fc802e35.glb",
+      "bytes": 2132,
+      "sha256": "546264cda934b0af1f7ca32af05b2b1e392b93ffe1f6573661a2c473078c62bf"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-7a8048ae93ed467aa336f1d0087ddcf3.glb",
+      "bytes": 23204,
+      "sha256": "97167682afdf7e08e511c7bb25ec79765451dd1056d09584a19c4dfe27a9314a"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-7d71c9e202394d5fb771c6ff169b0101.glb",
+      "bytes": 113180,
+      "sha256": "260a5271ad91dd6d770392cdb8e181b3aad17b0567929303c1e55df4c1cc9aa0"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-8664be1d412f494fae3be133353976c4.glb",
+      "bytes": 54876,
+      "sha256": "5c279cced5ace1fb3be0a32fad6312ab43cde01fe426bd6bd3ad9ee14e79b360"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-8f26e6061cb14ad8a9150a2f08fdedb5.glb",
+      "bytes": 17208,
+      "sha256": "5c4e37bafde5d04bb4210dbfb614343ac2e4cf17a6fbce936a1da871c4cd5ea6"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-93fbacd080c74b9b81f9011ef06e4b11.glb",
+      "bytes": 2696,
+      "sha256": "a8c92dab1e6b0abff1c73f142fe7d336a87bb8ac9dc84400bf209c7a10072285"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-9bfe74ea6c3643598ed74dc0a36bd550.glb",
+      "bytes": 26904,
+      "sha256": "71aaf2f774da6d9b69b32ecdf2880e1acf88eeaefcb54d9010a93b52d6f4533d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-a4b3e551e0e844d5a24b3df434207cd6.glb",
+      "bytes": 168664,
+      "sha256": "3197759ed9b7250ee42dc19bd607c77560e1055a5a334691e61f5e8c8f390bd3"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-aaa4823c9f1c40508f519efd22ff49b0.glb",
+      "bytes": 88132,
+      "sha256": "37ba2b311dc955c1fcb68a15d374a24a6e0b95c5b9fbb393d08c8a265695dfa4"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-b43c44e6cf184ff09ece4b9f94b9096a.glb",
+      "bytes": 92808,
+      "sha256": "58473be7ed5e1f899936574dcb3ed777657fe0524ed49fae1b739b11504432c0"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-b8872d35f0ef46e3b020436ff3cb440c.glb",
+      "bytes": 89436,
+      "sha256": "0ea77cdef294020b3f242ca1e5fb1265cd9fc27554844c154f5e6dfd29cb41f0"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-bcb13b1d45cf49bd96ed78f95c98a8ac.glb",
+      "bytes": 26824,
+      "sha256": "63becf56d990ae150fedea6b60cd9b964d5cd2f7d409f31fe1d963a763ed81e6"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-bowl.glb",
+      "bytes": 10953248,
+      "sha256": "d899d2145d687b7fed83ab43f5f2a4f51171b9569d76911ddaafa7b4488e5edd"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-c1c13d80c61d45baaba87f51c01a094c.glb",
+      "bytes": 276724,
+      "sha256": "2a9cdbee98db16fab4f4bf6a9331049004e39a86f07db341aae8dc0e6475d057"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-d7c5cf492cb5455cb0e0fb0843cb5f1b.glb",
+      "bytes": 112436,
+      "sha256": "38141248e401ecfad49a6930cfbc30713f70c2012893faf2d86c3dd2f959731a"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-dbbc3bcfef664b95bc2146bd8c715dd8.glb",
+      "bytes": 66496,
+      "sha256": "4f4602f9ff0fdb9cede39907c0823ae263f80cdb012fb990e1701c914231391c"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-e6035108e2b84ebc89d463423e7ae7a1.glb",
+      "bytes": 84284,
+      "sha256": "c822f0a3c6463f7274fd0e69b158b4c4b76e5fe20378100b9b390072e15c4e4f"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-edc71f68a9ca422e9a2bb3db68688c0e.glb",
+      "bytes": 126436,
+      "sha256": "b6586808d9c4ed554da4d48c4be0e012ca551dbc07c2ea79951c31c3f1a8911e"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-ee52b3ba1e0a48da84378c082e2152d9.glb",
+      "bytes": 145460,
+      "sha256": "c510ff3b7bbcf837985c6c2dda0b7968032b7c45ddb8458e54bb8193fb1d2138"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-event-north_end.glb",
+      "bytes": 7884108,
+      "sha256": "6d0aa6122439172c528e52a54120cf9fd14d6c1a3983c59b909a428857103b1e"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-event-south_end.glb",
+      "bytes": 7884000,
+      "sha256": "a38b2264a93f41242ab5e492e0005efdd2d27b527ddf658beab4bc5b99607efd"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-external.glb",
+      "bytes": 20520428,
+      "sha256": "95ee24a7ec9b75e729decf5e67b229d917289556ff83ddf9460853afc0d27217"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-f13e18a88bc04086b1ebeb6ea572e425.glb",
+      "bytes": 58544,
+      "sha256": "3f2d2c9ee6dd7158d124a3c972c193ee25d73ad2afa09006189e0fafc3356f23"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-f2db4162f1f24077ada655ceb2ee0ca5.glb",
+      "bytes": 162336,
+      "sha256": "a8f0153d9844f2a408dcf687ca06298981af496f0ea9bd23c4166fd703e01886"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-public-grounds.glb",
+      "bytes": 9253588,
+      "sha256": "69c00daf05c775a842ef098fbf1fb490d9b98e03360c5f84106671a78d2d1bae"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/inferred-vertical.glb",
+      "bytes": 2585688,
+      "sha256": "293fc02e83cc610e25ff66a70c192b87ea1b9efe706a9b35ce92a78f3bae406d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Lift-shafts.json",
+      "bytes": 132278,
+      "sha256": "372647626c89ff3f774268fc887a4cff2222f124bddd826124515d4af62e74bb"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Manifest.json",
+      "bytes": 114758,
+      "sha256": "dc51897a62b6ace45da6cfdf84c36c9356105f17c2af2d8d6ec66aea5326c562"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Model-additions-north_end.json",
+      "bytes": 32617,
+      "sha256": "0350b386c767069077e1276ea4ee6c3e7f27d6757217730a3639294777b1fac5"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Original-seating.glb",
+      "bytes": 115858196,
+      "sha256": "049df48bd0b06b812e7b08755b5680499346041814467485a4b9ec0dcacd131e"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Review-points.json",
+      "bytes": 125551,
+      "sha256": "87ef4cada51e3787a03cb53902f402636c885ebf10c480b9b6be78a49b6389e4"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Seats.json",
+      "bytes": 14957653,
+      "sha256": "a8f8c8ad15d35d7a85e7f65d1b07b595c609ae82b5252d41b3d21a8d8c6d0326"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-17cb4cdd2aeb409d978d329a3e67464e.glb",
+      "bytes": 1928,
+      "sha256": "fb60e38c5525d7bf7553ecee6a881af62745b452deec7fcdad4bf1037a548f17"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-1ca33ac8f3d449f9ab8d4d50f9a4cdaa.glb",
+      "bytes": 136884,
+      "sha256": "800b93f9ef1c05dc1ecdf7f04d4645c604aca4a6f2de4805a29ad996f0580ffb"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-1d1e2d1d6407401d831602eb0339e6bb.glb",
+      "bytes": 17444,
+      "sha256": "18cabc0838395947512504e09da7405f2165c034be67dd67fcd19111a4c3e3d2"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-283e0fe7bbe54f98a516805519c77672.glb",
+      "bytes": 6628,
+      "sha256": "85e671ca9d737214ae7817cd79b7259ef58bd399bc9d49c9c530fbb13bd1f6d5"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-2aa6b5730ba6436e8ac0fa24b8f48d78.glb",
+      "bytes": 71848,
+      "sha256": "be8c689909e33376743eedce95c37496a4d0c444c41c464a50fb54c576734db3"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-354854c90aea48ec8ba6be3f76d498af.glb",
+      "bytes": 98932,
+      "sha256": "b5a8399644763ff1bbcefce1966938486a530ae34ac435c6bf9f6da2c1b235da"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-36c8ecf6e56c4360825ee8cc805ecf90.glb",
+      "bytes": 211220,
+      "sha256": "3343d85146a80be553c04027e8ca0e8711094b7f9199862f65f5e353a0c38abc"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-38c5de0b2d8f45c484bc69fa6fe5dd87.glb",
+      "bytes": 87392,
+      "sha256": "def0a34615a27ea8d463cf7afe7f2a22cd0020d24acc59fea7c636ed4443a216"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-3c4beac35d5344c1b106dfe1eb56f7aa.glb",
+      "bytes": 35124,
+      "sha256": "5915f8eea2cd863a29551a45d586d8fce9f0f92171b5d2ee8d548bd8ae9d1882"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-42f8ccfd0e5645e29cc1f4becc6b12f8.glb",
+      "bytes": 57112,
+      "sha256": "d0c8f086e3ca729de13246a2c9c99dfcd9844f8ad6f8151bba52f0fe4ac717e5"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-43730840d6834d53ba5369673ef61e07.glb",
+      "bytes": 3468,
+      "sha256": "9d313dd4e134238bde933990ff55904db13bd6dd72b4f3f83628105bc1d47931"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-4412c728e25e4d43b702bc5a9d460dc3.glb",
+      "bytes": 124604,
+      "sha256": "c5dcbd1b00a605044bde00121e3106740a5a1cfb70e294a352d531fd5562585d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-45cd1ebaf06d4d31bc59ca24fa4b5f87.glb",
+      "bytes": 64312,
+      "sha256": "1742c0c7da4be0ae15db8c8f268e7e6f8e66a4ed9fba6134a84b7b00d377f412"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-45db6e469d7d456f8692c7f81f6523d5.glb",
+      "bytes": 113236,
+      "sha256": "5deb873ae3641670beba0670b17a84aaa24ed69e2a5760da1300331c0b2e7b3d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-46119bc33fc046d8a94f050fc33d602a.glb",
+      "bytes": 10908,
+      "sha256": "43ef83f532aadc6107c18e2fb81e469af3a2144bff56bace54bd1e883b15cf30"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-596ee0e446c24220b2b16b81cdaf33dd.glb",
+      "bytes": 76896,
+      "sha256": "894666fce0c66b01154a44debdec9ec76f747870bbea5039ec1e66ef98380078"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-5ae6af0a76ad48d4afff25bf4e327632.glb",
+      "bytes": 22396,
+      "sha256": "26e66c38b7b6aca42b857ecd46825d923326f00eb78c86119fb18967de2f5411"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-5fc58ef6e214436680dbc9b982432da7.glb",
+      "bytes": 1944,
+      "sha256": "0e98a6c961012ca719f86eb6cdb293ba628ad1fd7131d90b60c8eee7e860b9a3"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-6542057cff00496d81345fbaac94ce9b.glb",
+      "bytes": 209400,
+      "sha256": "857b2fbee45c0c1b596799e3c0240e547ae972407baea83f3ca7a733075a4756"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-6cebd4b4ff1b461f8e1358f89a1dbe2a.glb",
+      "bytes": 262860,
+      "sha256": "f2530b0b36fa058f68960d45ca64e2a96b3dad30c4586e9e591a7ac7150f342c"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-70af5a81710249a89bf31115fc09e765.glb",
+      "bytes": 56212,
+      "sha256": "ab1062656f93ff556fc4adfe950a69219f2fad548768f12e862c4ab892a9c8a5"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-737a9f30b9b64cc9b1477800f9aef595.glb",
+      "bytes": 22336,
+      "sha256": "1420594aacc897c595fab217bbb400cdfec494057b25e5224ea086a2edd8a367"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-78b6917f69504252a361a622fc802e35.glb",
+      "bytes": 2132,
+      "sha256": "cc6450e76300fd2a93a8e5faf2d0671e6bd95560c463b5c2bb6cd87713fa803a"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-7a8048ae93ed467aa336f1d0087ddcf3.glb",
+      "bytes": 23564,
+      "sha256": "613d87572c4039b07202a4c384b3f1df9a558763f63bcbcad00f200a23aa0ed5"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-7d71c9e202394d5fb771c6ff169b0101.glb",
+      "bytes": 101980,
+      "sha256": "61f61d0a266a4cc9529a350582d3041411c554137f1e03bbffe47a46aae150d3"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-8664be1d412f494fae3be133353976c4.glb",
+      "bytes": 69228,
+      "sha256": "cd73c456cb1b90b3713ceee92b85bd82c1242c00787caf0a278df5489b88c5ba"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-8f26e6061cb14ad8a9150a2f08fdedb5.glb",
+      "bytes": 21564,
+      "sha256": "4c1647bda37182878856b81da592e02d9cf31e094dcb41a441d0bf7e075dd45e"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-93fbacd080c74b9b81f9011ef06e4b11.glb",
+      "bytes": 2692,
+      "sha256": "cf25858d6e8d4ebb845ba1e00e9c5cf7d427f0711f8ec8c7468afc3982ef998a"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-9bfe74ea6c3643598ed74dc0a36bd550.glb",
+      "bytes": 27892,
+      "sha256": "c2d007cc7c97729522df9c4aa13c656d042498531d3767255b35e2494a9e08d7"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-a4b3e551e0e844d5a24b3df434207cd6.glb",
+      "bytes": 196676,
+      "sha256": "c31f8fbb8b18130add9165d1a95e85ea73fcba0460e87e0eddfadaf891353387"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-aaa4823c9f1c40508f519efd22ff49b0.glb",
+      "bytes": 86012,
+      "sha256": "1ac3b8dee528cc67d607b7709f55addfade1134393c058092f696b8a886d790b"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-b43c44e6cf184ff09ece4b9f94b9096a.glb",
+      "bytes": 118736,
+      "sha256": "fe3dc3f2b859fdb4c2152524f54d6a487c4bea95dc9eb421555a867ce3999293"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-b8872d35f0ef46e3b020436ff3cb440c.glb",
+      "bytes": 104472,
+      "sha256": "686ce1fa36c3287a39f403526bdcdf6e23514c9915bebe765bc7b5d4e6e7d50d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-bcb13b1d45cf49bd96ed78f95c98a8ac.glb",
+      "bytes": 23140,
+      "sha256": "a48619c6486d3e3259ec5e5baa1eaeb1c4e7e91df9310fb86c8ef1ea587151c5"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-c1c13d80c61d45baaba87f51c01a094c.glb",
+      "bytes": 514240,
+      "sha256": "4682f0e788f0c59f2876654dcb217ccc215ca8327b31e91777e86abd51ebf394"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-d7c5cf492cb5455cb0e0fb0843cb5f1b.glb",
+      "bytes": 132116,
+      "sha256": "d0939881f3757bc8bdc948bbcef60409ac0e5067d0e2fa3b80d20e2e591eebc1"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-dbbc3bcfef664b95bc2146bd8c715dd8.glb",
+      "bytes": 58948,
+      "sha256": "3e66049a61a94c4a3290e27e42511c87df1b73b698b500b4814989879f8826a6"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-e6035108e2b84ebc89d463423e7ae7a1.glb",
+      "bytes": 131128,
+      "sha256": "aa8b4519d24ba7826ff0a60103cd0edbd323181375a6c28c6dfa676fdc25c119"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-edc71f68a9ca422e9a2bb3db68688c0e.glb",
+      "bytes": 147440,
+      "sha256": "bfb466430f76adba542df405cf412e6fbff87672d821929192e437d1d0629bca"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-ee52b3ba1e0a48da84378c082e2152d9.glb",
+      "bytes": 175088,
+      "sha256": "1f18f6eacc53bb360fb2dac0073155c95a7a83a83f0dc3f282e1be59650da116"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-external.glb",
+      "bytes": 6075108,
+      "sha256": "3dbac8a42debc538106520961a0097d2cb2da2cbf157263cbfadacd314cff9aa"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-f13e18a88bc04086b1ebeb6ea572e425.glb",
+      "bytes": 57932,
+      "sha256": "f1370345f9edc1b4860f4e2a3762d9310e839f87f46ab643254e906548ebbe99"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-f2db4162f1f24077ada655ceb2ee0ca5.glb",
+      "bytes": 208340,
+      "sha256": "0bd82cf4140a2432bd2d2ab4d9776d9c362b848374185b650980481dcd4d9c9d"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Source-inventory.json",
+      "bytes": 527702,
+      "sha256": "1acb32c202f7e810adeb340c5c397fe672c68228a71942385d1ad879253044bc"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Source-resolution-coverage.json",
+      "bytes": 33864,
+      "sha256": "a33eecf8e8fabf076efd1e76373772418b8ce155c1cdb61e0bf18318e98b30e8"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Source-resolution-review.json",
+      "bytes": 240865,
+      "sha256": "6dee6b5742ec73af71a2f67bbcfe47cac66acc16d3142d381c1777c3bb4ab456"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/source-station-square.glb",
+      "bytes": 18164,
+      "sha256": "0a825f15672cb41b0996b90dc18af246e726ff65445781ed6b471932e8901ce6"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Supplementary-source-features.json",
+      "bytes": 100791,
+      "sha256": "b038bc4ca80ff11265c79fa18473537a590dba0aa40094547e04b25b1c543449"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Team-stage-provenance.json",
+      "bytes": 3619,
+      "sha256": "d3fb4f1bb70f3733c2ae0dc41d0bae68f2dda93959a0dd2f30facb135b5bed06"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Team-stage.glb",
+      "bytes": 537396,
+      "sha256": "b9d4515ec194e64a496117f89a1254187e8152a5d3a686353e6a1e1eed06b9ab"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Unified-scene-north_end.json",
+      "bytes": 998864,
+      "sha256": "60938581727b29e6d3d8ee0574e8b8e48a21840f88c83a19a87905f179bd1396"
+    },
+    {
+      "path": "m5_dashboard/public/assembly/direct-pitch/Unified-walking-north_end.glb",
+      "bytes": 53239876,
+      "sha256": "7237b9726387f00134e320425a2d7382984fb6e50443367352e15fdfb239b080"
+    },
+    {
+      "path": "recordings/course-north-60min/arrival-replay.sqlite",
+      "bytes": 150306816,
+      "sha256": "10723aa62d11182c44ab15fc50d87b5673f8279abcdbc627f08a56b8859d1b47"
+    },
+    {
+      "path": "recordings/course-north-60min/result.json",
+      "bytes": 253,
+      "sha256": "84399ea4506a4c26c1ca787351229b8130ca194b38be3e8e72e05518b44dbcf0"
+    }
+  ]
+}

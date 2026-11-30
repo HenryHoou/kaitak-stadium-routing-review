@@ -1,0 +1,111 @@
+{
+  "manifest_status": "provisional",
+  "population_by_level": {
+    "L2": 3799,
+    "L0": 6100
+  },
+  "checks": {
+    "five_modelled_levels": false,
+    "45000_spawn_points": false,
+    "official_ids": false,
+    "reachable_with_any_single_exit_closed": true,
+    "declared_cross_level_links": true
+  },
+  "cross_level_boundaries": {
+    "L0-W-CL10": {
+      "from": "L0",
+      "to": "L2",
+      "zones": [
+        "L0-W-T01"
+      ]
+    },
+    "L0-W-CL30": {
+      "from": "L0",
+      "to": "L2",
+      "zones": [
+        "L0-W-T02"
+      ]
+    }
+  },
+  "unmarked_crossings": [],
+  "misaligned_cross_level_lines": [],
+  "walkable_components_at_agent_clearance": 1,
+  "origins_failing_single_exit_closure": {},
+  "seats_without_two_geometric_routes": {},
+  "field_calibration": {
+    "source": null,
+    "measured_speed_samples": 0,
+    "measured_delay_samples": 0,
+    "width_comparison": {}
+  },
+  "run_audits": [
+    {
+      "run": "exp-closed-no-guidance-s1",
+      "people": 9899,
+      "t90_s": 3133.5,
+      "completed": false,
+      "exited": 9875,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 549,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "cross_level_counts_forward_backward": {
+        "L0-W-CL10": [
+          2011,
+          0
+        ],
+        "L0-W-CL30": [
+          4069,
+          4
+        ]
+      },
+      "wall_s": 1516.11,
+      "simulated_s_per_wall_s": 7.123
+    },
+    {
+      "run": "exp-closed-guided-p0.50-s1",
+      "people": 9899,
+      "t90_s": 3555.4,
+      "completed": true,
+      "exited": 9899,
+      "exposed": 5715,
+      "followed": 2896,
+      "closure_reroutes": 358,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 5060.0,
+      "verified_replay_frames": 1013,
+      "cross_level_counts_forward_backward": {
+        "L0-W-CL10": [
+          2013,
+          0
+        ],
+        "L0-W-CL30": [
+          4111,
+          24
+        ]
+      },
+      "wall_s": 1335.88,
+      "simulated_s_per_wall_s": 3.788
+    }
+  ],
+  "all_people_accounted_and_exited": false,
+  "full_scope_passed": false
+}

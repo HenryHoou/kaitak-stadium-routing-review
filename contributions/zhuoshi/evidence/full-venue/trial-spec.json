@@ -1,0 +1,21 @@
+{
+  "question": "How many reach assigned transport within 60 minutes?",
+  "hypothesis": "Staggered release and limited relocation can reduce persistent stalls",
+  "layout": "north_end",
+  "inputs": {
+    "run_final.py": "fe4f20de931d88b24122fc3447fd8e277e79a43ea10445530491732e0d0c577a",
+    "row_passage.py": "3fc3c597ec95af0e1349eedabc86a5fa4391986c2bf06712983500801bae72a6",
+    "step_transfers.py": "4e9def9456137721a86d3024f1559d59cda649ae2fafa8957d221fb6e516cca4",
+    "assisted_wave.py": "ac5f67709ec07bae7a82e395c5e426c1778a23b7a23abc64e4c91d987ebd420d"
+  },
+  "people": 45000,
+  "departure_seed": 1201,
+  "destination_seed": 7,
+  "release_waves": 20,
+  "release_window_s": 1200,
+  "stuck_s": 120,
+  "recovery_search": "Connected ordinary walking surfaces, including ramps; spare landing and onward step",
+  "seconds": 3600.0,
+  "wall_budget_s": 600,
+  "acceptance": "All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit."
+}

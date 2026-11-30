@@ -1,0 +1,18 @@
+{
+  "bowl": 33100,
+  "aisles": 78,
+  "registered_anchors": 86,
+  "max_nearest_cell_offset_m": 1.376167432753082,
+  "speed_m_s": 1.25,
+  "release_basis": "Prepared seat approach time and physical landing occupancy; no door service clock",
+  "width_range_m": [
+    0.7863564904119317,
+    1.5819153154486292
+  ],
+  "distance_m_percentiles": [
+    1.169122488921781,
+    29.26003289491106,
+    57.28392715302972,
+    84.6590796102598
+  ]
+}

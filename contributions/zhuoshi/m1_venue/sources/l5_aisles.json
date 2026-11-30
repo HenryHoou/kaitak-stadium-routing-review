@@ -1,0 +1,416 @@
+{
+  "source": "https://github.com/andrewmmc/concert/blob/84e802c1ce6e480d72f7f419532b4532cc58c9c0/misc/kts/stadium_seating_plan.pdf",
+  "page": 1,
+  "revision": "First issue, 28 August 2024, NTS",
+  "image_size_px": [
+    1550,
+    1096
+  ],
+  "pitch_centre_px": [
+    675,
+    553
+  ],
+  "axes": "Page right is north, down is east. Plan coordinates are reference measurements only.",
+  "aisles": {
+    "501": {
+      "marker_px": [
+        184,
+        344
+      ],
+      "outer_row_px": [
+        136,
+        326
+      ]
+    },
+    "502": {
+      "marker_px": [
+        201,
+        296
+      ],
+      "outer_row_px": [
+        155,
+        275
+      ]
+    },
+    "503": {
+      "marker_px": [
+        240,
+        241
+      ],
+      "outer_row_px": [
+        206,
+        206
+      ]
+    },
+    "504": {
+      "marker_px": [
+        294,
+        203
+      ],
+      "outer_row_px": [
+        273,
+        157
+      ]
+    },
+    "505": {
+      "marker_px": [
+        359,
+        182
+      ],
+      "outer_row_px": [
+        349,
+        133
+      ]
+    },
+    "506": {
+      "marker_px": [
+        428,
+        178
+      ],
+      "outer_row_px": [
+        428,
+        130
+      ]
+    },
+    "507": {
+      "marker_px": [
+        499,
+        178
+      ],
+      "outer_row_px": [
+        499,
+        130
+      ]
+    },
+    "508": {
+      "marker_px": [
+        570,
+        178
+      ],
+      "outer_row_px": [
+        570,
+        130
+      ]
+    },
+    "509": {
+      "marker_px": [
+        640,
+        178
+      ],
+      "outer_row_px": [
+        640,
+        130
+      ]
+    },
+    "510": {
+      "marker_px": [
+        711,
+        178
+      ],
+      "outer_row_px": [
+        711,
+        130
+      ]
+    },
+    "511": {
+      "marker_px": [
+        781,
+        178
+      ],
+      "outer_row_px": [
+        781,
+        130
+      ]
+    },
+    "512": {
+      "marker_px": [
+        852,
+        178
+      ],
+      "outer_row_px": [
+        852,
+        130
+      ]
+    },
+    "513": {
+      "marker_px": [
+        923,
+        178
+      ],
+      "outer_row_px": [
+        923,
+        130
+      ]
+    },
+    "514": {
+      "marker_px": [
+        993,
+        181
+      ],
+      "outer_row_px": [
+        1002,
+        133
+      ]
+    },
+    "515": {
+      "marker_px": [
+        1057,
+        203
+      ],
+      "outer_row_px": [
+        1077,
+        157
+      ]
+    },
+    "516": {
+      "marker_px": [
+        1111,
+        242
+      ],
+      "outer_row_px": [
+        1144,
+        208
+      ]
+    },
+    "517": {
+      "marker_px": [
+        1150,
+        297
+      ],
+      "outer_row_px": [
+        1194,
+        276
+      ]
+    },
+    "518": {
+      "marker_px": [
+        1170,
+        361
+      ],
+      "outer_row_px": [
+        1220,
+        351
+      ]
+    },
+    "519": {
+      "marker_px": [
+        1170,
+        447
+      ],
+      "outer_row_px": [
+        1223,
+        447
+      ]
+    },
+    "520": {
+      "marker_px": [
+        1170,
+        518
+      ],
+      "outer_row_px": [
+        1223,
+        518
+      ]
+    },
+    "521": {
+      "marker_px": [
+        1170,
+        588
+      ],
+      "outer_row_px": [
+        1223,
+        588
+      ]
+    },
+    "522": {
+      "marker_px": [
+        1170,
+        659
+      ],
+      "outer_row_px": [
+        1223,
+        659
+      ]
+    },
+    "523": {
+      "marker_px": [
+        1170,
+        745
+      ],
+      "outer_row_px": [
+        1220,
+        754
+      ]
+    },
+    "524": {
+      "marker_px": [
+        1151,
+        810
+      ],
+      "outer_row_px": [
+        1194,
+        831
+      ]
+    },
+    "525": {
+      "marker_px": [
+        1111,
+        864
+      ],
+      "outer_row_px": [
+        1145,
+        898
+      ]
+    },
+    "526": {
+      "marker_px": [
+        1056,
+        903
+      ],
+      "outer_row_px": [
+        1077,
+        950
+      ]
+    },
+    "527": {
+      "marker_px": [
+        993,
+        924
+      ],
+      "outer_row_px": [
+        1002,
+        973
+      ]
+    },
+    "528": {
+      "marker_px": [
+        922,
+        928
+      ],
+      "outer_row_px": [
+        922,
+        976
+      ]
+    },
+    "529": {
+      "marker_px": [
+        851,
+        928
+      ],
+      "outer_row_px": [
+        851,
+        976
+      ]
+    },
+    "530": {
+      "marker_px": [
+        781,
+        928
+      ],
+      "outer_row_px": [
+        781,
+        976
+      ]
+    },
+    "531": {
+      "marker_px": [
+        710,
+        928
+      ],
+      "outer_row_px": [
+        710,
+        976
+      ]
+    },
+    "532": {
+      "marker_px": [
+        640,
+        928
+      ],
+      "outer_row_px": [
+        640,
+        976
+      ]
+    },
+    "533": {
+      "marker_px": [
+        570,
+        928
+      ],
+      "outer_row_px": [
+        570,
+        976
+      ]
+    },
+    "534": {
+      "marker_px": [
+        499,
+        928
+      ],
+      "outer_row_px": [
+        499,
+        976
+      ]
+    },
+    "535": {
+      "marker_px": [
+        428,
+        928
+      ],
+      "outer_row_px": [
+        428,
+        976
+      ]
+    },
+    "536": {
+      "marker_px": [
+        359,
+        924
+      ],
+      "outer_row_px": [
+        349,
+        973
+      ]
+    },
+    "537": {
+      "marker_px": [
+        295,
+        904
+      ],
+      "outer_row_px": [
+        273,
+        949
+      ]
+    },
+    "538": {
+      "marker_px": [
+        240,
+        865
+      ],
+      "outer_row_px": [
+        206,
+        899
+      ]
+    },
+    "539": {
+      "marker_px": [
+        200,
+        810
+      ],
+      "outer_row_px": [
+        155,
+        831
+      ]
+    },
+    "540": {
+      "marker_px": [
+        183,
+        764
+      ],
+      "outer_row_px": [
+        136,
+        781
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "west_directory": {
+    "source": "https://blog.hktvmall.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-26-at-7.02.47-PM.jpeg",
+    "frame": "812 x 660 pixel preview of the photographed L2 directory. Horizontal coordinates of printed labels at the western rear frontage. Register between the existing 203 and 212 approaches.",
+    "label_x": {"203":265,"204":298,"205":326,"206":354,"207":382,"208":410,"209":438,"210":466,"211":494,"212":524},
+    "cross_check": "https://hksevens.com/assets/uploads/uploads/images/250325-HK7s-2025-Map-one-pager.pdf",
+    "status": "Directory position; rear seating approach and entrance dimensions are modelled. Event access may vary."
+  },
+  "upper": {
+    "landing_origins": {"508":{"left":[[-0.60,0.72],[0,0.12]]},"530":{"left":[[0.60,-0.72],[0,-0.12]]}},
+    "landing_origin_basis": "Model metres east and north from the edge of the gallery patch. Sampled on the saved scene from the surviving row surface to the measured stair join.",
+    "source": "https://github.com/andrewmmc/concert/blob/84e802c1ce6e480d72f7f419532b4532cc58c9c0/misc/kts/stadium_seating_plan.pdf",
+    "status": "Lateral access at row ends around the opening is interpreted from the row gaps. Heights refer to the study mesh.",
+    "rows": {"503":{"front":[24.475]},"508":{"rear":[25.075]},"516":{"front":[23.875,24.475]},"519":{"front":[24.475]},"520":{"front":[24.475],"side":[27.475]},"521":{"front":[24.475],"side":[27.475]},"522":{"front":[24.475]},"530":{"rear":[25.075]},"531":{"front":[24.475]},"532":{"front":[24.475]},"538":{"front":[24.475]}}
+  }
+}

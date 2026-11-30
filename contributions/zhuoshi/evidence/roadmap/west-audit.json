@@ -1,0 +1,42 @@
+[
+  {
+    "run": "west-v1-baseline",
+    "people": 9899,
+    "t90_s": 3133.5,
+    "completed": false,
+    "exited": 9189,
+    "exposed": 0,
+    "followed": 0,
+    "closure_reroutes": 549,
+    "exits_after_closure": 0,
+    "monitored_density_max_error": 0.5876,
+    "violations": [],
+    "worst_monitored_reading": {
+      "zone": "L2-W-G-E",
+      "t_s": 500.0,
+      "truth": 1.1616,
+      "estimate": 0.574
+    },
+    "last_report_s": 3600.0
+  },
+  {
+    "run": "west-v1-guided",
+    "people": 9899,
+    "t90_s": 3555.4,
+    "completed": false,
+    "exited": 8917,
+    "exposed": 4770,
+    "followed": 2435,
+    "closure_reroutes": 358,
+    "exits_after_closure": 0,
+    "monitored_density_max_error": 0.4861,
+    "violations": [],
+    "worst_monitored_reading": {
+      "zone": "L2-W-G-C",
+      "t_s": 465.0,
+      "truth": 1.0181,
+      "estimate": 0.532
+    },
+    "last_report_s": 3600.0
+  }
+]

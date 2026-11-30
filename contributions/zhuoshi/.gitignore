@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+m5_dashboard/node_modules/
+m5_dashboard/dist/
+m5_dashboard/tools/shots/
+
+*.blend
+*.blend1
+testbed/results-jupedsim/
+testbed/replays/
+docs/*.pdf
+third_party/RVO2/build/
+
+# Separate course data asset and generated runs
+/data/
+/runs/
+/m5_dashboard/public/assembly/
+
+/recordings/

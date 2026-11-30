@@ -1,0 +1,1370 @@
+{
+  "people": 9899,
+  "runs": 35,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "baseline": {
+    "mean_t90_s": 2977.88,
+    "mean_over_limit_zone_s": 2235.8
+  },
+  "arms": {
+    "0.2": {
+      "every_seed": false,
+      "pairs": [
+        {
+          "seed": 1,
+          "t90_change_s": 376.2,
+          "over_limit_change_zone_s": -793,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -793,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 2,
+          "t90_change_s": 1110.8,
+          "over_limit_change_zone_s": 549,
+          "t90_improved": false,
+          "congestion_improved": false,
+          "observed_over_limit_change_zone_s": 549,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 3,
+          "t90_change_s": -484.6,
+          "over_limit_change_zone_s": -609,
+          "t90_improved": true,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -609,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": true
+        },
+        {
+          "seed": 4,
+          "t90_change_s": 130.5,
+          "over_limit_change_zone_s": -808,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -808,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 5,
+          "t90_change_s": -254.7,
+          "over_limit_change_zone_s": -2016,
+          "t90_improved": true,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -2016,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": true
+        }
+      ],
+      "mean_t90_s": 3153.52,
+      "mean_over_limit_zone_s": 1500.4
+    },
+    "0.35": {
+      "every_seed": false,
+      "pairs": [
+        {
+          "seed": 1,
+          "t90_change_s": 469.2,
+          "over_limit_change_zone_s": -1804,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1804,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 2,
+          "t90_change_s": -95.3,
+          "over_limit_change_zone_s": -1494,
+          "t90_improved": true,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1494,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": true
+        },
+        {
+          "seed": 3,
+          "t90_change_s": -114.3,
+          "over_limit_change_zone_s": 724,
+          "t90_improved": true,
+          "congestion_improved": false,
+          "observed_over_limit_change_zone_s": 724,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 4,
+          "t90_change_s": 653.9,
+          "over_limit_change_zone_s": -1280,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1280,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 5,
+          "t90_change_s": 450.9,
+          "over_limit_change_zone_s": 859,
+          "t90_improved": false,
+          "congestion_improved": false,
+          "observed_over_limit_change_zone_s": 859,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        }
+      ],
+      "mean_t90_s": 3250.7599999999998,
+      "mean_over_limit_zone_s": 1636.8
+    },
+    "0.5": {
+      "every_seed": false,
+      "pairs": [
+        {
+          "seed": 1,
+          "t90_change_s": 421.9,
+          "over_limit_change_zone_s": -1884,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1884,
+          "simulated_until_s": [
+            10800.0,
+            5060.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 2,
+          "t90_change_s": 132.1,
+          "over_limit_change_zone_s": -1774,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1774,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 3,
+          "t90_change_s": 44.6,
+          "over_limit_change_zone_s": 271,
+          "t90_improved": false,
+          "congestion_improved": false,
+          "observed_over_limit_change_zone_s": 271,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 4,
+          "t90_change_s": 492.6,
+          "over_limit_change_zone_s": 760,
+          "t90_improved": false,
+          "congestion_improved": false,
+          "observed_over_limit_change_zone_s": 760,
+          "simulated_until_s": [
+            10800.0,
+            5885.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 5,
+          "t90_change_s": 23.2,
+          "over_limit_change_zone_s": -899,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -899,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        }
+      ],
+      "mean_t90_s": 3200.7599999999998,
+      "mean_over_limit_zone_s": 1530.6
+    },
+    "0.65": {
+      "every_seed": false,
+      "pairs": [
+        {
+          "seed": 1,
+          "t90_change_s": -114.0,
+          "over_limit_change_zone_s": -637,
+          "t90_improved": true,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -637,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": true
+        },
+        {
+          "seed": 2,
+          "t90_change_s": 142.8,
+          "over_limit_change_zone_s": -169,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -169,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 3,
+          "t90_change_s": -517.6,
+          "over_limit_change_zone_s": -672,
+          "t90_improved": true,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -672,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": true
+        },
+        {
+          "seed": 4,
+          "t90_change_s": 1076.3,
+          "over_limit_change_zone_s": -1628,
+          "t90_improved": false,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1628,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 5,
+          "t90_change_s": -73.7,
+          "over_limit_change_zone_s": -1376,
+          "t90_improved": true,
+          "congestion_improved": true,
+          "observed_over_limit_change_zone_s": -1376,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": true
+        }
+      ],
+      "mean_t90_s": 3080.64,
+      "mean_over_limit_zone_s": 1339.4
+    },
+    "0.8": {
+      "every_seed": false,
+      "pairs": [
+        {
+          "seed": 1,
+          "t90_change_s": null,
+          "over_limit_change_zone_s": null,
+          "t90_improved": false,
+          "congestion_improved": null,
+          "observed_over_limit_change_zone_s": -1132,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 2,
+          "t90_change_s": null,
+          "over_limit_change_zone_s": null,
+          "t90_improved": false,
+          "congestion_improved": false,
+          "observed_over_limit_change_zone_s": 6157,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 3,
+          "t90_change_s": null,
+          "over_limit_change_zone_s": null,
+          "t90_improved": false,
+          "congestion_improved": null,
+          "observed_over_limit_change_zone_s": -667,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 4,
+          "t90_change_s": null,
+          "over_limit_change_zone_s": null,
+          "t90_improved": false,
+          "congestion_improved": null,
+          "observed_over_limit_change_zone_s": -1603,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        },
+        {
+          "seed": 5,
+          "t90_change_s": null,
+          "over_limit_change_zone_s": null,
+          "t90_improved": false,
+          "congestion_improved": null,
+          "observed_over_limit_change_zone_s": -59,
+          "simulated_until_s": [
+            10800.0,
+            10800.0
+          ],
+          "passed": false
+        }
+      ],
+      "mean_t90_s": null,
+      "mean_over_limit_zone_s": 2775
+    }
+  },
+  "lowest_tested_p_passing_every_seed": null,
+  "unresolved_p": [],
+  "maximum_monitored_error": 0.0005,
+  "completed_runs": 2,
+  "per_run_audits": [
+    {
+      "run": "exp-closed-guided-p0.20-s1",
+      "people": 9899,
+      "t90_s": 3509.7,
+      "completed": false,
+      "exited": 9873,
+      "exposed": 5689,
+      "followed": 1161,
+      "closure_reroutes": 465,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 26,
+      "occupied_at_end": {
+        "L0-W-T02": 24,
+        "L0-W-F03": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.20-s2",
+      "people": 9899,
+      "t90_s": 3721.3,
+      "completed": false,
+      "exited": 9878,
+      "exposed": 5746,
+      "followed": 1133,
+      "closure_reroutes": 470,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 21,
+      "occupied_at_end": {
+        "L2-W-C05": 2,
+        "L0-W-T02": 11,
+        "L0-W-F01": 6,
+        "L0-W-F03": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.20-s3",
+      "people": 9899,
+      "t90_s": 3034.4,
+      "completed": false,
+      "exited": 9886,
+      "exposed": 5745,
+      "followed": 1117,
+      "closure_reroutes": 474,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 2020.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 13,
+      "occupied_at_end": {
+        "L0-W-T02": 4,
+        "L0-W-F03": 9
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.20-s4",
+      "people": 9899,
+      "t90_s": 2929.4,
+      "completed": false,
+      "exited": 9893,
+      "exposed": 5784,
+      "followed": 1182,
+      "closure_reroutes": 464,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 6,
+      "occupied_at_end": {
+        "L2-W-C05": 4,
+        "L2-W-C10": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.20-s5",
+      "people": 9899,
+      "t90_s": 2572.8,
+      "completed": false,
+      "exited": 9889,
+      "exposed": 5767,
+      "followed": 1141,
+      "closure_reroutes": 479,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 1915.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 10,
+      "occupied_at_end": {
+        "L0-W-T02": 6,
+        "L0-W-F03": 4
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.35-s1",
+      "people": 9899,
+      "t90_s": 3602.7,
+      "completed": false,
+      "exited": 9893,
+      "exposed": 5709,
+      "followed": 2055,
+      "closure_reroutes": 413,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 6,
+      "occupied_at_end": {
+        "L0-W-T02": 4,
+        "L0-W-F03": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.35-s2",
+      "people": 9899,
+      "t90_s": 2515.2,
+      "completed": false,
+      "exited": 9881,
+      "exposed": 5745,
+      "followed": 2002,
+      "closure_reroutes": 424,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 18,
+      "occupied_at_end": {
+        "L2-W-C05": 4,
+        "L2-W-C10": 4,
+        "L0-W-T02": 7,
+        "L0-W-F03": 3
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.35-s3",
+      "people": 9899,
+      "t90_s": 3404.7,
+      "completed": false,
+      "exited": 9884,
+      "exposed": 5748,
+      "followed": 1952,
+      "closure_reroutes": 422,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 480.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 15,
+      "occupied_at_end": {
+        "L2-W-C05": 5,
+        "L0-W-T02": 6,
+        "L0-W-F03": 4
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.35-s4",
+      "people": 9899,
+      "t90_s": 3452.8,
+      "completed": false,
+      "exited": 9861,
+      "exposed": 5745,
+      "followed": 2055,
+      "closure_reroutes": 416,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 38,
+      "occupied_at_end": {
+        "L2-W-C10": 2,
+        "L0-W-T02": 28,
+        "L0-W-F01": 2,
+        "L0-W-F03": 6
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.35-s5",
+      "people": 9899,
+      "t90_s": 3278.4,
+      "completed": false,
+      "exited": 9874,
+      "exposed": 5752,
+      "followed": 1991,
+      "closure_reroutes": 432,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 485.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 25,
+      "occupied_at_end": {
+        "L2-W-C05": 2,
+        "L0-W-T02": 17,
+        "L0-W-F03": 6
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.50-s1",
+      "people": 9899,
+      "t90_s": 3555.4,
+      "completed": true,
+      "exited": 9899,
+      "exposed": 5715,
+      "followed": 2896,
+      "closure_reroutes": 358,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 5060.0,
+      "verified_replay_frames": 1013,
+      "remaining_people": 0,
+      "occupied_at_end": {}
+    },
+    {
+      "run": "exp-closed-guided-p0.50-s2",
+      "people": 9899,
+      "t90_s": 2742.6,
+      "completed": false,
+      "exited": 9897,
+      "exposed": 5756,
+      "followed": 2885,
+      "closure_reroutes": 382,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 2,
+      "occupied_at_end": {
+        "L2-W-C05": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.50-s3",
+      "people": 9899,
+      "t90_s": 3563.6,
+      "completed": false,
+      "exited": 9871,
+      "exposed": 5732,
+      "followed": 2801,
+      "closure_reroutes": 392,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 295.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 28,
+      "occupied_at_end": {
+        "L2-W-C10": 4,
+        "L0-W-T02": 20,
+        "L0-W-F03": 4
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.50-s4",
+      "people": 9899,
+      "t90_s": 3291.5,
+      "completed": true,
+      "exited": 9899,
+      "exposed": 5779,
+      "followed": 2862,
+      "closure_reroutes": 368,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 5885.0,
+      "verified_replay_frames": 1178,
+      "remaining_people": 0,
+      "occupied_at_end": {}
+    },
+    {
+      "run": "exp-closed-guided-p0.50-s5",
+      "people": 9899,
+      "t90_s": 2850.7,
+      "completed": false,
+      "exited": 9875,
+      "exposed": 5755,
+      "followed": 2861,
+      "closure_reroutes": 392,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 340.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 24,
+      "occupied_at_end": {
+        "L2-W-C05": 2,
+        "L0-W-T02": 22
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.65-s1",
+      "people": 9899,
+      "t90_s": 3019.5,
+      "completed": false,
+      "exited": 9890,
+      "exposed": 5705,
+      "followed": 3737,
+      "closure_reroutes": 302,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 9,
+      "occupied_at_end": {
+        "L0-W-T02": 9
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.65-s2",
+      "people": 9899,
+      "t90_s": 2753.3,
+      "completed": false,
+      "exited": 9887,
+      "exposed": 5746,
+      "followed": 3779,
+      "closure_reroutes": 313,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 12,
+      "occupied_at_end": {
+        "L2-W-C09": 1,
+        "L2-W-C10": 3,
+        "L0-W-T02": 6,
+        "L0-W-F03": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.65-s3",
+      "people": 9899,
+      "t90_s": 3001.4,
+      "completed": false,
+      "exited": 9891,
+      "exposed": 5755,
+      "followed": 3724,
+      "closure_reroutes": 351,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 450.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 8,
+      "occupied_at_end": {
+        "L2-W-C05": 2,
+        "L0-W-F01": 4,
+        "L0-W-F03": 2
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.65-s4",
+      "people": 9899,
+      "t90_s": 3875.2,
+      "completed": false,
+      "exited": 9880,
+      "exposed": 5766,
+      "followed": 3760,
+      "closure_reroutes": 320,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 19,
+      "occupied_at_end": {
+        "L2-W-C10": 7,
+        "L0-W-T02": 5,
+        "L0-W-F01": 2,
+        "L0-W-F03": 5
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.65-s5",
+      "people": 9899,
+      "t90_s": 2753.8,
+      "completed": false,
+      "exited": 9866,
+      "exposed": 5750,
+      "followed": 3664,
+      "closure_reroutes": 348,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 445.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 33,
+      "occupied_at_end": {
+        "L2-W-C09": 1,
+        "L2-W-C10": 4,
+        "L0-W-T02": 19,
+        "L0-W-F03": 9
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.80-s1",
+      "people": 9899,
+      "t90_s": null,
+      "completed": false,
+      "exited": 8498,
+      "exposed": 4071,
+      "followed": 3269,
+      "closure_reroutes": 265,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 1401,
+      "occupied_at_end": {
+        "L2-W-C05": 672,
+        "L2-W-C06": 690,
+        "L0-W-T02": 31,
+        "L2-W-P07": 4,
+        "L0-W-F03": 4
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.80-s2",
+      "people": 9899,
+      "t90_s": null,
+      "completed": false,
+      "exited": 7768,
+      "exposed": 3133,
+      "followed": 2491,
+      "closure_reroutes": 258,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 2131,
+      "occupied_at_end": {
+        "L2-W-C05": 683,
+        "L2-W-C06": 738,
+        "L0-W-T02": 392,
+        "L2-W-P07": 9,
+        "L0-W-F03": 309
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.80-s3",
+      "people": 9899,
+      "t90_s": null,
+      "completed": false,
+      "exited": 8464,
+      "exposed": 3178,
+      "followed": 2528,
+      "closure_reroutes": 287,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 410.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 1435,
+      "occupied_at_end": {
+        "L2-W-C05": 691,
+        "L2-W-C06": 704,
+        "L2-W-C09": 1,
+        "L2-W-C10": 1,
+        "L0-W-T02": 31,
+        "L2-W-P07": 7
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.80-s4",
+      "people": 9899,
+      "t90_s": null,
+      "completed": false,
+      "exited": 8413,
+      "exposed": 3470,
+      "followed": 2738,
+      "closure_reroutes": 277,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 1486,
+      "occupied_at_end": {
+        "L2-W-C05": 714,
+        "L2-W-C06": 749,
+        "L0-W-T02": 7,
+        "L2-W-P07": 10,
+        "L0-W-F03": 6
+      }
+    },
+    {
+      "run": "exp-closed-guided-p0.80-s5",
+      "people": 9899,
+      "t90_s": null,
+      "completed": false,
+      "exited": 8475,
+      "exposed": 3415,
+      "followed": 2681,
+      "closure_reroutes": 299,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 415.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 1424,
+      "occupied_at_end": {
+        "L2-W-C05": 693,
+        "L2-W-C06": 705,
+        "L0-W-T02": 13,
+        "L2-W-P07": 6,
+        "L0-W-F03": 7
+      }
+    },
+    {
+      "run": "exp-closed-no-guidance-s1",
+      "people": 9899,
+      "t90_s": 3133.5,
+      "completed": false,
+      "exited": 9875,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 549,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 24,
+      "occupied_at_end": {
+        "L0-W-T02": 17,
+        "L0-W-F01": 2,
+        "L0-W-F03": 5
+      }
+    },
+    {
+      "run": "exp-closed-no-guidance-s2",
+      "people": 9899,
+      "t90_s": 2610.5,
+      "completed": false,
+      "exited": 9897,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 545,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 2,
+      "occupied_at_end": {
+        "L0-W-F03": 2
+      }
+    },
+    {
+      "run": "exp-closed-no-guidance-s3",
+      "people": 9899,
+      "t90_s": 3519.0,
+      "completed": false,
+      "exited": 9875,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 549,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 2125.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 24,
+      "occupied_at_end": {
+        "L2-W-C10": 4,
+        "L0-W-T02": 7,
+        "L0-W-F01": 6,
+        "L0-W-F03": 7
+      }
+    },
+    {
+      "run": "exp-closed-no-guidance-s4",
+      "people": 9899,
+      "t90_s": 2798.9,
+      "completed": false,
+      "exited": 9886,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 543,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 13,
+      "occupied_at_end": {
+        "L0-W-T02": 9,
+        "L0-W-F01": 4
+      }
+    },
+    {
+      "run": "exp-closed-no-guidance-s5",
+      "people": 9899,
+      "t90_s": 2827.5,
+      "completed": false,
+      "exited": 9871,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 550,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 345.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 28,
+      "occupied_at_end": {
+        "L2-W-C05": 2,
+        "L2-W-C10": 2,
+        "L0-W-T02": 17,
+        "L0-W-F03": 7
+      }
+    },
+    {
+      "run": "exp-open-no-guidance-s1",
+      "people": 9899,
+      "t90_s": 3375.3,
+      "completed": false,
+      "exited": 9891,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 0,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 80.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 8,
+      "occupied_at_end": {
+        "L0-W-F01": 2,
+        "L0-W-F03": 6
+      }
+    },
+    {
+      "run": "exp-open-no-guidance-s2",
+      "people": 9899,
+      "t90_s": 3187.6,
+      "completed": false,
+      "exited": 9891,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 0,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 8,
+      "occupied_at_end": {
+        "L2-W-C10": 2,
+        "L0-W-F03": 6
+      }
+    },
+    {
+      "run": "exp-open-no-guidance-s3",
+      "people": 9899,
+      "t90_s": 2990.6,
+      "completed": false,
+      "exited": 9876,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 0,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 350.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 23,
+      "occupied_at_end": {
+        "L0-W-T02": 13,
+        "L0-W-F01": 6,
+        "L0-W-F03": 4
+      }
+    },
+    {
+      "run": "exp-open-no-guidance-s4",
+      "people": 9899,
+      "t90_s": 3348.5,
+      "completed": false,
+      "exited": 9870,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 0,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 85.0,
+        "truth": 0.3125,
+        "estimate": 0.312
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 29,
+      "occupied_at_end": {
+        "L2-W-C10": 4,
+        "L0-W-T02": 8,
+        "L0-W-F01": 4,
+        "L0-W-F03": 13
+      }
+    },
+    {
+      "run": "exp-open-no-guidance-s5",
+      "people": 9899,
+      "t90_s": 2831.5,
+      "completed": false,
+      "exited": 9892,
+      "exposed": 0,
+      "followed": 0,
+      "closure_reroutes": 0,
+      "exits_after_closure": 0,
+      "monitored_density_max_error": 0.0005,
+      "violations": [],
+      "worst_monitored_reading": {
+        "zone": "L2-W-G-C",
+        "t_s": 365.0,
+        "truth": 0.9375,
+        "estimate": 0.938
+      },
+      "last_report_s": 10800.0,
+      "verified_replay_frames": 2161,
+      "remaining_people": 7,
+      "occupied_at_end": {
+        "L2-W-C05": 2,
+        "L0-W-F03": 5
+      }
+    }
+  ],
+  "connector_policy_p0.50": {
+    "horizon_s": 3600,
+    "p_follow": 0.5,
+    "seeds": [
+      {
+        "seed": 1,
+        "baseline_t90_s": 3133.5,
+        "candidate_t90_s": null,
+        "candidate_exited_in_window": 5413,
+        "people": 9899,
+        "t90_improvement_ruled_out": true
+      },
+      {
+        "seed": 2,
+        "baseline_t90_s": 2610.5,
+        "candidate_t90_s": null,
+        "candidate_exited_in_window": 5107,
+        "people": 9899,
+        "t90_improvement_ruled_out": true
+      },
+      {
+        "seed": 3,
+        "baseline_t90_s": 3519.0,
+        "candidate_t90_s": null,
+        "candidate_exited_in_window": 5060,
+        "people": 9899,
+        "t90_improvement_ruled_out": true
+      },
+      {
+        "seed": 4,
+        "baseline_t90_s": 2798.9,
+        "candidate_t90_s": null,
+        "candidate_exited_in_window": 5225,
+        "people": 9899,
+        "t90_improvement_ruled_out": true
+      },
+      {
+        "seed": 5,
+        "baseline_t90_s": 2827.5,
+        "candidate_t90_s": null,
+        "candidate_exited_in_window": 5249,
+        "people": 9899,
+        "t90_improvement_ruled_out": true
+      }
+    ]
+  }
+}

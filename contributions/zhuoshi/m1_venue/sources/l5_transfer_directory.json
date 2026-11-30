@@ -1,0 +1,513 @@
+{
+ "gallery_patches":{"520":[[[1598,762],[1646,762],[1646,901],[1598,901]],[[1636,840],[1742,840],[1742,897],[1636,897]]]},
+ "gallery_patch_note":"Approximate public floor between the numbered frontage and the darker service blocks on the photographed L5 directory, including the recess facing 520. Same pixels and local registration as the aisle labels.",
+ "split_portals":["519","520","521","522"],
+ "split_portal_evidence":"Upper Level on HK7s map, https://hksevens.com/assets/uploads/uploads/images/250325-HK7s-2025-Map-one-pager.pdf. In the August 2024 row plan, the row gaps at north aisles 519 through 522 align across rectangular recesses with clear space on both sides. Their shared split-flight geometry is an interpretation. Elevations and slab depths are model assumptions.",
+ "source_l5": "https://blog.hktvmall.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-26-at-7.03.22-PM.jpeg",
+ "source_l2": "https://blog.hktvmall.com/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-26-at-7.02.47-PM.jpeg",
+ "note": "Measurements on photographed visitor directories, in original image pixels. Rows are aisle ID, printed label XY and estimated adjacent public concourse centre XY. The L5 path is open at the south terrace.",
+ "aisle_labels_and_concourse": [
+  [
+   501,
+   411,
+   651,
+   364,
+   628
+  ],
+  [
+   502,
+   439,
+   597,
+   390,
+   572
+  ],
+  [
+   503,
+   483,
+   550,
+   436,
+   516
+  ],
+  [
+   504,
+   535,
+   509,
+   510,
+   457
+  ],
+  [
+   505,
+   595,
+   488,
+   579,
+   422
+  ],
+  [
+   506,
+   669,
+   480,
+   667,
+   414
+  ],
+  [
+   507,
+   757,
+   480,
+   757,
+   413
+  ],
+  [
+   508,
+   855,
+   480,
+   855,
+   412
+  ],
+  [
+   509,
+   947,
+   480,
+   947,
+   411
+  ],
+  [
+   510,
+   1035,
+   480,
+   1035,
+   411
+  ],
+  [
+   511,
+   1128,
+   480,
+   1128,
+   409
+  ],
+  [
+   512,
+   1223,
+   480,
+   1223,
+   409
+  ],
+  [
+   513,
+   1320,
+   477,
+   1320,
+   406
+  ],
+  [
+   514,
+   1404,
+   476,
+   1414,
+   411
+  ],
+  [
+   515,
+   1462,
+   495,
+   1490,
+   435
+  ],
+  [
+   516,
+   1512,
+   535,
+   1549,
+   480
+  ],
+  [
+   517,
+   1552,
+   598,
+   1603,
+   569
+  ],
+  [
+   518,
+   1566,
+   662,
+   1621,
+   655
+  ],
+  [
+   519,
+   1566,
+   748,
+   1622,
+   748
+  ],
+  [
+   520,
+   1567,
+   838,
+   1621,
+   838
+  ],
+  [
+   521,
+   1566,
+   931,
+   1622,
+   931
+  ],
+  [
+   522,
+   1568,
+   1020,
+   1621,
+   1020
+  ],
+  [
+   523,
+   1569,
+   1109,
+   1621,
+   1110
+  ],
+  [
+   524,
+   1556,
+   1183,
+   1606,
+   1200
+  ],
+  [
+   525,
+   1515,
+   1245,
+   1563,
+   1284
+  ],
+  [
+   526,
+   1460,
+   1285,
+   1490,
+   1345
+  ],
+  [
+   527,
+   1389,
+   1298,
+   1396,
+   1369
+  ],
+  [
+   528,
+   1320,
+   1299,
+   1320,
+   1365
+  ],
+  [
+   529,
+   1228,
+   1299,
+   1228,
+   1365
+  ],
+  [
+   530,
+   1136,
+   1298,
+   1136,
+   1366
+  ],
+  [
+   531,
+   1042,
+   1298,
+   1042,
+   1366
+  ],
+  [
+   532,
+   952,
+   1299,
+   952,
+   1366
+  ],
+  [
+   533,
+   864,
+   1302,
+   864,
+   1366
+  ],
+  [
+   534,
+   773,
+   1301,
+   773,
+   1367
+  ],
+  [
+   535,
+   685,
+   1301,
+   685,
+   1366
+  ],
+  [
+   536,
+   600,
+   1302,
+   581,
+   1360
+  ],
+  [
+   537,
+   536,
+   1282,
+   511,
+   1335
+  ],
+  [
+   538,
+   482,
+   1243,
+   435,
+   1279
+  ],
+  [
+   539,
+   445,
+   1194,
+   393,
+   1220
+  ],
+  [
+   540,
+   408,
+   1153,
+   362,
+   1174
+  ]
+ ],
+ "l2_gate_arrows": {
+  "A": [
+   408,
+   1362
+  ],
+  "B": [
+   181,
+   862
+  ],
+  "C": [
+   382,
+   353
+  ],
+  "D": [
+   616,
+   223
+  ],
+  "E": [
+   1363,
+   209
+  ],
+  "F": [
+   1674,
+   379
+  ],
+  "G": [
+   1795,
+   866
+  ],
+  "H": [
+   1658,
+   1323
+  ],
+  "J": [
+   1376,
+   1480
+  ]
+ },
+ "transfers": {
+  "F": {
+   "between": [
+    515,
+    516
+   ],
+   "l5_symbol": [
+    1586,
+    434
+   ],
+   "l2_symbol": [
+    1588,
+    426
+   ],
+   "l2_approach": [
+    1630,
+    411
+   ],
+   "nearby_gates": [
+    "E",
+    "G"
+   ]
+  },
+  "H": {
+   "between": [
+    525,
+    526
+   ],
+   "l5_symbol": [
+    1593,
+    1335
+   ],
+   "l2_symbol": [
+    1575,
+    1264
+   ],
+   "l2_approach": [
+    1615,
+    1292
+   ],
+   "nearby_gates": [
+    "G",
+    "J"
+   ]
+  }
+ },
+ "lift_symbols": [
+  {
+   "id": "lift-1",
+   "near_aisle": 503,
+   "l5_px": [
+    458,
+    380
+   ],
+   "l2_px": [
+    442,
+    340
+   ],
+   "gate": "C",
+   "neighbours": [
+    "B",
+    "D"
+   ]
+  },
+  {
+   "id": "lift-2",
+   "near_aisle": 507,
+   "l5_px": [
+    769,
+    345
+   ],
+   "l2_px": [
+    770,
+    262
+   ],
+   "gate": "D",
+   "neighbours": [
+    "C",
+    "E"
+   ]
+  },
+  {
+   "id": "lift-3",
+   "near_aisle": 512,
+   "l5_px": [
+    1187,
+    345
+   ],
+   "l2_px": [
+    1222,
+    260
+   ],
+   "gate": "E",
+   "neighbours": [
+    "D",
+    "F"
+   ]
+  },
+  {
+   "id": "lift-4",
+   "near_aisle": 516,
+   "l5_px": [
+    1640,
+    521
+   ],
+   "l2_px": [
+    1700,
+    485
+   ],
+   "gate": "F",
+   "neighbours": [
+    "E",
+    "G"
+   ]
+  },
+  {
+   "id": "lift-5",
+   "near_aisle": 525,
+   "l5_px": [
+    1630,
+    1253
+   ],
+   "l2_px": [
+    1695,
+    1194
+   ],
+   "gate": "H",
+   "neighbours": [
+    "G",
+    "J"
+   ]
+  },
+  {
+   "id": "lift-6",
+   "near_aisle": 529,
+   "l5_px": [
+    1192,
+    1423
+   ],
+   "l2_px": [
+    1221,
+    1425
+   ],
+   "gate": "J",
+   "neighbours": [
+    "H",
+    "A"
+   ]
+  },
+  {
+   "id": "lift-7",
+   "near_aisle": 534,
+   "l5_px": [
+    788,
+    1427
+   ],
+   "l2_px": [
+    772,
+    1425
+   ],
+   "gate": "J",
+   "neighbours": [
+    "H",
+    "A"
+   ]
+  },
+  {
+   "id": "lift-8",
+   "near_aisle": 538,
+   "l5_px": [
+    473,
+    1399
+   ],
+   "l2_px": [
+    457,
+    1339
+   ],
+   "gate": "A",
+   "neighbours": [
+    "B",
+    "J"
+   ]
+  }
+ ]
+}

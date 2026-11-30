@@ -1,0 +1,25 @@
+{
+  "engine": "1.4.2",
+  "checks": [
+    {
+      "case": "Verif.2.1",
+      "expected_s": 40,
+      "measured_s": 40.0,
+      "tolerance_s": 0.1,
+      "passed": true
+    },
+    {
+      "case": "Verif.3.1",
+      "people": 23,
+      "correct_exits": 23,
+      "passed": true
+    },
+    {
+      "case": "Verif.4.1",
+      "closed_at_s": 1,
+      "expected": "right",
+      "observed": "right",
+      "passed": true
+    }
+  ]
+}

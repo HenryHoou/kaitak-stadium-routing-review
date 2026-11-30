@@ -1,0 +1,32 @@
+{
+  "run_id": "run-20261125-184330",
+  "backend": "jupedsim",
+  "people": 9899,
+  "last_report_s": 35.0,
+  "event": {
+    "t_s": 30.5,
+    "type": "display",
+    "person": 828,
+    "display": "L2-W-D08",
+    "previous_gate": "L2-W-G-E",
+    "gate": "L2-W-G-F",
+    "followed": true
+  },
+  "approved_proposals": 1,
+  "websocket_types": [
+    "evaluation",
+    "facility",
+    "guidance",
+    "hello",
+    "run",
+    "state"
+  ],
+  "mongodb_counts": {
+    "readings": 7,
+    "guidance": 1,
+    "states": 7,
+    "evaluations": 7,
+    "facility_events": 1
+  },
+  "reading_source": "testbed:jupedsim"
+}
