@@ -7,7 +7,7 @@
 在现有团队仓库的上一级目录运行下面的命令，会创建独立目录，方便保留自己正在开发的版本。
 
 ~~~powershell
-git clone --branch zhuoshi/full-venue-handoff --single-branch https://github.com/zhuoshi52-bit/kaitak-stadium-twin.git zhuoshi-review
+git clone --branch main --single-branch https://github.com/HenryHoou/kaitak-stadium-routing-review.git zhuoshi-review
 cd zhuoshi-review/contributions/zhuoshi
 ~~~
 
@@ -30,6 +30,8 @@ cd zhuoshi-review/contributions/zhuoshi
 已按发布清单核对数据包中的 134 个文件，并解码全部 361 帧。逐分钟的入场前、行走中和已到站人数与结果报告一致，最后五分钟每帧位置都未改变的 5 名活跃观众也与末态快照一致。回放元数据记录的 5 个源文件中有 4 个与交接提交 `0fefac1` 的内容校验值有差异，比较后续改动的效果时，应先用同一组输入重新运行该提交作为基线。
 
 ## 复查全场寻路
+
+查看本次完整记录，可从[新版 Release 下载全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip)。将 ZIP 解压到本说明所在目录，按上文准备场景并启动看板，选择 `review-north-full`。以下命令用于从头复现实验。
 
 在本目录激活项目虚拟环境并解压发布数据，然后运行以下三条命令。
 

@@ -1,4 +1,10 @@
-# Kai Tak Main Stadium · 散场数字孪生原型（v0.1）
+# 启德主场馆 · 全场散场模拟
+
+修订版模拟 45,000 名观众从北舞台活动散场到指定交通终点，全员到站用时 189 分 49 秒模拟时间。原有课程模型启用了辅助移位。运行步骤、同机对照和几何检查见[中文交接说明](contributions/zhuoshi/HANDOFF.zh-CN.md)。
+
+[下载全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
+
+## 散场数字孪生原型（v0.1）
 
 基线：`docs/UGOD6100F_Technical_Roadmap_KaiTak_v7.5.pdf`（课程文件，不随仓库公开）。本原型在缩小的范围内跑通 M1–M5 闭环，所有场馆 ID 和下面列出的参数都是 **provisional（待组长确认）**。
 
