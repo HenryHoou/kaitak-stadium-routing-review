@@ -20,7 +20,10 @@ def group_index(binf, n):
 
 
 @njit(cache=True, parallel=True)
-def separate(x, y, binf, order, starts, same, rsum, cap, n):
+def separate(x, y, binf, order, starts, same, rsum, cap, n, person_ids=None):
+    """Apply and return bounded displacements from a single snapshot."""
+    source_x = x.copy()
+    source_y = y.copy()
     for i in prange(n):
         b = binf[i]
         px = 0.0; py = 0.0; cnt = 0
@@ -28,10 +31,15 @@ def separate(x, y, binf, order, starts, same, rsum, cap, n):
             j = order[k]
             if j == i or same[i] != same[j]:
                 continue
-            dx = x[i] - x[j]; dy = y[i] - y[j]
+            dx = source_x[i] - source_x[j]; dy = source_y[i] - source_y[j]
             d2 = dx * dx + dy * dy
             if d2 < 1e-8:
-                px += 0.008; py += 0.004; cnt += 1
+                # An overlapping pair gets opposite nudges, even when the
+                # caller shuffles the processing order between time steps.
+                first = i if person_ids is None else person_ids[i]
+                second = j if person_ids is None else person_ids[j]
+                sign = 1 if first < second else -1
+                px += sign * 0.008; py += sign * 0.004; cnt += 1
                 continue
             if d2 < rsum * rsum:
                 d = math.sqrt(d2)
@@ -42,3 +50,4 @@ def separate(x, y, binf, order, starts, same, rsum, cap, n):
             if m > cap:
                 px *= cap / m; py *= cap / m
             x[i] += px; y[i] += py
+    return x - source_x, y - source_y

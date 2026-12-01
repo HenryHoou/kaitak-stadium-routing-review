@@ -55,3 +55,5 @@ For the north-stage CPU experiment, build the graph once after extracting the da
 ## Verification
 
 Run `python -m pytest -q tests` in this directory. The delivery was checked with 31 passing tests, a clean dashboard build, a fresh build of the graph from the included model inputs and a three-minute, 45,000-person run from that graph. The delivered one-hour recording was produced in the working project and its final population was independently counted from the stored frame.
+
+The routing follow-up adds a reproducible floor-grid audit (`python -m sim_review.audit_floor_grid`) and reports the exact individual arrival times at 90% and 100% of the initial population. Run `python -m sim_review --minutes 600` for the longer comparison. It stops early if everyone reaches their assigned transport destination. See the [updated handoff](HANDOFF.zh-CN.md#复查全场寻路) for the comparison and archived replay.

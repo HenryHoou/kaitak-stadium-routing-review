@@ -10,7 +10,8 @@ from pathlib import Path
 import numpy as np
 from fastapi import APIRouter,HTTPException,Query
 
-DEFAULT_ROOT=Path(__file__).resolve().parents[2]/'zhuoshi-runs'/'assembly-arrivals'
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ROOT = PACKAGE_ROOT.parent / 'zhuoshi-runs' / 'assembly-arrivals'
 ROOT=Path(os.environ.get('KAITAK_ARRIVAL_RUNS',DEFAULT_ROOT))
 router=APIRouter(prefix='/api/assembly-arrivals')
 
@@ -18,7 +19,8 @@ router=APIRouter(prefix='/api/assembly-arrivals')
 def catalogue():
     paths=set(ROOT.rglob('arrival-replay.sqlite'))
     if ROOT == DEFAULT_ROOT:
-        paths.update((Path(__file__).resolve().parents[1] / 'recordings').rglob('arrival-replay.sqlite'))
+        for directory in (PACKAGE_ROOT / 'recordings', PACKAGE_ROOT / 'runs' / 'assembly-arrivals'):
+            paths.update(directory.rglob('arrival-replay.sqlite'))
     return {hashlib.sha256(str(p.resolve()).encode()).hexdigest()[:24]:p for p in paths}
 
 

@@ -14,7 +14,7 @@ from .final_build import MODEL
 from .flow_model import DEMAND
 
 from .route_choice import delay, seat_pick, station_fields
-from .recording import Recording
+from .recording import Recording, source_hashes as replay_source_hashes
 from . import row_passage, step_transfers
 
 CELL_LIMIT = 2
@@ -127,7 +127,7 @@ def floor_link(a,b,ptr,idx,portal):
 
 
 @njit(cache=True)
-def open_floor_step(i,c,j,previous,e_field,xy,z,areas,ptr,idx,cost,portal,grid,origin,pitch_start):
+def open_floor_step(i,c,j,previous,e_field,xy,z,areas,ptr,idx,cost,portal,grid,origin,pitch_start,retrying):
     """Compare forward floor neighbours once per edge, using local room ahead."""
     if portal.size==0 or not floor_link(c,j,ptr,idx,portal):
         return j
@@ -168,8 +168,44 @@ def open_floor_step(i,c,j,previous,e_field,xy,z,areas,ptr,idx,cost,portal,grid,o
             vx=xy[c,0]-xy[previous,0];vy=xy[c,1]-xy[previous,1]
             turn=-.12*(vx*ux+vy*uy)/max(.001,np.hypot(vx,vy))
         score=e_field[k]+cost[edge]+.20*crowd+.32*grid[target]+bx*ux+by*uy+turn
-        if score<best:chosen=k;best=score
+        if score >= best:
+            continue
+        # Ordinary transfers can use a cell vacated in the same round. Check
+        # before committing to a one-way seam where retreat would be illegal.
+        irreversible_span = seam and max(abs(target[0] - here[0]), abs(target[1] - here[1]),
+                                         abs(target[2] - here[2])) > 1 and not floor_link(k,c,ptr,idx,portal)
+        if (retrying or irreversible_span) and not clear_segment(
+                grid, origin, xy[c,0], xy[c,1], z[c], xy[k,0], xy[k,1], z[k]):
+            continue
+        chosen = k
+        best = score
     return chosen
+
+
+@njit(cache=True)
+def retreat_option(i,c,j,previous,fraction,x,y,height,speed,budget,field,xy,z,areas,
+                   ptr,idx,cost,portal,grid,origin,base_n,pitch_start):
+    """Find a legal detour after a failed transfer while still in the start cell."""
+    if not (0 < fraction < 1 and c < base_n and j < base_n and areas[c] != areas[j]):
+        return j, 0.
+    here = space(xy[c,0],xy[c,1],z[c],origin)
+    if space(x,y,height,origin) != here:
+        return j, 0.
+    target = space(xy[j,0],xy[j,1],z[j],origin)
+    if max(abs(target[0]-here[0]),abs(target[1]-here[1]),abs(target[2]-here[2])) <= 1:
+        return j, 0.
+    if not floor_link(c,j,ptr,idx,portal) or not floor_link(j,c,ptr,idx,portal):
+        return j, 0.
+    dx = x - xy[c,0]; dy = y - xy[c,1]; dz = height - z[c]
+    if max(abs(dx-fraction*(xy[j,0]-xy[c,0])), abs(dy-fraction*(xy[j,1]-xy[c,1])),
+           abs(dz-fraction*(z[j]-z[c]))) > 1e-6:
+        return j, 0.
+    distance = np.sqrt(dx*dx + dy*dy + dz*dz)
+    if distance <= 0 or distance > speed*budget:
+        return j, 0.
+    alternative = open_floor_step(i,c,j,previous,field,xy,z,areas,ptr,idx,cost,portal,
+                                  grid,origin,pitch_start,True)
+    return alternative, distance
 
 
 @njit(cache=True)
@@ -270,7 +306,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 load=grid[target_space]-(target_space==here)
                 distributed=pitch_start>=0 and (c<base_n or c>=pitch_start)
                 if distributed:
-                    alt=open_floor_step(i,c,j,previous[i],active_field,xy,z,areas,ptr,idx,cost,portal,grid,origin,pitch_start)
+                    alt=open_floor_step(i,c,j,previous[i],active_field,xy,z,areas,ptr,idx,cost,portal,grid,origin,pitch_start,waiting[i])
                     if alt!=j:events[5]+=1
                     j=alt
                 if c<base_n and load>0 and (not distributed or j==active_parent[c]):
@@ -361,6 +397,22 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 if blocked is not None:blocked[i]=dst[at]
                 if frac[i]==0:aim[i]=-1
                 waiting[i]=True;events[0]+=1
+                if steer and pitch_start>=0 and frac[i]>0:
+                    c=cell[i]; j=aim[i]; r=mode[i]
+                    active_field=field[ep[i]] if r<0 else branch_field[r]
+                    alternative, distance = retreat_option(
+                        i,c,j,previous[i],frac[i],x[i],y[i],height[i],speed[i],budgets[i],
+                        active_field,xy,z,areas,ptr,idx,cost,portal,grid,origin,base_n,pitch_start)
+                    if alternative != j:
+                        # Retrace the already walked segment. Both endpoints are
+                        # in the same (convex) occupancy cell, so its count holds.
+                        x[i]=xy[c,0]; y[i]=xy[c,1]; height[i]=z[c]
+                        frac[i]=0.; ox[i]=0.; oy[i]=0.; aim[i]=alternative
+                        if travel is not None: travel[i]+=distance
+                        budgets[i]-=distance/speed[i]
+                        events[5]+=1; events[6]+=1
+                        if budgets[i]>1e-7:
+                            following[nfollow]=i;nfollow+=1
                 continue
             if wait_since is not None and src[at]!=dst[at]:wait_since[i]=np.inf
             c=cell[i];j=aim[i];e=ep[i];r=mode[i]
@@ -402,11 +454,28 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 following[nfollow]=i;nfollow+=1
         active=following[:nfollow]
 
+def transport_outcome(arrival_times):
+    """Use the whole initial population as the denominator for both milestones."""
+    observed = np.sort(arrival_times[np.isfinite(arrival_times)])
+    population = len(arrival_times)
+    threshold = (9 * population + 9) // 10
+    completed = len(observed) == population
+    return dict(
+        arrived=len(observed),
+        completed=completed,
+        stop_reason='all_arrived' if completed else 'time_limit',
+        t90_s=float(observed[threshold - 1]) if threshold and len(observed) >= threshold else None,
+        t100_s=float(observed[-1]) if population and completed else None,
+    )
+
+
 def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False,record_assisted=False):
     from pathlib import Path
     from hashlib import sha256
-    source_hashes={p.name:sha256(p.read_bytes()).hexdigest() for p in
-                   (Path(__file__),Path(row_passage.__file__),Path(step_transfers.__file__))}
+    source_hashes = replay_source_hashes()
+    for module in (row_passage, step_transfers):
+        path = Path(module.__file__)
+        source_hashes[path.name] = sha256(path.read_bytes()).hexdigest()
     start=time.perf_counter();w=np.load(CACHE/'walk.npz');g=np.load(CACHE/'graph.npz')
     with np.load(CACHE/'registered-edges.npz') as registered:
         g={key:(registered[key] if key in registered.files else g[key]) for key in g.files}
@@ -449,7 +518,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         dest=dest/f'recorded-{int(quick_seconds)}s'
     dest.mkdir(parents=True,exist_ok=True)
     if assisted:
-        (dest/'trial-spec.json').write_text(json.dumps(dict(question='How many reach assigned transport within 60 minutes?',hypothesis='Staggered release and limited relocation can reduce persistent stalls',layout='north_end',inputs=source_hashes,people=m,departure_seed=1201,destination_seed=7,release_waves=20,release_window_s=1200,stuck_s=120,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step',seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
+        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',hypothesis='Staggered release and limited relocation can reduce persistent stalls',layout='north_end',inputs=source_hashes,people=m,departure_seed=1201,destination_seed=7,release_waves=20,release_window_s=1200,stuck_s=120,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step',seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
     atlas=json.loads((MODEL/'Arrival-event-north_end-area-atlas.json').read_bytes())
     recorder=None
     if record_assisted:
@@ -567,7 +636,9 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             if peak>CELL_LIMIT:raise RuntimeError(f'Physical cell overflow at {sim_t}s: {peak}')
             measured_peak=max(measured_peak,peak);checked_steps+=1;nonempty_steps+=int(bool(len(ids)))
             if step%120==0 or step==nstep-1 or finished:
+                stationary = (admitted[ids] <= sim_t - 300) & (last_move[ids] <= sim_t - 300)
                 frames_summary.append(dict(t_s=sim_t,walking=len(ids),arrived=int(np.isfinite(done).sum()),
+                    active_still_5min=int(np.count_nonzero(stationary)),
                     reached_concourse=int(np.isfinite(local_exit).sum()),bowl_at_concourse=int(np.sum(bowl & np.isfinite(local_exit))),not_yet_admitted=int(np.isinf(admitted).sum())))
         if metered and (step%120==0 or step==nstep-1 or finished):
             passed=bowl & np.isfinite(local_exit);down=passed & np.isnan(done)
@@ -575,7 +646,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
                 bowl_transport=int(sum(passed & np.isfinite(done))), bowl_walking_downstream=int(down.sum()),
                 bowl_downstream_still_5min=int(sum(down & (local_exit<=sim_t-300) & (last_move<=sim_t-300))))
         if quick_seconds and step and step%600==0:
-            print("Simulated minutes",sim_t/60,"bowl at concourse",frames_summary[-1]['bowl_at_concourse'],flush=True)
+            print("Simulated minutes", sim_t/60, json.dumps(frames_summary[-1]), flush=True)
         if step==nstep-1 or finished:break
         if not len(ids):continue
         order_rng.shuffle(ids)
@@ -600,18 +671,18 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         # source triangles use their exact path and the measured local density.
         sel=ids[(cell[ids]<base_n)&(aim[ids]>=0)&np.isnan(done[ids])]
         if len(sel):
-            sx=x[sel].copy();sy=y[sel].copy();before_x=sx.copy();before_y=sy.copy()
+            sx=x[sel];sy=y[sel]
             layer=np.rint(height[sel]/1.5).astype('i8')
             key=np.floor(sx/1.5).astype('i8')+8192*np.floor(sy/1.5).astype('i8')+8192**2*layer
             bins,iv=np.unique(key,return_inverse=True);starts,order=group_index(iv,len(bins))
-            separate(sx,sy,iv,order,starts,layer,.70,.10,len(sel))
-            dx=sx-before_x;dy=sy-before_y
+            dx,dy=separate(sx,sy,iv,order,starts,layer,.70,.10,len(sel),sel)
             scale=np.minimum(1.,np.maximum(0.,dt*speed[sel]-travel[sel])/np.maximum(1e-20,np.hypot(dx,dy)))
             slide_on_floor(sel,x,y,height,ox,oy,dx*scale,dy*scale,xy,areas,cell,aim,grid,origin)
     if quick_seconds:
         from pathlib import Path
         from hashlib import sha256
-        summary=dict(local_retargets=int(events[5]),mid_edge_retargets=int(events[6]),people=m,sim_s=sim_t,completed=bool(np.isfinite(done).all()),
+        outcome = transport_outcome(done)
+        summary=dict(local_retargets=int(events[5]),mid_edge_retargets=int(events[6]),people=m,sim_s=sim_t,**outcome,
                      max_active_per_cell=measured_peak,cell_size_m=RES,height_band_m=HEIGHT_BAND,
                      checked_steps=checked_steps,nonempty_steps=nonempty_steps,max_active_per_1_5m_bin=density_peak,
                      blocked_attempts=int(events[0]),resumed_after_wait=int(events[1]),
@@ -639,7 +710,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             summary.update(relocations=len(moves),people_relocated=int(rescued.sum()),arrived_after_relocation=int(np.sum(rescued & np.isfinite(done))),arrived_without_relocation=int(np.sum(~rescued & np.isfinite(done))))
         summary['state_file']=snapshot.name
         if record_assisted:
-            recorder.finish(dict(people=m,arrived=int(np.isfinite(done).sum()),relocations=len(relocations),
+            recorder.finish(dict(people=m,**outcome,sim_s=sim_t,relocations=len(relocations),
                 overview_bounds_m=[position.min(axis=0).tolist(),position.max(axis=0).tolist()]),[],admitted)
         summary['kernel_files_sha256']=source_hashes
         path=dest/f'north-{int(quick_seconds)}s.json' 

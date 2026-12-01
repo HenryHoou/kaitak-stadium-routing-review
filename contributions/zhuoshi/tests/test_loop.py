@@ -22,12 +22,12 @@ def run(venue, **kw):
 
 
 def test_m1_ids_are_consistent_across_files(venue):
-    zones = {f["id"] for f in json.load(open(M1_OUT / "zones.geojson"))["features"]}
-    lines = {f["id"] for f in json.load(open(M1_OUT / "lines.geojson"))["features"]}
+    zones = {f["id"] for f in json.loads((M1_OUT / "zones.geojson").read_text(encoding="utf-8"))["features"]}
+    lines = {f["id"] for f in json.loads((M1_OUT / "lines.geojson").read_text(encoding="utf-8"))["features"]}
     assert zones == set(venue.zones) and lines == set(venue.lines)
     assert all(e["from"] in zones and e["to"] in zones and e["line_id"] in lines for e in venue.edges)
     assert all(d["zone"] in zones and d["at_line"] in lines and set(d["serves"]) <= zones for d in venue.displays.values())
-    assert "FAIL" not in (M1_OUT / "qa_report.md").read_text().split("## Zones")[0].replace("0 failed", "")
+    assert "FAIL" not in (M1_OUT / "qa_report.md").read_text(encoding="utf-8").split("## Zones")[0].replace("0 failed", "")
 
 
 def test_m2_rejects_unknown_ids_and_repeats(venue):
