@@ -1,0 +1,128 @@
+{
+  "scenario": "One fixed-seed model trial per variant. No assisted relocation in any run.",
+  "variants": {
+    "control": "Instrumented model-review-v2 movement, verified to reproduce its entire replay.",
+    "only": "Solitary-bin free speed, directed forward and reverse edge duration fixes, and lateral position precision; local queue detours disabled.",
+    "revised": "Same speed fixes and lateral precision, with local queue detours enabled."
+  },
+  "population": 45000,
+  "graph_registration_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+  "only_to_revised_reported_kernel_sources_differ_only_at_detour_argument": true,
+  "ordered_seats_release_endpoint_sha256": "e0069df7a2e7f574a3000e2d8915172cbb307dc98c438b71fbdec817ba89d0c5",
+  "departure_seed": 1201,
+  "destination_seed": 7,
+  "measurement": "Path speed is total kernel walking distance per explicit active person-second. Capacity-rejected time is the unused portion of a route step after a physical cell rejected entry; walkers can also shift laterally in that step. The sampled low-speed fraction uses ten-second net displacement, excluding admission and arrival transitions. A null detour count means the partial-window count was not logged.",
+  "interpretation": "Within this seed, only-to-revised isolates enabling local detours. Control-to-only bundles multiple implementation changes. These contrasts do not establish individual contributions for the bundled changes or calibrated real-world speeds.",
+  "runs": {
+    "control": {
+      "t90_s": 10766.711025148721,
+      "t100_s": 13024.783323446887,
+      "frames_verified": 1304,
+      "replay_sha256": "988e86a542ab7a5a2fd3c0a651aeeae3efeaac47a4947167a4f07160c4623e3b",
+      "runner_sha256": "e7fc74b69ffc123a5a1ecbc8ceaade081f3ccd65f163b33102cd7271b81558ca",
+      "first_180_min": {
+        "observed_s": 10800.0,
+        "arrivals": 40598,
+        "active_person_s": 234513353.2166463,
+        "mean_density_limited_target_m_s": 0.5524078662999014,
+        "mean_realized_path_m_s": 0.21448094869791942,
+        "capacity_rejected_person_s": 174936300.78071535,
+        "capacity_rejected_fraction": 0.7459545411007238,
+        "sampled_net_speed_below_0_10_fraction": 0.732562962130132,
+        "local_detours_planned": 0
+      },
+      "full_run": {
+        "observed_s": 13025.0,
+        "arrivals": 45000,
+        "active_person_s": 239040667.26466244,
+        "mean_density_limited_target_m_s": 0.557590212564478,
+        "mean_realized_path_m_s": 0.2227147431223729,
+        "capacity_rejected_person_s": 176679263.73588616,
+        "capacity_rejected_fraction": 0.7391180160163684,
+        "sampled_net_speed_below_0_10_fraction": 0.7257509514918234,
+        "local_detours_planned": 0
+      }
+    },
+    "only": {
+      "t90_s": 10770.672534967869,
+      "t100_s": 13026.37101646112,
+      "frames_verified": 1304,
+      "replay_sha256": "590b22b54bbfdebe40e0032325c4677c46913ddd92f7596990667ce4b7ba5a16",
+      "runner_sha256": "954a07cb850861b95949e099a514fe8f8959862bdf6302705eceecc43aa44756",
+      "first_180_min": {
+        "observed_s": 10800.0,
+        "arrivals": 40569,
+        "active_person_s": 234304214.96878135,
+        "mean_density_limited_target_m_s": 0.5533762033908848,
+        "mean_realized_path_m_s": 0.21415520212841413,
+        "capacity_rejected_person_s": 175372889.83403206,
+        "capacity_rejected_fraction": 0.7484837174499772,
+        "sampled_net_speed_below_0_10_fraction": 0.7353725401599837,
+        "local_detours_planned": 0
+      },
+      "full_run": {
+        "observed_s": 13026.5,
+        "arrivals": 45000,
+        "active_person_s": 238921106.9984453,
+        "mean_density_limited_target_m_s": 0.5587472285060331,
+        "mean_realized_path_m_s": 0.22266380962364649,
+        "capacity_rejected_person_s": 177145795.1688606,
+        "capacity_rejected_fraction": 0.7414405424214502,
+        "sampled_net_speed_below_0_10_fraction": 0.7283301983702442,
+        "local_detours_planned": 0
+      }
+    },
+    "revised": {
+      "t90_s": 10783.90096608411,
+      "t100_s": 12981.842439832446,
+      "frames_verified": 1300,
+      "replay_sha256": "a6a27d575cad2da18b6da28ed797364242acad6b5056cfb9a72f2ba979a1d598",
+      "runner_sha256": "e8202382e975c87b237e984b8365e2284aff8f9d69aee1c4bfd966966e494400",
+      "first_180_min": {
+        "observed_s": 10800.0,
+        "arrivals": 40539,
+        "active_person_s": 232355950.75366196,
+        "mean_density_limited_target_m_s": 0.5533533361979834,
+        "mean_realized_path_m_s": 0.21666765748910793,
+        "capacity_rejected_person_s": 172893487.20886758,
+        "capacity_rejected_fraction": 0.7440889146504579,
+        "sampled_net_speed_below_0_10_fraction": 0.7312296390956956,
+        "local_detours_planned": null
+      },
+      "full_run": {
+        "observed_s": 12982.0,
+        "arrivals": 45000,
+        "active_person_s": 236942178.73297524,
+        "mean_density_limited_target_m_s": 0.558835817214519,
+        "mean_realized_path_m_s": 0.22521753105969705,
+        "capacity_rejected_person_s": 174652055.21851143,
+        "capacity_rejected_fraction": 0.7371083365251638,
+        "sampled_net_speed_below_0_10_fraction": 0.7241673860001738,
+        "local_detours_planned": 24831
+      }
+    }
+  },
+  "contrasts": {
+    "only_minus_control": {
+      "t90_s": 3.9615098191479774,
+      "t100_s": 1.587693014233082,
+      "first_180min_arrivals": -29,
+      "first_180min_mean_realized_path_m_s": -0.0003257465695052919,
+      "first_180min_capacity_rejected_percentage_points": 0.2529176349253426
+    },
+    "revised_minus_only": {
+      "t90_s": 13.228431116240245,
+      "t100_s": -44.52857662867427,
+      "first_180min_arrivals": -30,
+      "first_180min_mean_realized_path_m_s": 0.002512455360693805,
+      "first_180min_capacity_rejected_percentage_points": -0.4394802799519315
+    },
+    "revised_minus_control": {
+      "t90_s": 17.189940935388222,
+      "t100_s": -42.94088361444119,
+      "first_180min_arrivals": -59,
+      "first_180min_mean_realized_path_m_s": 0.002186708791188513,
+      "first_180min_capacity_rejected_percentage_points": -0.18656264502658892
+    }
+  }
+}

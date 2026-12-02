@@ -13,9 +13,33 @@ cd zhuoshi-review/contributions/zhuoshi
 
 运行环境、安装命令、MongoDB 配置和看板启动步骤见[运行说明](README.md#install-and-open-the-dashboard)。以下操作在看板启动后执行。
 
-## 12 月 2 日更新 · 终点、楼面与跨层连接
+## v3 · 步速、排队和绕行
 
-**新版完整回放。** 无辅助长场中，45,000 人都到达了各自指定的模型交通终点。最后一人于第 13,024.78 模拟秒到达，约 3 小时 37 分 5 秒，移位事件为 0。下载 ZIP 后解压到本说明所在目录，按下文准备课程场景并启动看板，选择 `model-review-v2-off-600min`。名称中的 600 分钟是观察上限，全员到站时自动结束。复现命令为 `python -m sim_review --minutes 600 --relocation off`。[下载新版 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/model-review-v2/model-review-v2-off-600min-replay.zip) · [长场独立核验](evidence/model-review/registered-unassisted-completion.json)
+v3 在关闭辅助移位的条件下，45,000 名观众全部走到各自分配的模型交通终点，用时 3 小时 36 分 22 秒。1,300 帧已逐人核验。按下文准备课程数据，将回放 ZIP 解压至 `contributions/zhuoshi/`，在看板中选择 `speed-review-v3-off-600min`。[下载 v3 全场 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/speed-review-v3/speed-review-v3-off-600min-replay.zip)
+
+审计里的“慢”指回放中相邻两帧之间前进得少。在 v2 无辅助全场回放中，十秒净速度低于 0.10 米/秒的区间占有效活动人时的 72.58%。每人累计低进度时间的中位数为 54.5 分钟，第 90 百分位为 142.5 分钟。两端位移很小的区间可以包含排队、缓行或折返。统计仅覆盖区间两端都在显式步行模拟中的人。[v2 全程及前 180 分钟的速度统计](evidence/model-review/speed-v2.json)
+
+本次在每个 0.5 秒运动步中分别累计密度规则给出的目标行程、沿实际路径走过的距离，以及容量检查拒绝通行后本步剩余的时间。按实际活动秒数加权，途中到站只计到站前的部分步长。路程包括行走、合法折返和侧向避让。因容量等待时仍可能侧移，这个等待指标和低速人时有重叠。
+
+测试找到了两处会影响观众速度的规则。密度采样格里只有一名观众时，现采用场景设定的自由步速 1.25 米/秒，格中有多人时仍按密度减速。改道时按实际选中的有向边结算通行时间。合成测试里一段长 2 米、登记耗时 4 秒的坡道，旧算法走完只需 1.60 秒，修订后用 0.25、0.5 和 1 秒步长均需 4 秒。
+
+另一个问题出在排队后的选择。合成短通道被占满时，旧规则会漏掉一条起步方向暂时背离目的地的空闲绕路。修订后，持续受阻的行人可以沿同一楼面上已有的有向步行边寻找短绕行路径，走每一步仍需满足容量和速度约束。测试中的 4.8 米绕路在第 8.84 秒走完。可运行 `python -m sim_review.benchmark_movement` 复核。[合成测试结果](evidence/model-review/speed-benchmarks.json)
+
+三次全场运行共用步行图、座位、出发时刻和终点，全程关闭辅助移位。对照组增加了计时，仍逐帧复现 v2。下表两列均速均按全程活动人时加权，实际路径均速包含等待。
+
+| 运行版本 | 目标均速（米/秒） | 实际路径均速（米/秒） | 十秒净速度低于 0.10 米/秒的人时占比 | 180 分钟已到站 | 90% 到站 | 全员到站 |
+|---|---:|---:|---:|---:|---:|---:|
+| v2 对照 | 0.558 | 0.223 | 72.58% | 40,598 | 2时59分27秒 | 3时37分05秒 |
+| 修正步速、边耗时及位置精度 | 0.559 | 0.223 | 72.83% | 40,569 | 2时59分31秒 | 3时37分06秒 |
+| v3 同时启用局部绕行 | 0.559 | 0.225 | 72.42% | 40,539 | 2时59分44秒 | 3时36分22秒 |
+
+v3 比 v2 提前 42.94 秒完成，90% 到站却推迟了 17.19 秒。修订组共规划了 24,831 次局部绕行，同一人可多次计数。模型因格子满员而拒绝通行后，当步剩余时间占全部显式活动人时的比例从 73.91% 降至 73.71%。这说明在本次固定输入下，容量等待仍占主要部分。现场的开放宽度、通行能力和实际步速还需用独立观测校准。[同输入逐帧核验](evidence/model-review/speed-comparison.json) · [三组完整指标及统计口径](evidence/model-review/speed-ablation.json)
+
+要复现 v3，请检出标签 `speed-review-v3`，解压课程数据，在本目录运行 `python -m sim_review.final_build all`，再运行 `python -m sim_review --minutes 600 --relocation off`。要复现中间组，在单独工作副本中将 `sim_review/run_final.py` 里 `main` 调用 `advance` 的最后一个参数从 `detours` 改为 `None`，使用相同图和命令运行。本次通过 114 项后端测试。
+
+## v2 · 终点、楼面与跨层连接
+
+v2 无辅助长场中，45,000 人都到达了各自指定的模型交通终点。最后一人于第 13,024.78 模拟秒到达，约 3 小时 37 分 5 秒，移位事件为 0。下载 ZIP 后解压到本说明所在目录，按下文准备课程场景并启动看板，选择 `model-review-v2-off-600min`。名称中的 600 分钟是观察上限，全员到站时自动结束。复现 v2 时先检出标签 `model-review-v2`，再运行 `python -m sim_review --minutes 600 --relocation off`。[下载 v2 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/model-review-v2/model-review-v2-off-600min-replay.zip) · [长场独立核验](evidence/model-review/registered-unassisted-completion.json)
 
 七个交通终点现分别登记接收格。四个终点使用图集里指定的楼面和接收区或点位。另三个终点原来仅按二维距离选楼面，旧接收格与场景登记高度相差约 4 至 9 米。修订后，这三个终点只接受在原点位邻域内、高度吻合且落在源楼面多边形内的格。重建后七组接收格互不重叠，分别与代价场的零值格完全吻合。按实际座位、出发分配与看台接驳复查，45,000 人各有通向指定终点的有向路线。登记文件里的位置和置信度有不同来源，现场仍需核实。[终点核验](evidence/model-review/transport-registration.json)
 

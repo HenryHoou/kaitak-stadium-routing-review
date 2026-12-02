@@ -1,0 +1,185 @@
+{
+  "baseline_release": "model-review-v2",
+  "scenario": "Fixed 45,000-person experiment; no auxiliary relocation; same graph, seats, destinations and scheduled releases.",
+  "certificate_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+  "checks": "Decoded every frame, checked individual admission and retirement times against replay states, validated outcomes against assigned registered cells, and compared every control timestamp, position and state with v2. At each minute, summed individual elapsed active time and checked path distance, model target distance budget and maximum reported within-step excess. The substep aggregates come from the instrumented kernel; replay chords independently bound its total distance from below.",
+  "units": "Distances are metres, speeds m/s and time-based fractions use active person-seconds. Half-second path speeds use accepted distance; replay samples use straight-line 3-D displacement only between two active observations. Neither includes pre-admission time.",
+  "revised_minus_control": {
+    "common_window_arrivals": -59,
+    "common_window_sampled_below_0_10_percentage_points": -0.133332303443634,
+    "full_t90_s": 17.189940935388222,
+    "full_t100_s": -42.94088361444119
+  },
+  "runs": {
+    "control": {
+      "frame_and_snapshot_assignment_verified_against_v2": true,
+      "all_arrival_times_match_recorded_states": true,
+      "all_frames_equal_to_v2": true,
+      "all_individual_terminal_state_arrays_equal_to_v2": true,
+      "final_registered_receiver_max_error_m": 0.0,
+      "cap_per_cell_max": 2,
+      "t90_s": 10766.711025148721,
+      "t100_s": 13024.783323446887,
+      "relocations": 0,
+      "max_abs_census_active_person_seconds_error": 1.9371509552001953e-06,
+      "checked_censuses": 219,
+      "frame_time_xyz_state_sha256": "c199cdee7b1be7515de6782f7a7570125bc9244a77fdb54b6f1516ebda646e5c",
+      "replay_sha256": "988e86a542ab7a5a2fd3c0a651aeeae3efeaac47a4947167a4f07160c4623e3b",
+      "kernel_summary_sha256": "70fbe86bb92546f8cf89358b6ed9a1166b5ae8b06c1a7bec2e407d1417a3cf88",
+      "run_final_py_sha256": "e7fc74b69ffc123a5a1ecbc8ceaade081f3ccd65f163b33102cd7271b81558ca",
+      "windows": {
+        "common": {
+          "simulation_s": 10800.0,
+          "frames": 1081,
+          "arrived": 40598,
+          "kernel": {
+            "active_person_s": 234513353.2166463,
+            "target_distance_budget_m": 129547021.06924269,
+            "walked_path_m": 50298646.480236575,
+            "mean_density_limited_target_m_s": 0.5524078662999014,
+            "mean_realized_path_m_s": 0.21448094869791942,
+            "step_path_speed_below_0_10_person_s": 167499116.5,
+            "max_step_budget_excess_m": 3.408829810724878e-05,
+            "unused_route_time_person_s": {
+              "edge_end_capacity": 108835805.21925437,
+              "edge_interior_capacity": 66100495.56146096,
+              "missing_successor": 0.0
+            }
+          },
+          "route_time_unused_fraction": 0.7459545411007238,
+          "kernel_step_below_0_10_fraction": 0.7142412754009033,
+          "sampled_active_person_s": 234096670.0,
+          "sampled_eligible_chord_sum_m": 40934031.76555822,
+          "sampled_net_speed_fractions": {
+            "identical_end_positions": 0.5944715488691061,
+            "below_0.05_m_s": 0.6630841865456694,
+            "below_0.10_m_s": 0.732562962130132,
+            "below_0.20_m_s": 0.7989161058976191
+          },
+          "sampled_seconds_below_0_10_per_person": {
+            "median": 3270.0,
+            "p90": 8520.0
+          }
+        },
+        "full": {
+          "simulation_s": 13025.0,
+          "frames": 1304,
+          "arrived": 45000,
+          "kernel": {
+            "active_person_s": 239040667.26466244,
+            "target_distance_budget_m": 133286736.47165781,
+            "walked_path_m": 53237880.805649914,
+            "mean_density_limited_target_m_s": 0.557590212564478,
+            "mean_realized_path_m_s": 0.2227147431223729,
+            "step_path_speed_below_0_10_person_s": 169128590.5,
+            "max_step_budget_excess_m": 3.408829810724878e-05,
+            "unused_route_time_person_s": {
+              "edge_end_capacity": 109838840.22673953,
+              "edge_interior_capacity": 66840423.50914664,
+              "missing_successor": 0.0
+            }
+          },
+          "route_time_unused_fraction": 0.7391180160163684,
+          "kernel_step_below_0_10_fraction": 0.7075306157539429,
+          "sampled_active_person_s": 238601630.0,
+          "sampled_eligible_chord_sum_m": 43613874.91560074,
+          "sampled_net_speed_fractions": {
+            "identical_end_positions": 0.5878847935783171,
+            "below_0.05_m_s": 0.6563841579791387,
+            "below_0.10_m_s": 0.7257509514918234,
+            "below_0.20_m_s": 0.7917282878578826
+          },
+          "sampled_seconds_below_0_10_per_person": {
+            "median": 3270.0,
+            "p90": 8550.0
+          }
+        }
+      }
+    },
+    "revised": {
+      "frame_and_snapshot_assignment_verified_against_v2": true,
+      "all_arrival_times_match_recorded_states": true,
+      "all_frames_equal_to_v2": null,
+      "all_individual_terminal_state_arrays_equal_to_v2": null,
+      "final_registered_receiver_max_error_m": 0.0,
+      "cap_per_cell_max": 2,
+      "t90_s": 10783.90096608411,
+      "t100_s": 12981.842439832446,
+      "relocations": 0,
+      "max_abs_census_active_person_seconds_error": 1.341104507446289e-06,
+      "checked_censuses": 218,
+      "frame_time_xyz_state_sha256": "430096055ba54aee46343f7f25228a19997d81e4cd00dbf2a4dde49779d5fa8a",
+      "replay_sha256": "a6a27d575cad2da18b6da28ed797364242acad6b5056cfb9a72f2ba979a1d598",
+      "kernel_summary_sha256": "ff2fdc02197cd53b31190d6e065a791960ac213ad05a9d7f6cf672f629baeac4",
+      "run_final_py_sha256": "e8202382e975c87b237e984b8365e2284aff8f9d69aee1c4bfd966966e494400",
+      "windows": {
+        "common": {
+          "simulation_s": 10800.0,
+          "frames": 1081,
+          "arrived": 40539,
+          "kernel": {
+            "active_person_s": 232355950.75366196,
+            "target_distance_budget_m": 128574940.5349932,
+            "walked_path_m": 50344019.55345046,
+            "mean_density_limited_target_m_s": 0.5533533361979834,
+            "mean_realized_path_m_s": 0.21666765748910793,
+            "step_path_speed_below_0_10_person_s": 165425801.5,
+            "max_step_budget_excess_m": 1.1368683772161603e-12,
+            "unused_route_time_person_s": {
+              "edge_end_capacity": 109064590.2929756,
+              "edge_interior_capacity": 63828896.915891975,
+              "missing_successor": 0.0
+            }
+          },
+          "route_time_unused_fraction": 0.7440889146504579,
+          "kernel_step_below_0_10_fraction": 0.7119499240860001,
+          "sampled_active_person_s": 231939600.0,
+          "sampled_eligible_chord_sum_m": 40918166.70514769,
+          "sampled_net_speed_fractions": {
+            "identical_end_positions": 0.5844871250963612,
+            "below_0.05_m_s": 0.6572328744207544,
+            "below_0.10_m_s": 0.7312296390956956,
+            "below_0.20_m_s": 0.7992740351367339
+          },
+          "sampled_seconds_below_0_10_per_person": {
+            "median": 3160.0,
+            "p90": 8420.0
+          }
+        },
+        "full": {
+          "simulation_s": 12982.0,
+          "frames": 1300,
+          "arrived": 45000,
+          "kernel": {
+            "active_person_s": 236942178.73297524,
+            "target_distance_budget_m": 132411776.08483085,
+            "walked_path_m": 53363532.49814614,
+            "mean_density_limited_target_m_s": 0.558835817214519,
+            "mean_realized_path_m_s": 0.22521753105969705,
+            "step_path_speed_below_0_10_person_s": 167072470.5,
+            "max_step_budget_excess_m": 1.1368683772161603e-12,
+            "unused_route_time_person_s": {
+              "edge_end_capacity": 110067266.3829096,
+              "edge_interior_capacity": 64584788.835601844,
+              "missing_successor": 0.0
+            }
+          },
+          "route_time_unused_fraction": 0.7371083365251638,
+          "kernel_step_below_0_10_fraction": 0.7051191619550535,
+          "sampled_active_person_s": 236503650.0,
+          "sampled_eligible_chord_sum_m": 43675463.52967712,
+          "sampled_net_speed_fractions": {
+            "identical_end_positions": 0.5778115475173428,
+            "below_0.05_m_s": 0.6503398996167712,
+            "below_0.10_m_s": 0.7241673860001738,
+            "below_0.20_m_s": 0.7918581383416281
+          },
+          "sampled_seconds_below_0_10_per_person": {
+            "median": 3160.0,
+            "p90": 8450.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -31,6 +31,38 @@ def movement_counts(counts):
     return {name: int(value) for name, value in zip(MOVEMENT_COUNT_NAMES, counts)}
 
 
+def speed_in_bins(counts):
+    """Commanded m/s for occupants of 1.5 m square density bins."""
+    rho = counts / 2.25
+    crowded = 1.25 * np.clip(1 - np.exp(-1.913 * (1 / rho - 1 / 5.4)), .35, 1.)
+    return np.where(counts == 1, 1.25, crowded)
+
+
+@njit(cache=True)
+def measure_step(ids, done, clock, dt, speed, travel, totals):
+    """Accumulate active person-time and actual path length after lateral separation."""
+    for i in ids:
+        elapsed = dt if np.isnan(done[i]) else min(dt, max(0., done[i] - clock))
+        if elapsed == 0.:
+            continue
+        distance = travel[i]
+        totals[0] += elapsed
+        totals[1] += elapsed * speed[i]
+        totals[2] += distance
+        if distance < .10 * elapsed:
+            totals[3] += elapsed
+        totals[4] = max(totals[4], distance - elapsed * speed[i])
+
+
+def speed_summary(totals, wait_seconds):
+    seconds, budget, distance, slow, excess = map(float, totals)
+    return dict(active_person_s=seconds, target_distance_budget_m=budget, walked_path_m=distance,
+                mean_density_limited_target_m_s=budget/seconds if seconds else None,
+                mean_realized_path_m_s=distance/seconds if seconds else None,
+                step_path_speed_below_0_10_person_s=slow, max_step_budget_excess_m=excess,
+                unused_route_time_person_s=dict(zip(MOVEMENT_COUNT_NAMES, map(float, wait_seconds))))
+
+
 def occupancy_grid(xy, z):
     # Source surfaces have separate raster origins. Share physical space even
     # when two graph nodes or an interpolated transfer occupy the same place.
@@ -88,13 +120,13 @@ def admit(ids, admitted, x,y,z, grid,origin, clock):
 
 
 @njit(cache=True)
-def slide_on_floor(sel,x,y,height,ox,oy,adjust_x,adjust_y,xy,areas,cell,aim,grid,origin):
+def slide_on_floor(sel,x,y,height,ox,oy,adjust_x,adjust_y,xy,areas,cell,aim,grid,origin,travel=None):
     for at,i in enumerate(sel):
         c=cell[i];j=aim[i]
         if areas[c]!=areas[j]:continue
         dx=adjust_x[at];dy=adjust_y[at]
         if (ox[i]+dx)**2+(oy[i]+dy)**2>LAT_MAX**2:continue
-        nx=np.float32(x[i]+dx);ny=np.float32(y[i]+dy)
+        nx=x[i]+dx;ny=y[i]+dy
         in_c=max(abs(nx-xy[c,0]),abs(ny-xy[c,1]))<=RES/2
         in_j=max(abs(nx-xy[j,0]),abs(ny-xy[j,1]))<=RES/2
         if not (in_c or in_j):continue
@@ -102,6 +134,8 @@ def slide_on_floor(sel,x,y,height,ox,oy,adjust_x,adjust_y,xy,areas,cell,aim,grid
         old=space(x[i],y[i],height[i],origin);new=space(nx,ny,height[i],origin)
         if old!=new:
             grid[old]-=1;grid[new]+=1
+        if travel is not None:
+            travel[i]+=np.hypot(nx-x[i],ny-y[i])
         ox[i]+=nx-x[i];oy[i]+=ny-y[i]
         x[i]=nx;y[i]=ny
 
@@ -132,6 +166,17 @@ def floor_link(a,b,ptr,idx,portal):
     for h in range(ptr[a],ptr[a+1]):
         if idx[h]==b and not portal[h]:return True
     return False
+
+
+@njit(cache=True)
+def registered_seconds(a, b, ptr, idx, cost):
+    # Local seat links are outside the base CSR; their stored successor field
+    # or their physical walking length supplies the runtime duration.
+    if a + 1 < len(ptr):
+        for h in range(ptr[a], ptr[a+1]):
+            if idx[h] == b:
+                return cost[h]
+    return 0.
 
 
 @njit(cache=True)
@@ -209,7 +254,8 @@ def retreat_option(i,c,j,previous,fraction,x,y,height,speed,budget,field,xy,z,ar
            abs(dz-fraction*(z[j]-z[c]))) > 1e-6:
         return j, 0.
     distance = np.sqrt(dx*dx + dy*dy + dz*dz)
-    if distance <= 0 or distance > speed*budget:
+    reverse_time = max(distance / max(speed, 1e-12), fraction * registered_seconds(j,c,ptr,idx,cost))
+    if distance <= 0 or reverse_time > budget + 1e-10:
         return j, 0.
     alternative = open_floor_step(i,c,j,previous,field,xy,z,areas,ptr,idx,cost,portal,
                                   grid,origin,pitch_start,True)
@@ -266,12 +312,64 @@ def local_heading(c,j,px,py,pz,previous,was_waiting,xy,z,areas,ptr,idx,portal,
     return u,selected
 
 
+DETOUR_WAIT_S = 5.
+DETOUR_RETRY_S = 20.
+DETOUR_STEPS = 12
+DETOUR_NODES = 64
+
+
+def detour_state(people):
+    # Row: remaining count, followed by the route in reverse order (including its start).
+    return np.zeros((people, DETOUR_STEPS+2), "i4"), np.zeros(people), np.zeros(1, "i8")
+
+
+@njit(cache=True)
+def plan_floor_detour(start, blocked_node, field, xy, z, areas, ptr, idx, portal, grid, origin, route):
+    """Find a directed ordinary-floor path past the occupied next cell."""
+    nodes = np.empty(DETOUR_NODES, np.int32)
+    parents = np.empty(DETOUR_NODES, np.int32)
+    depths = np.empty(DETOUR_NODES, np.int32)
+    nodes[0], parents[0], depths[0] = start, -1, 0
+    seen = {start}
+    head, size = 0, 1
+    while head < size:
+        node = nodes[head]
+        if depths[head] < DETOUR_STEPS:
+            for h in range(ptr[node], ptr[node+1]):
+                k = idx[h]
+                if portal[h] or k in seen or k == blocked_node or areas[k] != areas[start]:
+                    continue
+                if not np.isfinite(field[k]):
+                    continue
+                dx, dy = xy[k,0]-xy[node,0], xy[k,1]-xy[node,1]
+                if dx*dx+dy*dy > (.86)**2:
+                    continue
+                if not clear_segment(grid,origin,xy[node,0],xy[node,1],z[node],xy[k,0],xy[k,1],z[k]):
+                    continue
+                seen.add(k)
+                # Lower cost than the blocked node prevents immediately
+                # sending this walker back through it on the static route.
+                if field[k] < min(field[start],field[blocked_node]) or field[k] == 0:
+                    route[0], route[1] = depths[head]+1, k
+                    at, pos = head, 2
+                    while at >= 0:
+                        route[pos] = nodes[at]
+                        pos += 1
+                        at = parents[at]
+                    return True
+                if size < DETOUR_NODES:
+                    nodes[size], parents[size], depths[size] = k, head, depths[head]+1
+                    size += 1
+        head += 1
+    return False
+
+
 @njit(cache=True)
 def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ,dt,
             x,y,height,done,release,clock,bridge_area,areas,visits,base_n,local_exit,
             adaptive, branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
             preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None):
+            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None,wait_seconds=None,detours=None):
     active=ids.copy()
     budgets=np.full(len(cell),dt)
     flat=grid.reshape(-1)
@@ -308,6 +406,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 j=active_parent[c]
                 if j<0:
                     if reason_counts is not None: reason_counts[MISSING_SUCCESSOR]+=1
+                    if wait_seconds is not None: wait_seconds[MISSING_SUCCESSOR]+=budget
                     continue
                 if adaptive and c==start_cell[i] and seat_row[i]>=0:
                     j,quiet=seat_pick(i,c,e,seat_row,seat_ptr,target,aisle,field,parent,xy,z,bucket,count)
@@ -339,7 +438,23 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                         if score<best and clear_segment(grid,origin,x[i],y[i],height[i],xy[k,0],xy[k,1],z[k]):
                             best=score;j=k
                 aim[i]=j
-            if steer and budget==dt and c<base_n and (pitch_start<0 or waiting[i]):
+            on_detour = False
+            if detours is not None and steer and r<0 and (c<base_n or (pitch_start>=0 and c>=pitch_start)):
+                routes,retry_after,started=detours
+                route=routes[i]
+                count_left=route[0]
+                if count_left and route[count_left]==c:
+                    count_left-=1
+                    route[0]=count_left
+                if count_left:
+                    next_node=route[count_left]
+                    if route[count_left+1]!=c or (frac[i]>0 and j!=next_node):
+                        route[0]=0
+                    elif frac[i]==0 and not clear_segment(grid,origin,x[i],y[i],height[i],xy[next_node,0],xy[next_node,1],z[next_node]):
+                        route[0]=0
+                    else:
+                        j=next_node; aim[i]=j; on_detour=True
+            if steer and not on_detour and budget==dt and c<base_n and (pitch_start<0 or waiting[i]):
                 u,k=local_heading(c,j,x[i],y[i],height[i],previous[i],waiting[i],xy,z,areas,ptr,idx,
                                   portal,active_field,active_parent,grid,origin,base_n)
                 if k!=j:
@@ -350,6 +465,35 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                     frac[i]=max(0.,min(.999999,((x[i]-xy[u,0])*dx+(y[i]-xy[u,1])*dy)/max(1e-12,dx*dx+dy*dy)))
                     ox[i]=x[i]-xy[u,0]-frac[i]*dx
                     oy[i]=y[i]-xy[u,1]-frac[i]*dy
+            if (detours is not None and steer and not on_detour and r<0 and wait_since is not None
+                    and waiting[i] and clock-wait_since[i]>=DETOUR_WAIT_S
+                    and clock>=detours[1][i] and (c<base_n or (pitch_start>=0 and c>=pitch_start))):
+                detours[1][i]=clock+DETOUR_RETRY_S
+                target_box=space(xy[j,0],xy[j,1],z[j],origin)
+                if (target_box!=a and grid[target_box]>=CELL_LIMIT and areas[c]==areas[j]
+                        and a==space(xy[c,0],xy[c,1],z[c],origin) and floor_link(c,j,ptr,idx,portal)):
+                    rx,ry,rz=x[i]-xy[c,0],y[i]-xy[c,1],height[i]-z[c]
+                    distance=np.sqrt(rx*rx+ry*ry+rz*rz)
+                    duration=0.
+                    if distance>1e-9:
+                        aligned=max(abs(rx-frac[i]*(xy[j,0]-xy[c,0])),abs(ry-frac[i]*(xy[j,1]-xy[c,1])),
+                                    abs(rz-frac[i]*(z[j]-z[c])))<1e-6
+                        if not aligned or not floor_link(j,c,ptr,idx,portal):
+                            duration=np.inf
+                        else:
+                            duration=max(distance/speed[i],frac[i]*registered_seconds(j,c,ptr,idx,cost))
+                    if duration<=budget and plan_floor_detour(
+                            c,j,active_field,xy,z,areas,ptr,idx,portal,grid,origin,detours[0][i]):
+                        # Retrace only on the same registered, reversible edge,
+                        # entirely within this occupied cell and this time budget.
+                        budgets[i]-=duration; budget=budgets[i]
+                        x[i]=xy[c,0];y[i]=xy[c,1];height[i]=z[c]
+                        ox[i]=0.;oy[i]=0.;frac[i]=0.
+                        if travel is not None:travel[i]+=distance
+                        route=detours[0][i]
+                        j=route[route[0]]
+                        aim[i]=j
+                        detours[2][0]+=1
             cx,cy=xy[c,0],xy[c,1]; jx,jy=xy[j,0],xy[j,1]
             if c>=base_n and lanes is not None and wide is not None and (pitch_start<0 or (c<pitch_start and j<pitch_start)):
                 cx,cy=row_passage.shifted(c,lanes[i],wide,xy)
@@ -361,6 +505,10 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             next_f=branch_field[r-1,j] if crossed else active_field[j]
             if j==active_parent[c]:
                 duration=max(duration,f-next_f)
+            else:
+                # A difference of destination costs gives the edge time only
+                # on a shortest-path successor. Detours can be slower edges.
+                duration=max(duration,registered_seconds(c,j,ptr,idx,cost))
             remaining=1-frac[i]
             distance_left=((jx-x[i])**2+(jy-y[i])**2+(z[j]-height[i])**2)**.5
             time_left=max(duration*remaining,distance_left/max(speed[i],.04))
@@ -393,7 +541,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             nx=x[i]+piece*vx;ny=y[i]+piece*vy;nz=height[i]+piece*vz
             b=space(nx,ny,nz,origin)
             dst[at]=(b[0]*grid.shape[1]+b[1])*grid.shape[2]+b[2]
-            if reason_counts is not None and a!=b:
+            if (reason_counts is not None or wait_seconds is not None) and a!=b:
                 at_edge_end[at]=b==space(jx,jy,z[j],origin)
             proposal[at,0]=nx;proposal[at,1]=ny;proposal[at,2]=nz
             proposal[at,3]=frac[i]+remaining*ratio*scale*piece
@@ -422,13 +570,18 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                     if alternative != j:
                         # Retrace the already walked segment. Both endpoints are
                         # in the same (convex) occupancy cell, so its count holds.
+                        reverse_time=max(distance/speed[i], frac[i]*registered_seconds(j,c,ptr,idx,cost))
                         x[i]=xy[c,0]; y[i]=xy[c,1]; height[i]=z[c]
                         frac[i]=0.; ox[i]=0.; oy[i]=0.; aim[i]=alternative
                         if travel is not None: travel[i]+=distance
-                        budgets[i]-=distance/speed[i]
+                        budgets[i]-=reverse_time
                         events[5]+=1; events[6]+=1
                         if budgets[i]>1e-7:
                             following[nfollow]=i;nfollow+=1
+                        continue
+                if wait_seconds is not None:
+                    index=EDGE_END_CAPACITY if at_edge_end[at] else EDGE_INTERIOR_CAPACITY
+                    wait_seconds[index]+=budgets[i]
                 continue
             if wait_since is not None and src[at]!=dst[at]:wait_since[i]=np.inf
             c=cell[i];j=aim[i];e=ep[i];r=mode[i]
@@ -631,7 +784,10 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             Path(tmp_name).unlink(missing_ok=True)
     lanes=np.random.default_rng(93).integers(0,5,m,dtype='i1')
     travel=np.zeros(m)
+    speed_totals=np.zeros(5)
+    wait_seconds=np.zeros(len(MOVEMENT_COUNT_NAMES))
     wait_since=np.full(m,np.inf)
+    detours=detour_state(m)
     blocked=np.full(m,-1,'i8')
     last_move=np.zeros(m)
     if quick_seconds:
@@ -688,6 +844,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
                 frames_summary.append(dict(t_s=sim_t,walking=len(ids),arrived=int(np.isfinite(done).sum()),
                     unreachable_assignment=unserved,
                     movement_counts=movement_counts(reason_counts),
+                    speed_measurement=speed_summary(speed_totals,wait_seconds),
                     active_still_5min=int(np.count_nonzero(stationary)),
                     reached_concourse=int(np.isfinite(local_exit).sum()),bowl_at_concourse=int(np.sum(bowl & np.isfinite(local_exit))),not_yet_admitted=int(np.sum(reachable & np.isinf(admitted)))))
         if metered and (step%120==0 or step==nstep-1 or finished):
@@ -708,15 +865,14 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         keys,inv,cnt=np.unique(bins,return_inverse=True,return_counts=True)
         occ[last]=0;last=cell[ids];np.add.at(occ,last,1)
         if quick_seconds:density_peak=max(density_peak,int(cnt.max()))
-        rho=cnt[inv]/2.25
-        speed[ids]=1.25*np.clip(1-np.exp(-1.913*(1/rho-1/5.4)),.35,1.)
+        speed[ids]=speed_in_bins(cnt[inv])
         if adaptive:
             count.fill(0);np.add.at(count,bucket[cell[ids]],1)
         travel[ids]=0.
         advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ,dt,x,y,height,done,rel,sim_t,bridge,areas,visits,base_n,local_exit,
                 adaptive,branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
                 preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts)
+                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts,wait_seconds,detours)
         # Retain bounded soft separation within the same open grid cell. Narrow
         # source triangles use their exact path and the measured local density.
         sel=ids[(cell[ids]<base_n)&(aim[ids]>=0)&np.isnan(done[ids])]
@@ -727,17 +883,20 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             bins,iv=np.unique(key,return_inverse=True);starts,order=group_index(iv,len(bins))
             dx,dy=separate(sx,sy,iv,order,starts,layer,.70,.10,len(sel),sel)
             scale=np.minimum(1.,np.maximum(0.,dt*speed[sel]-travel[sel])/np.maximum(1e-20,np.hypot(dx,dy)))
-            slide_on_floor(sel,x,y,height,ox,oy,dx*scale,dy*scale,xy,areas,cell,aim,grid,origin)
+            slide_on_floor(sel,x,y,height,ox,oy,dx*scale,dy*scale,xy,areas,cell,aim,grid,origin,travel)
+        if quick_seconds:
+            measure_step(ids,done,sim_t,dt,speed,travel,speed_totals)
     if quick_seconds:
         from pathlib import Path
         from hashlib import sha256
         outcome = transport_outcome(done, unserved)
         summary=dict(local_retargets=int(events[5]),mid_edge_retargets=int(events[6]),people=m,sim_s=sim_t,**outcome,
-                     graph_registration_sha256=graph_digest,
+                     graph_registration_sha256=graph_digest,local_detours_planned=int(detours[2][0]),
                      unreachable_assignment=unserved,
                      max_active_per_cell=measured_peak,cell_size_m=RES,height_band_m=HEIGHT_BAND,
                      checked_steps=checked_steps,nonempty_steps=nonempty_steps,max_active_per_1_5m_bin=density_peak,
                      blocked_attempts=int(events[0]),resumed_after_wait=int(events[1]),
+                     speed_measurement=speed_summary(speed_totals,wait_seconds),
                      movement_counts=movement_counts(reason_counts),
                      lateral_alternatives_completed=int(events[2]),diagonal_alternatives_completed=int(events[3]),
                      row_sideways_cell_moves=int(events[4]),eligible_not_admitted=int(np.sum(reachable&(rel<=sim_t)&np.isinf(admitted))),

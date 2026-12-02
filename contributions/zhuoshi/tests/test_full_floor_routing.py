@@ -71,3 +71,15 @@ def test_diagonal_neighbour_can_use_a_vacancy_created_this_round():
     accepted = settle(keys[[0, 1, 1]], keys[[1, 2, 2]], grid.reshape(-1), CELL_LIMIT)
     assert accepted.all()
     assert (grid[start], grid[middle], grid[outward]) == (0, 1, 2)
+
+
+def test_partial_retreat_observes_the_reverse_edges_own_duration():
+    graph = fork()
+    graph["cost"][2] = 9.  # Edge 1 -> 0 takes 9 seconds in this direction.
+    fraction = .2 / float(graph["xy"][1,0])
+    args = (0, 0, 1, -1, fraction, .2, 0., 0., .4)
+    # Walking-speed budget alone would allow the 0.2 m retreat in 0.5 s.
+    # Its registered time is 9 * (0.2/1.8) = 1 second.
+    assert retreat_option(*args, .5, FIELD, **graph, base_n=4) == (1, 0.)
+    chosen, walked = retreat_option(*args, 1.01, FIELD, **graph, base_n=4)
+    assert chosen == 2 and walked == pytest.approx(.2)

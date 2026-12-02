@@ -1,0 +1,80 @@
+{
+  "release": "model-review-v2",
+  "observed_people": 45000,
+  "auxiliary_relocations": 0,
+  "replay_sha256": "f545b0c2e88ad005d189983fbc81c4420e076bb288f2bd145a33d458db75efde",
+  "terminal_state_sha256": "f182a65ece33ab7c754ddc1bc1720d44becc16362e7a6c0ac67a87e31033f792",
+  "graph_certificate_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+  "sampling": "Three-dimensional displacement divided by interval duration, requiring state 1 at both ends. Weighted by interval seconds. Per-spectator percentiles include all 45,000 people. An unchanged endpoint pair does not establish continuous stationary time.",
+  "samples": {
+    "first_180_min": {
+      "end_s": 10800.0,
+      "frames": 1081,
+      "interval_counts_by_seconds": {
+        "10": 1080
+      },
+      "eligible_active_person_s": 234096670,
+      "person_s": {
+        "identical_end_positions": 139163810,
+        "below_0.05_m_s": 155225800,
+        "below_0.10_m_s": 171490550,
+        "below_0.20_m_s": 187023600
+      },
+      "fraction": {
+        "identical_end_positions": 0.5944715488691061,
+        "below_0.05_m_s": 0.6630841865456694,
+        "below_0.10_m_s": 0.732562962130132,
+        "below_0.20_m_s": 0.7989161058976191
+      },
+      "per_spectator_time_below_0_10": {
+        "sum_person_s": 171490550.0,
+        "median_s": 3270.0,
+        "p90_s": 8520.0
+      }
+    },
+    "full": {
+      "end_s": 13025.0,
+      "frames": 1304,
+      "interval_counts_by_seconds": {
+        "10": 1302,
+        "5": 1
+      },
+      "eligible_active_person_s": 238601630,
+      "person_s": {
+        "identical_end_positions": 140270270,
+        "below_0.05_m_s": 156614330,
+        "below_0.10_m_s": 173165360,
+        "below_0.20_m_s": 188907660
+      },
+      "fraction": {
+        "identical_end_positions": 0.5878847935783171,
+        "below_0.05_m_s": 0.6563841579791387,
+        "below_0.10_m_s": 0.7257509514918234,
+        "below_0.20_m_s": 0.7917282878578826
+      },
+      "per_spectator_time_below_0_10": {
+        "sum_person_s": 173165360.0,
+        "median_s": 3270.0,
+        "p90_s": 8550.0
+      }
+    }
+  },
+  "journey_time_reference": {
+    "static_seat_anchor_to_assigned_receiver": {
+      "sum_person_s": 46880561.79550934,
+      "median_s": 975.1247863769531,
+      "p90_s": 1528.9154907226562
+    },
+    "observed_scheduled_release_to_arrival": {
+      "sum_person_s": 244404808.86475384,
+      "median_s": 5258.3813165356205,
+      "p90_s": 10112.994699811192
+    },
+    "observed_admission_to_arrival": {
+      "sum_person_s": 239040667.264662,
+      "median_s": 5023.023397887006,
+      "p90_s": 10063.363510931047
+    },
+    "note": "Static costs use the registered directed graph at the original seat anchor. The runtime refines pitch paths and meters stand admissions. These are different reference clocks; their difference is not measured queue duration. Admission can follow scheduled release."
+  }
+}
