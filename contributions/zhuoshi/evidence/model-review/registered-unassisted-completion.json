@@ -1,0 +1,84 @@
+{
+  "task": "Unassisted completion check on the registered graph",
+  "registered_pair_file": "registered-graph-ablation.json",
+  "build_and_simulation_source_commit": "5135782c15c04e29d34a4381f732d870a0d8806b",
+  "duration_limit_s": 36000,
+  "population": 45000,
+  "registered_graph_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+  "prepared_demand_sha256": "05b5f66bf6b6a67caaf8311abb63d9f005c30246d6488dff20b800b6c663a9f4",
+  "ordered_assignment_sha256": "1ac293bad5ed0e7c2694c812ad6f61af95461d878c2588715f115ce671d4085a",
+  "initial_xyz_and_states_sha256": "e27227b0e1c87f89deb2edc7128d51f738e8f9e573a6e175a491c2d6473aa8a1",
+  "verified_same_registered_graph_demand_assignments_release_schedule_and_kernels": true,
+  "identical_unassisted_prefix": {
+    "shorter_run_limit_s": 12000,
+    "first_frame_s": 0.0,
+    "last_compared_frame_s": 12000.0,
+    "identical_frames": 1201,
+    "match": "Every timestamp, decompressed float32 XYZ byte and state byte equal.",
+    "common_time_position_state_stream_sha256": "a729e3be617ef8606a93180d059b66baccf963c8508bb5ca15adaa822b5daafd"
+  },
+  "run": {
+    "command": "python -m sim_review --minutes 600 --relocation off",
+    "at_common_frame": {
+      "frame_s": 10800.0,
+      "not_yet_admitted": 0,
+      "active": 4402,
+      "arrived": 40598,
+      "unreachable_assignment": 0,
+      "recorded_local_handoff": 44288,
+      "active_identical_sampled_positions_last_300s": 253,
+      "active_stationary_at_least_300s": 253,
+      "relocated_spectators": 0,
+      "sampled_progress": {
+        "people": 45000,
+        "frames": 1081,
+        "first_s": 0.0,
+        "last_s": 10800.0,
+        "relocation_log": "sqlite",
+        "relocation_events": 0,
+        "active_at_both_ends_person_s": 234096670.0,
+        "excluded_relocation_person_s": 0.0,
+        "eligible_person_s": 234096670.0,
+        "identical_endpoint_fraction": 0.5944715488691061,
+        "net_speed_below_fraction": {
+          "0.05": 0.6630841865456694,
+          "0.1": 0.732562962130132,
+          "0.2": 0.7989161058976191
+        },
+        "per_spectator_seconds_below_0_10_m_s": {
+          "median": 3270.0,
+          "p90": 8520.0
+        }
+      }
+    },
+    "at_last_frame": {
+      "frame_s": 13025.0,
+      "not_yet_admitted": 0,
+      "active": 0,
+      "arrived": 45000,
+      "active_stationary_at_least_300s": 0,
+      "unreachable_assignment": 0,
+      "recorded_local_handoff": 45000,
+      "stop_reason": "all_arrived",
+      "t90_s": 10766.711025148721,
+      "t100_s": 13024.783323446887,
+      "arrived_without_recorded_local_handoff": 0,
+      "of_those_with_assisted_move": 0,
+      "assisted_relocations": 0,
+      "relocated_spectators": 0,
+      "arrived_with_relocation": 0,
+      "arrived_without_relocation": 45000
+    },
+    "t100_of_reachable_s": 13024.783323446887,
+    "reachable_assignments": 45000,
+    "unreachable_assignments": 0,
+    "static_seat_anchor_reachable": 45000,
+    "static_anchor_unreachable_runtime_served": 0,
+    "static_anchor_reachable_runtime_unserved": 0,
+    "max_arrived_distance_from_assigned_registered_receiving_cell_m": 0.0,
+    "checked_frames": 1304,
+    "checked_census_samples": 219,
+    "replay_sha256": "f545b0c2e88ad005d189983fbc81c4420e076bb288f2bd145a33d458db75efde",
+    "run_summary_sha256": "55129c67284c273398460efbbd74e90bf35b8b0e97f89c21479a8865d369180c"
+  }
+}

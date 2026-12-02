@@ -1,0 +1,208 @@
+{
+  "task": "Paired 200-minute relocation ablation on the registered graph with four mutually exclusive replay states",
+  "provenance": {
+    "build_and_simulation_source_commit": "5135782c15c04e29d34a4381f732d870a0d8806b",
+    "verified_runtime_and_builder_files_after_newline_normalization": [
+      "__main__.py",
+      "assisted_wave.py",
+      "connect.py",
+      "destinations.py",
+      "final_build.py",
+      "floor_grid.py",
+      "floor_seams.py",
+      "flow_model.py",
+      "ground_geometry.py",
+      "metered_exits.py",
+      "paths.py",
+      "pitch_grid.py",
+      "recording.py",
+      "route_choice.py",
+      "row_passage.py",
+      "run_final.py",
+      "step_transfers.py",
+      "vertical_links.py"
+    ],
+    "graph_description": "Fresh floor, vertical link and destination registration rebuild. The dedicated build directory contained the common graph and demand opened by both runs. Hashed caches after both runs and revalidated their registration certificate against the code, source inputs, and cached fields.",
+    "startup_registration_certificate_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+    "certificate_hash_matches_both_replay_metadata_and_run_summaries": true,
+    "cache_files_sha256": {
+      "runs/sim-review/cache-continuous/choice-edges.npz": "08e73bb3fe4bbf4b9facc2242103aa0efb416a7f1c3049d7e9b0691f27a228e0",
+      "runs/sim-review/cache-continuous/fields.npy": "395277563924df305d300007dfbafd92e472f3254318aed9812fc0f3e1b8cec2",
+      "runs/sim-review/cache-continuous/graph.npz": "27f0f801f55b918ef428329092123e54327fdfe7793681d14e75f6792ae0ad10",
+      "runs/sim-review/cache-continuous/registered-edges.npz": "972678b05ed89c9483f186996c822f73da50e3f5a7c0549eccf193b630c0adca",
+      "runs/sim-review/cache-continuous/remaining-time.npy": "91297b8ea38e5b15e1a3061f74fd506c577275814e853db39e5da386e7548737",
+      "runs/sim-review/cache-continuous/row-width-c0ad133fcc5dd8cc.npy": "be155a2b19590888e56cf94f374b3b0dc65677a245b014640da533ba933c445b",
+      "runs/sim-review/cache-continuous/sources.npy": "44f7d0b70a843d7bca943d879f3db21503b00937a17cde6088741bb994eb1e93",
+      "runs/sim-review/cache-continuous/successors.npy": "022dea6bcb40ad2fac87ef2aae86b0709ced9cd540c1b410a2afdf2447c8e760",
+      "runs/sim-review/cache-continuous/transport-destinations.json": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+      "runs/sim-review/cache-continuous/walk.npz": "fefcb9cd350e75effdcc319b3ee9fd37bbbdf38c46b5a1dc6cd3c632e1a9c548",
+      "runs/sim-review/cache-continuous/walking-seams.json": "0ea6e4dc2742629aab9b8ca8305168b361d2fb7b2ca6684fc0f7ad6aa6f7c729",
+      "runs/sim-review/repair-evidence.json": "0b7c33deb3982cc432c5a06efdbc3fd0f0242810c95fac843a2619c06a5d6e13"
+    },
+    "cache_manifest_sha256": "e8a4c74beb4bb6f29dd273eea1cc45a909d87122c30a1c427cf390f4014f76ab",
+    "prepared_demand_sha256": "05b5f66bf6b6a67caaf8311abb63d9f005c30246d6488dff20b800b6c663a9f4",
+    "recorded_atlas_sha256": "c482b329fc412d031a185ce1720d7d5fce6a76d505b51c61e5199971e78ab892",
+    "recorded_movement_sources_sha256": {
+      "run_final.py": "a4f1e475400b7875a9684dc8fbee2eb32eb9777f01f3bd642bbc99c7bfe6858d",
+      "route_choice.py": "b227bda82af72b7c94152dcd17bc7a986df1c07f6ae556ee9f9de6c59a2a3721",
+      "flow_model.py": "b4956e3a45be8d4bd484e8c2d7c7541bfd5a091d686b7d1d592166bda20a4cda",
+      "connect.py": "2b8d512f6f5abc518214562093482404cece92833b1f9a9acf6af390f074ad80",
+      "final_build.py": "31ce6c0bf2860a75c89e09c1507b354be83dd056d6da372874ef4f6799e834a3",
+      "row_passage.py": "3fc3c597ec95af0e1349eedabc86a5fa4391986c2bf06712983500801bae72a6",
+      "step_transfers.py": "4e9def9456137721a86d3024f1559d59cda649ae2fafa8957d221fb6e516cca4",
+      "assisted_wave.py": "5f147bf12a9494e2dce2abee664d8e29d8512c0fc1354d98111309459fdd9af3",
+      "pitch_grid.py": "28b9a3314c8a31385bacc63aba87b502b0c17a26e37e4e62cee6bf0f27d5e807",
+      "metered_exits.py": "4838dd99371de0cf1bc47182232246bbb3ed314638d65c1f7c23bc9d2e252d26"
+    }
+  },
+  "pairing": {
+    "population": 45000,
+    "duration_limit_s": 12000,
+    "common_comparison_frame_s": 10800.0,
+    "departure_seed": 1201,
+    "destination_seed": 7,
+    "assignment_fields": "All per-person replay metadata except actual admission time. Includes identity, seat, assigned destination, and scheduled release. Each ordered record was compared with prepared demand, seeded destinations and release times.",
+    "ordered_assignment_sha256": "1ac293bad5ed0e7c2694c812ad6f61af95461d878c2588715f115ce671d4085a",
+    "initial_xyz_and_states_sha256": "e27227b0e1c87f89deb2edc7128d51f738e8f9e573a6e175a491c2d6473aa8a1",
+    "non_intervention_trial_fields_match": true,
+    "kernel_file_digests_match": true
+  },
+  "validation": {
+    "integrity_check": "ok for both SQLite files",
+    "frame_checks": "Decoded every stored frame. Exactly 45,000 finite XYZ positions and one of four mutually exclusive states per person, monotone per-person state transitions, no missing 10-second frame, and an optional shorter last interval. Reconciled every stored census with its frame. Terminal person states and exact arrival milestones matched the saved snapshots.",
+    "events_check": "Every embedded relocation row matched its sidecar in sequence. At the comparison frame, only events strictly before its timestamp are counted because a frame at an event time precedes the move.",
+    "progress_method": "sim_review.audit_progress.audit(directory, until=common_comparison_frame_s). Net displacement between recorded samples. Denominator includes intervals with the person active at both ends, excluding intervals with a relocation. The common frame is the last timestamp shared by both recordings at or before 180 minutes. The statistic cannot separate a physical wait from slow or reversing travel."
+  },
+  "local_handoff_metric": "Count of spectators with a recorded local handoff time. This tracks the handoff event, not physical concourse occupancy or transport arrival. Assisted moves can bypass the normal transition event.",
+  "route_validation": "Recovered assigned destinations and release times from the pinned seeds. For metered handoffs, tested all admissible landing cells against each assigned destination field. For pitch origins, independently ran an unweighted reverse graph search from every applicable registered floor handoff and checked the origin attachment. Unreachable IDs were fixed in all frames, never admitted, moved, relocated or counted as arrivals. Arrival coordinates were checked against receiving cells reconstructed directly from registered geometry and against the zero-cost cells of the assigned destination field. Per-person status in metadata, snapshot and replay agree.",
+  "runs": {
+    "on": {
+      "command": "python -m sim_review --minutes 200 --relocation on",
+      "at_common_frame": {
+        "frame_s": 10800.0,
+        "not_yet_admitted": 0,
+        "active": 3592,
+        "arrived": 41408,
+        "unreachable_assignment": 0,
+        "recorded_local_handoff": 42814,
+        "active_identical_sampled_positions_last_300s": 0,
+        "active_stationary_at_least_300s": 0,
+        "relocated_spectators": 30619,
+        "sampled_progress": {
+          "people": 45000,
+          "frames": 1081,
+          "first_s": 0.0,
+          "last_s": 10800.0,
+          "relocation_log": "sqlite",
+          "relocation_events": 224229,
+          "active_at_both_ends_person_s": 230906900.0,
+          "excluded_relocation_person_s": 2242290.0,
+          "eligible_person_s": 228664610.0,
+          "identical_endpoint_fraction": 0.5124400754449935,
+          "net_speed_below_fraction": {
+            "0.05": 0.6225024939364251,
+            "0.1": 0.7253469174788351,
+            "0.2": 0.7966740458875555
+          },
+          "per_spectator_seconds_below_0_10_m_s": {
+            "median": 3130.0,
+            "p90": 8180.0
+          }
+        }
+      },
+      "at_last_frame": {
+        "frame_s": 12000.0,
+        "not_yet_admitted": 0,
+        "active": 1039,
+        "arrived": 43961,
+        "active_stationary_at_least_300s": 0,
+        "unreachable_assignment": 0,
+        "recorded_local_handoff": 42902,
+        "stop_reason": "time_limit",
+        "t90_s": 10544.15221480111,
+        "t100_s": null,
+        "assisted_relocations": 224789,
+        "relocated_spectators": 30630,
+        "arrived_with_relocation": 29611,
+        "arrived_without_relocation": 14350,
+        "arrived_without_recorded_local_handoff": 2058,
+        "of_those_with_assisted_move": 2058
+      },
+      "t100_of_reachable_s": null,
+      "reachable_assignments": 45000,
+      "unreachable_assignments": 0,
+      "static_seat_anchor_reachable": 45000,
+      "static_anchor_unreachable_runtime_served": 0,
+      "static_anchor_reachable_runtime_unserved": 0,
+      "max_arrived_distance_from_assigned_registered_receiving_cell_m": 0.0,
+      "checked_frames": 1201,
+      "checked_census_samples": 201,
+      "replay_sha256": "fcc753343fea2116086674f722724b17cbdbedde99839dbb5a4a1ed2cb9a2097",
+      "run_summary_sha256": "447ca5db879913ef5f20a9f5a4fbccce8ce60b1ecd88b4b43f70c959162b569d"
+    },
+    "off": {
+      "command": "python -m sim_review --minutes 200 --relocation off",
+      "at_common_frame": {
+        "frame_s": 10800.0,
+        "not_yet_admitted": 0,
+        "active": 4402,
+        "arrived": 40598,
+        "unreachable_assignment": 0,
+        "recorded_local_handoff": 44288,
+        "active_identical_sampled_positions_last_300s": 253,
+        "active_stationary_at_least_300s": 253,
+        "relocated_spectators": 0,
+        "sampled_progress": {
+          "people": 45000,
+          "frames": 1081,
+          "first_s": 0.0,
+          "last_s": 10800.0,
+          "relocation_log": "sqlite",
+          "relocation_events": 0,
+          "active_at_both_ends_person_s": 234096670.0,
+          "excluded_relocation_person_s": 0.0,
+          "eligible_person_s": 234096670.0,
+          "identical_endpoint_fraction": 0.5944715488691061,
+          "net_speed_below_fraction": {
+            "0.05": 0.6630841865456694,
+            "0.1": 0.732562962130132,
+            "0.2": 0.7989161058976191
+          },
+          "per_spectator_seconds_below_0_10_m_s": {
+            "median": 3270.0,
+            "p90": 8520.0
+          }
+        }
+      },
+      "at_last_frame": {
+        "frame_s": 12000.0,
+        "not_yet_admitted": 0,
+        "active": 1833,
+        "arrived": 43167,
+        "active_stationary_at_least_300s": 0,
+        "unreachable_assignment": 0,
+        "recorded_local_handoff": 45000,
+        "stop_reason": "time_limit",
+        "t90_s": 10766.711025148721,
+        "t100_s": null,
+        "assisted_relocations": 0,
+        "relocated_spectators": 0,
+        "arrived_with_relocation": 0,
+        "arrived_without_relocation": 43167,
+        "arrived_without_recorded_local_handoff": 0,
+        "of_those_with_assisted_move": 0
+      },
+      "t100_of_reachable_s": null,
+      "reachable_assignments": 45000,
+      "unreachable_assignments": 0,
+      "static_seat_anchor_reachable": 45000,
+      "static_anchor_unreachable_runtime_served": 0,
+      "static_anchor_reachable_runtime_unserved": 0,
+      "max_arrived_distance_from_assigned_registered_receiving_cell_m": 0.0,
+      "checked_frames": 1201,
+      "checked_census_samples": 201,
+      "replay_sha256": "fea62591cadd7e070ec66307a7f1f1169f0ce2e27bbbe6db2183b6a1ebd1f58e",
+      "run_summary_sha256": "e664ca688a7390270ad16bccca241d40874255df2899713c093bab5faf27fee3"
+    }
+  }
+}

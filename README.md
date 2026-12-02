@@ -1,8 +1,8 @@
 # 启德主场馆 · 全场散场模拟
 
-12 月 2 日更新了七个交通终点的接收格，并按源模型重新核对普通楼面、看台步级和扶梯的连接。45,000 人全场模拟支持在相同出发条件下开关辅助移位。模型检查、两组结果和复现命令见[中文交接说明](contributions/zhuoshi/HANDOFF.zh-CN.md)。
+12 月 2 日修正了七个交通终点中三处接收格错层的问题，并按源模型重新连接楼面、看台步级和扶梯。关闭辅助移位后，45,000 人全部到达各自指定的模型交通终点，用时约 3 小时 37 分 5 秒。模型检查、对照结果和复现命令见[中文交接说明](contributions/zhuoshi/HANDOFF.zh-CN.md)。
 
-[旧图 v1 全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
+[下载新图无辅助全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/model-review-v2/model-review-v2-off-600min-replay.zip) · [旧图 v1 辅助模式回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
 
 ## 散场数字孪生原型（v0.1）
 
