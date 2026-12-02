@@ -1,0 +1,113 @@
+{
+  "flight_records": 270,
+  "source_terminal_area_checks": {
+    "escalator": {
+      "no_verified_downhill_portal": 36,
+      "verified_downhill_portal": 26
+    },
+    "ramp": {
+      "insufficient_terminal_geometry_or_height": 4,
+      "verified_two_way_path": 4,
+      "one_verified_landing": 2
+    },
+    "stairs": {
+      "verified_two_way_path": 155,
+      "one_verified_landing": 23,
+      "insufficient_terminal_geometry_or_height": 2,
+      "two_landings_no_verified_through_path": 10
+    },
+    "steps": {
+      "verified_two_way_path": 5,
+      "two_landings_no_verified_through_path": 3
+    }
+  },
+  "atlas_bowl_transfers": {
+    "bowl_step": {
+      "verified_two_way_direct_edge": 584,
+      "no_supported_landing_pair": 1658,
+      "no_verified_direct_edge": 16
+    },
+    "bowl_incline": {
+      "no_compiled_flight_surface": 12,
+      "verified_two_way_path": 52,
+      "one_verified_landing": 28
+    }
+  },
+  "named_step_registration": {
+    "source_transfer_status": {
+      "registered_two_way": 584,
+      "no_supported_landing_pair": 1658,
+      "no_supported_step_segment": 16
+    },
+    "supported_directed_pairs": 2592,
+    "supported_pairs_present": 2592
+  },
+  "escalator_registration": {
+    "source_flight_status": {
+      "registered_downhill": 55,
+      "no_supported_ride_segment": 1,
+      "no_supported_landing_pair": 6
+    },
+    "supported_portal_pairs": 200,
+    "supported_pairs_present_downhill": 200,
+    "supported_pairs_with_coincident_reverse_portal": 0
+  },
+  "landing_xy_margin_m": 0.65,
+  "landing_height_tolerance_m": 0.35,
+  "floor_flight_contact_max_m": 2.4,
+  "scenario_excludes_elevators": {
+    "source_stacks": 71,
+    "atlas_transfer_records": 365,
+    "source_stacks_referenced_by_atlas": 67
+  },
+  "elevator_landing_evidence": {
+    "source_stacks": 71,
+    "source_stop_records": 247,
+    "source_stacks_with_at_least_two_distinct_levels": 67,
+    "atlas_referenced_source_stops": 239,
+    "verified_source_stops": 151,
+    "nearby_floor_only_unverified_stops": 91,
+    "other_unverified_stops": 5,
+    "stacks_with_at_least_two_verified_distinct_levels": 43,
+    "stacks_with_at_least_one_verified_two_end_atlas_record": 43,
+    "atlas_approach_sides": {
+      "no_supported_named_floor_approach": 257,
+      "verified_named_floor_approach": 464,
+      "source_and_atlas_height_disagree": 5,
+      "no_matching_source_stop": 4
+    },
+    "atlas_transfer_records_by_verified_ends": {
+      "one_end": 184,
+      "neither_end": 41,
+      "both_ends": 140
+    },
+    "service_simulated": false
+  },
+  "unresolved_source_facility_records": {
+    "stairs": 43,
+    "steps": 78,
+    "escalator": 2,
+    "ramp": 2
+  },
+  "atlas_failed_transfer_records": {
+    "bowl_step": 6,
+    "bowl_incline": 4,
+    "vertical": 6
+  },
+  "basis": [
+    "Stairs, steps and ramps need reciprocal ordinary edges at both landings and a reciprocal path inside the flight.",
+    "Contact endpoints must lie on their respective source floor and flight footprints.",
+    "Escalators require a portal joining height- and footprint-supported floor cells in the downhill direction.",
+    "Registration can also use an atlas transfer on its two named floors, with a source-supported ride. The separate terminal-area check uses only the flight pads.",
+    "Portal IDs are absent in the compiled graph. A matching edge establishes compatibility, not facility provenance.",
+    "Fixed reference elevations are used even for graded terminals. Unverified landings can require better height evidence.",
+    "Source inventory, atlas failures and flight results count different records and must not be added.",
+    "Named bowl steps are checked for direct edges near the two declared landing coordinates; an indirect route may exist."
+  ],
+  "rejected_incline_contacts_after_height_calibration": 0,
+  "compiled_inputs_sha256": {
+    "graph.npz": "27f0f801f55b918ef428329092123e54327fdfe7793681d14e75f6792ae0ad10",
+    "registered-edges.npz": "972678b05ed89c9483f186996c822f73da50e3f5a7c0549eccf193b630c0adca",
+    "walk.npz": "fefcb9cd350e75effdcc319b3ee9fd37bbbdf38c46b5a1dc6cd3c632e1a9c548"
+  }
+}

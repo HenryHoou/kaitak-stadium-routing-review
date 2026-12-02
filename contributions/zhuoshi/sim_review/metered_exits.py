@@ -13,6 +13,19 @@ from .final_build import MODEL, RES
 from .flow_model import DEMAND
 
 
+def departure_queues(ready, anchor, choices, endpoint, field):
+    """Queue only assignments served by the spectator's registered handoff."""
+    queues = []
+    for a, valid in enumerate(choices):
+        members = np.flatnonzero(anchor == a)
+        served = np.isfinite(field[:, np.asarray(valid, dtype=int)]).any(axis=1)
+        has_route = served[endpoint[members]]
+        ready[members[~has_route]] = np.inf
+        admitted = members[has_route]
+        queues.append(admitted[np.argsort(ready[admitted], kind="stable")])
+    return queues
+
+
 def plan(people, atlas, grid_graph, xy, z, bowl, release, endpoint, field, dest):
     domains=json.loads((MODEL/'Local-exit-domains-event-north_end.json').read_bytes())
     regions={r['aisle_id']:r for r in domains['regions']}
@@ -63,22 +76,26 @@ def plan(people, atlas, grid_graph, xy, z, bowl, release, endpoint, field, dest)
                     if any(ap.covers(segment.boundary.geoms[-1] if not segment.boundary.is_empty else shapely.Point(xy[k]*units)) and part.covers(segment)
                            for ap,part in shapes[aid,body]):
                         valid.append(int(k))
-                if not valid:raise ValueError(('missing concourse contact',ex))
-                max_snap=max(max_snap,float(np.linalg.norm(xy[valid[0]]-point)))
+                if valid:
+                    max_snap=max(max_snap,float(np.linalg.norm(xy[valid[0]]-point)))
                 anchors[key]=len(choices);choices.append(valid)
             anchor[i]=anchors[key]
-            if not any(np.isfinite(field[endpoint[i],k]) for k in choices[anchor[i]]):raise ValueError(('no onward route',seat,ex))
     rates=np.array([min(widths[name]) for name in gates])
     if np.any(rates<=0):raise ValueError('Missing positive aisle width')
     # Assume 1.25 m/s over the stored local 3-D distance and one person/s per metre.
     ready=release+distance/1.25
-    queues=[ids[np.argsort(ready[ids],kind='stable')] for a in range(len(choices)) for ids in [np.flatnonzero(anchor==a)]]
+    # A missing landing or onward route is permanent for this graph. Keep the
+    # spectator in the census, outside the FIFO used for reachable handoffs.
+    queues=departure_queues(ready,anchor,choices,endpoint,field)
     # Preserve the side of approach across the opening. Each seat gets a
     # transverse preference, with occupied cells available as a second choice.
     origins={s['seat_id']:s['xy'] for s in atlas['destinations']}
     preferred=np.zeros(len(bowl),'i4')
     used_landing=np.full(len(bowl),-1,'i4')
     for a,valid in enumerate(choices):
+        if not valid:
+            choices[a]=np.empty(0,dtype=int)
+            continue
         points=xy[valid]
         _,axes=np.linalg.eigh(np.cov(points.T)) if len(valid)>1 else (None,np.eye(2))
         direction=axes[:,-1]
@@ -90,6 +107,8 @@ def plan(people, atlas, grid_graph, xy, z, bowl, release, endpoint, field, dest)
     ptr=np.cumsum([0]+[len(q) for q in queues]);ids=np.concatenate(queues)
     cptr=np.cumsum([0]+[len(q) for q in choices]);cells=np.concatenate(choices)
     summary=dict(bowl=int(bowl.sum()),aisles=len(gates),registered_anchors=len(anchors),max_nearest_cell_offset_m=max_snap,
+                 anchors_without_supported_landing=sum(len(c)==0 for c in choices),
+                 unserved_assignments=int(np.sum(bowl & ~np.isfinite(ready))),
                  speed_m_s=1.25,release_basis='Prepared seat approach time and physical landing occupancy; no door service clock',
                  width_range_m=[float(min(rates)),float(max(rates))],distance_m_percentiles=np.percentile(distance[bowl],[0,50,95,100]).tolist())
     (dest/'gate-plan.json').write_text(json.dumps(summary,indent=2))

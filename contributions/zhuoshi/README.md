@@ -41,8 +41,12 @@ For the north-stage CPU experiment, build the graph once after extracting the da
 
 ~~~powershell
 .\.venv\Scripts\python -m sim_review.final_build all
+.\.venv\Scripts\python -m sim_review.destinations
+.\.venv\Scripts\python -m sim_review.audit_vertical_links
 .\.venv\Scripts\python -m sim_review --minutes 60
 ~~~
+
+Use `--relocation off` to keep the same release waves and destination allocation while disabling assisted moves. The current graph uses registered destination floors, supported planar crossings and source-matched facility landings. Registered inputs and graph files are checked at startup. Spectators with an unreachable assignment stay in the population and appear separately in the replay census. The following dated runs used earlier versions of the graph. [Current geometry and paired-run results](HANDOFF.zh-CN.md)
 
 ## Interpreting the results
 

@@ -1,0 +1,45 @@
+{
+  "scope": "Full-precinct transport destination registration in the released educational scenario",
+  "build_certificate_schema": 2,
+  "build_certificate_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+  "packaged_builder_sources_match": true,
+  "source_and_cache_hashes_verified": 29,
+  "destinations_checked": 7,
+  "nonempty_disjoint_receiving_sets": true,
+  "receiving_set_coverage": {
+    "exact_zero_cost_match_in_base_diagnostic_fields": 7,
+    "exact_zero_cost_match_in_registered_movement_fields": 7
+  },
+  "source_labels_as_recorded": {
+    "measured": 3,
+    "route": 2,
+    "inferred": 2
+  },
+  "basis_counts": {
+    "atlas receiving polygon on declared floor": 3,
+    "atlas point on declared floor": 1,
+    "scenario point and registered model elevation": 3
+  },
+  "source_note": "Confidence labels are copied from the release. Heights and receiving areas belong to the scenario.",
+  "cost_fields": {
+    "base": {
+      "file": "fields.npy",
+      "nodes": 1373764,
+      "scope": "Costs on graph.npz before the registered-edge replacement and source-local graph extension; for diagnostics only."
+    },
+    "movement": {
+      "file": "remaining-time.npy",
+      "nodes": 5307852,
+      "scope": "Costs on the registered directed network, which includes local seat connections and additional links. The runner refines pitch starts and stand receiving cells."
+    }
+  },
+  "demand": {
+    "population": 45000,
+    "destination_seed": 7,
+    "release_seed": 1201,
+    "reachable_at_original_seat_anchors": 45000,
+    "reachable_after_pitch_and_stand_handoff_planning": 45000,
+    "unreachable_after_planning": 0,
+    "destination_classes_with_unreachable_assigned_people": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "flat_surfaces": 783,
+  "flat_centers": 1297628,
+  "owner_mismatches": 0,
+  "invalid_polygons": 0,
+  "unchecked_centers": 0,
+  "outside_centers": 0,
+  "max_outside_m": 0.0,
+  "model_units_per_metre": 0.4256229246748016
+}

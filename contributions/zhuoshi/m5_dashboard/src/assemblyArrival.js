@@ -1,6 +1,7 @@
 import * as THREE from 'three'
-import { Line2 } from 'three/addons/lines/Line2.js'
-import { LineGeometry } from 'three/addons/lines/LineGeometry.js'
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js'
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js'
+import { walkingSegments } from './replayTrail.js'
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
 
 // Complete recorded and live microscopic movement in the same architectural
@@ -15,7 +16,7 @@ export async function assemblyArrival(view, root, manifest) {
   const cutPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),0)
   let savedClipping=null
   const matrix=new THREE.Matrix4().set(...manifest.model_to_scene.flat()), point=new THREE.Vector3(), transform=new THREE.Matrix4()
-  const colors=[new THREE.Color('#8598a7'),new THREE.Color('#66d7cf'),new THREE.Color('#e9b76c'),new THREE.Color('#94b9e0')]
+  const colors=[new THREE.Color('#8598a7'),new THREE.Color('#66d7cf'),new THREE.Color('#e9b76c'),new THREE.Color('#94b9e0'),new THREE.Color('#bd95a5')]
   const selectedColor=new THREE.Color('#fff0b4'),reroutedColor=new THREE.Color('#e779bb')
   const info=text=>{$('arrival-replay-status').textContent=text}
   const clock=seconds=>`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`
@@ -63,7 +64,7 @@ export async function assemblyArrival(view, root, manifest) {
         // Completed people have left the simulated space. Keep only the
         // selected endpoint marker, rather than stacking retired bodies.
         const elevation=positions[i*3+2]
-        const shown=(!band||(elevation>=band[0]&&elevation<band[1]))&&(state[i]===1||state[i]===2||(state[i]===3&&i===selection))
+        const shown=(!band||(elevation>=band[0]&&elevation<band[1]))&&(state[i]===1||state[i]===2||(state[i]>=3&&i===selection))
         const changed=rerouted.get(i)
         const color=i===selection?selectedColor:changed&&changed.t<=frame.t?reroutedColor:colors[state[i]]
         if(mesh.isPoints){
@@ -87,14 +88,21 @@ export async function assemblyArrival(view, root, manifest) {
       $('arrival-replay-time').value=String(time)
       const seated=state.reduce((n,s)=>n+(s===3),0),moving=state.reduce((n,s)=>n+(s===1||s===2),0)
       const verification=acceptanceLabel(run)
-      const assistance=run.assisted_scenario?` Assisted mode · ${run.result?.assisted_recoveries??live?.recoveries??0} recorded recoveries.`:''
-      info(`${clock(frame.t)} · ${moving.toLocaleString()} walking or queuing · ${seated.toLocaleString()} / ${run.people.toLocaleString()} ${run.terminal_label||'at seats'}. ${band?'Markers filtered by floor elevation. Counts cover all levels. ':''}${verification}.${assistance} Inferred, uncalibrated scenario.`)
+      const unreachable=state.reduce((n,s)=>n+(s===4),0)
+      const unavailable=unreachable ? ` ${unreachable.toLocaleString()} assigned journeys have no model route.` : ''
+      const assistance=run.relocation_enabled===false?' Assisted relocation off.':run.assisted_scenario?` Assisted mode · ${run.result?.assisted_recoveries??live?.recoveries??0} recorded recoveries in the recording.`:''
+      info(`${clock(frame.t)} · ${moving.toLocaleString()} walking or queuing · ${seated.toLocaleString()} / ${run.people.toLocaleString()} ${run.terminal_label||'at seats'}.${unavailable} ${band?'Markers filtered by floor elevation. Counts cover all levels. ':''}${verification}.${assistance} Inferred, uncalibrated scenario.`)
       if(personHistory){
         const arrival=personHistory.samples.find(s=>s[4]===3),released=personHistory.samples.find(s=>s[4]!==0)
         const facility=personHistory.events.findLast(e=>e.t<=frame.t&&e.kind==='facility_queue')?.kind_of_facility
         const crossing={door:'Passing through a doorway',elevator:'Using a lift',escalator:'Using an escalator',stairs:'Using stairs',steps:'Using steps',bowl_step:'Using the stepped aisle',bowl_incline:'Using the inclined aisle',ramp:'Using a ramp'}[facility]||'Using a connecting passage'
-        const status=state[selection]===0?'Waiting to leave':state[selection]===2?crossing:state[selection]===3?'Arrived':'Walking on the floor'
-        $('arrival-person-info').textContent=`Spectator ${selection+1} · ${personHistory.origin_label||personHistory.origin} → ${personHistory.destination_label||personHistory.seat_id}. ${status}. ${arrival?`Arrival ${clock(arrival[0])}${released?` · journey ${clock(arrival[0]-released[0])}`:''}.`:'This recording has not reached the destination.'}`
+        const status=state[selection]===0?'Waiting to leave':state[selection]===2?crossing:state[selection]===3?'Arrived':state[selection]===4?'No model route to the assigned destination':'Moving or waiting'
+        const moves = personHistory.events.filter(e => e.kind === 'relocation' && e.t < frame.t)
+        const latest = moves.at(-1)
+        const historyLabel = personHistory.relocation_history_complete
+          ? ` Assisted moves so far: ${moves.length}.${latest ? ` Last at ${clock(latest.t)} (${latest.distance_m.toFixed(1)} m).` : ''}`
+          : (run.relocation_enabled ?? run.assisted_scenario) ? ' Assistance history unavailable. Walking trail hidden.' : ''
+        $('arrival-person-info').textContent=`Spectator ${selection+1} · ${personHistory.origin_label||personHistory.origin} → ${personHistory.destination_label||personHistory.seat_id}. ${status}. ${arrival?`Arrival ${clock(arrival[0])}${released?` · journey ${clock(arrival[0]-released[0])}`:''}.`:'This recording has not reached the destination.'}${historyLabel}`
       }
     } catch(error) {playing=false;$('arrival-replay-play').textContent='Play';info(error.message)} finally {
       busy=false
@@ -107,16 +115,18 @@ export async function assemblyArrival(view, root, manifest) {
     if(!run)return
     $('arrival-operating-note').textContent=run.operating_note||'Facility access and operating directions have not been field-verified.'
     selection=Math.max(0,Math.min(run.people-1,Number($('arrival-person').value)-1));$('arrival-person').value=String(selection+1)
-    const serial=request,current=run,data=await get(`/api/assembly-arrivals/${run.key}/people/${selection}`)
-    if(serial!==request||current!==run)return
+    const serial=request,current=run,person=selection,data=await get(`/api/assembly-arrivals/${run.key}/people/${person}`)
+    if(serial!==request||current!==run||person!==selection)return
     personHistory=data
     if(trace){group.remove(trace);trace.geometry.dispose();trace.material.dispose()}
     const points=data.samples.filter(s=>s[4]!==0).map(s=>position(s[1],s[2],s[3]).clone().add(new THREE.Vector3(0,.12,0)))
     fullPoints=points
     trace=null
-    if(points.length>1){
-      const lineGeometry=new LineGeometry().setPositions(points.flatMap(p=>p.toArray()))
-      trace=new Line2(lineGeometry,new LineMaterial({color:'#ffdb8f',linewidth:3,fog:false,depthTest:true,depthWrite:false}));trace.renderOrder=20;group.add(trace)
+    const endpoints = walkingSegments(data, run)
+    if(endpoints.length){
+      const vertices=endpoints.flatMap(s=>{const p=position(s[1],s[2],s[3]);return [p.x,p.y+.12,p.z]})
+      const lineGeometry=new LineSegmentsGeometry().setPositions(vertices)
+      trace=new LineSegments2(lineGeometry,new LineMaterial({color:'#ffdb8f',linewidth:3,fog:false,depthTest:true,depthWrite:false}));trace.renderOrder=20;group.add(trace)
     }
     if(focus&&points.length){
       $('arrival-live-follow').checked=false

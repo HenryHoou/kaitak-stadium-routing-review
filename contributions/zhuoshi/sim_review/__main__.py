@@ -3,10 +3,13 @@ import argparse
 from numba import set_num_threads, config
 from .paths import CACHE, DEMAND
 from .run_final import main
+from .destinations import verify_registration
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--minutes", type=int, default=60)
+    parser.add_argument("--relocation", choices=("on", "off"), default="on",
+                        help="Enable or disable assisted relocation under the same departure schedule.")
     args = parser.parse_args()
     if args.minutes <= 0:
         parser.error("Choose a positive number of minutes.")
@@ -14,6 +17,10 @@ if __name__ == "__main__":
         parser.error("Extract course-data.zip into the directory containing this README.")
     if not (CACHE / "remaining-time.npy").is_file():
         parser.error("Build the shared walking graph with: python -m sim_review.final_build all")
+    try:
+        verify_registration(CACHE)
+    except ValueError as error:
+        parser.error(str(error))
     set_num_threads(min(8, config.NUMBA_NUM_THREADS))
     main(adaptive=True, quick_seconds=args.minutes * 60, metered=True, steer=True,
-         assisted=True, record_assisted=True)
+         assisted=True, record_assisted=True, relocation_enabled=args.relocation == "on")

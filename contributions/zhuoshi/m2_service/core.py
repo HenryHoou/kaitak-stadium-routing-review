@@ -37,7 +37,39 @@ class TwinSession:
             if len(matches)==1:zone_id=matches[0]
         if zone_id not in self.v.gates:
             raise Rejected(f"{zone_id} is not a gate in the venue manifest")
+        if (zone_id in self.closed) == (status == "closed"):
+            return None
         (self.closed.add if status == "closed" else self.closed.discard)(zone_id)
+        # The pending plan and its compliance sampling window use the old gate
+        # configuration. A replacement plan still needs its own approval.
+        self.eng.track = None
+        for display, gate in list(self.eng.active.items()):
+            if gate in self.closed:
+                del self.eng.active[display]
+                self.eng.assigned[display] = self.eng.default[display]
+        self.eng.unplanned.update(self.closed.intersection(self.eng.assigned.values()))
+        withdrawn = self.supersede_pending("rule:facility-changed")
+        if self.state:
+            self.state = {**self.state, **self.control_state()}
+        return withdrawn
+
+    def supersede_pending(self, reason):
+        proposal = self.eng.pending
+        if proposal is None:
+            return None
+        self.eng.pending = None
+        proposal.update(status="superseded", decided_t_s=self.t, decided_by=reason)
+        if self.state:
+            self.state = {**self.state, "pending_guidance": None}
+        return self._keep(proposal)
+
+    def control_state(self):
+        return {
+            "facilities": {g: ("closed" if g in self.closed else "open") for g in self.v.gates},
+            "displays": {d: g for d, g in self.eng.assigned.items() if g not in self.closed},
+            "redirected": sorted(d for d, g in self.eng.active.items() if g != self.eng.default[d]),
+            "pending_guidance": self.eng.pending["id"] if self.eng.pending else None,
+        }
 
     def actuation(self):
         """What the venue (or the testbed) must apply: approved display messages and closed gates."""
@@ -48,6 +80,8 @@ class TwinSession:
         v = self.v
         if batch.seq <= self.seq:
             raise Rejected(f"sequence {batch.seq} already received (last {self.seq})")
+        if batch.t_s < self.t:
+            raise Rejected(f"simulation time {batch.t_s} precedes the last reading at {self.t}")
         bad = [c.zone_id for c in batch.zone_counts if c.zone_id not in v.zones or not v.zones[c.zone_id]["monitored"]]
         bad += [c.line_id for c in batch.line_counts if c.line_id not in self.counting]
         if bad:
@@ -70,17 +104,16 @@ class TwinSession:
         kpis = self.est.kpis(zones)
         self.state = {
             "run_id": self.run_id, "seq": batch.seq, "t_s": batch.t_s, "ts": batch.ts, "zones": zones, "kpis": kpis,
-            "facilities": {g: ("closed" if g in self.closed else "open") for g in v.gates},
+            **self.control_state(),
             "gate_arrivals": {g: round(n, 0) for g, n in self.est.gate_in.items()}, "flows": flows,
-            "displays": dict(self.eng.assigned),
-            "redirected": sorted(d for d, g in self.eng.active.items() if g != self.eng.default[d]),
-            "pending_guidance": self.eng.pending["id"] if self.eng.pending else None,
             "compliance": self.eng.compliance, "latency_ms": None,
         }
         return self.state, events
 
     def decide(self, action, by, drop_zones=()):
         g = self.eng.decide(self.t, action, by, drop_zones, self.est.display_pass, self.est.line_net)
+        if g and self.state:
+            self.state = {**self.state, **self.control_state()}
         return self._keep(g) if g else None
 
     def _keep(self, g):

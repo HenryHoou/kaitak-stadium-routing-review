@@ -13,6 +13,32 @@ cd zhuoshi-review/contributions/zhuoshi
 
 运行环境、安装命令、MongoDB 配置和看板启动步骤见[运行说明](README.md#install-and-open-the-dashboard)。以下操作在看板启动后执行。
 
+## 12 月 2 日更新 · 终点、楼面与跨层连接
+
+七个交通终点现分别登记接收格。四个终点使用图集里指定的楼面和接收区或点位。另三个终点原来仅按二维距离选楼面，旧接收格与场景登记高度相差约 4 至 9 米。修订后，这三个终点只接受在原点位邻域内、高度吻合且落在源楼面多边形内的格。重建后七组接收格互不重叠，分别与代价场的零值格完全吻合。按实际座位、出发分配与看台接驳复查，45,000 人各有通向指定终点的有向路线。登记文件里的位置和置信度有不同来源，现场仍需核实。[终点核验](evidence/model-review/transport-registration.json)
+
+普通楼面的格中心和相邻格之间的整条步行线都按原始多边形检查，包括孔洞。783 个普通楼面共有 1,297,628 个格中心，越界数从旧图的 6,749 降至 0。两个区域相邻时，模型会查找登记门口、共用边界或同高度的实际重叠面。运行前会核对构图输入与缓存的校验值，旧图需要重建。[楼面检查](evidence/model-review/floor-grid.json)
+
+跨层检查要求两端落面匹配、方向正确且梯段内部能贯通。190 段楼梯中有 155 段验证了双向通路，62 项扶梯中有 55 项取得完整下行连接证据。看台图册的 2,258 条步级记录中，584 条验证了直接连接。电梯的 71 个梯井组里，43 组在至少两个不同楼层验证到门前的步行路径。课程场景未启用乘梯服务。其余记录的缺口包括落点附近没有合适的格、缺少标高或缺少整段支撑，不能据此判断现场设施能否通行。[跨层逐类说明](evidence/model-review/vertical-connections.zh-CN.md)
+
+解压原始课程数据后，在本目录运行以下命令。前两条构建并检查图，接下来的两次运行共享同一批人的座位、目的地和出发时刻，只改变是否允许辅助移位。
+
+~~~powershell
+python -m sim_review.final_build all
+python -m sim_review.destinations
+python -m sim_review --minutes 200 --relocation on
+python -m sim_review --minutes 200 --relocation off
+python -m sim_review.audit_progress runs/assembly-arrivals/north-without-relocation-12000s --until 10800
+~~~
+
+每分钟记录四个互斥人数：待进入步行模拟、移动或排队、已到指定终点、分配路线在图中不可达。四项之和应为 45,000。不可达人员保留身份和原分配，不占其他人的接驳队首。看台前段仍使用预制步行距离，抵达有空位的接收格后才进入逐步运动。回放的个人时间线标明辅助移位；相应采样区间的两端不连成步行线。整体到站指标使用全部 45,000 人作分母。
+
+要复核长时间低进度，可运行 `python -m sim_review.benchmark_movement`。在无辅助的合成测试中，单人以 0.25 米/秒走完 1.2 米需 4.80 秒；下游在第 2 秒放行后，队尾在第 2.96 秒到达。分钟日志分别统计目标格容量不足、途中格容量不足和缺少后继节点。前两项是被拒的运动尝试次数。连续十秒净位移很小，也可能来自等待、缓行或折返，不能直接换算为排队长度。[合成测试结果](evidence/model-review/movement-benchmarks.json)
+
+在旧图 `368ca25` 上另做了同条件对照。开启辅助时 45,000 人在 189 分 49 秒全部到站，共 160,775 次移位，涉及 27,167 人。关闭辅助时也全部到站，末人晚约 46 秒。前 180 分钟，净速度低于 0.10 米/秒的有效活动人时占比分别为 69.05% 和 70.17%。这些数字只描述这次固定输入。[旧图双组逐帧核验](evidence/model-review/legacy-graph-ablation.json)
+
+西半场审批演示也做了修正：设施状态变更会撤回未审批的旧提案，停止运行后拒收观测，时间倒退的批次会被拒绝。这条审批链独立于全场回放。现场比对还需要有来源的建筑出口和园区边界、各设施开放状态及实测流率。现有结果的完成时刻统一指到达指定交通接驳点。
+
 ## 演示一 · 按任务书验证观测与引导
 
 西半场包含 51 个分区、9,899 名观众。打开看板，选择 **JuPedSim (individual trajectories)** 和 **Duty manager approves**，保留默认的 D 门关闭事件，点击 **Start egress**。第 120 个模拟秒 D 门关闭。当右侧出现引导提案时点击 **Approve**，打开 **Live JuPedSim paths**，观察遵从指令的观众如何改道，以及后续每五秒上报的计数如何变化。
@@ -31,7 +57,7 @@ cd zhuoshi-review/contributions/zhuoshi
 
 ## 复查全场寻路
 
-查看本次完整记录，可从[新版 Release 下载全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip)。将 ZIP 解压到本说明所在目录，按上文准备场景并启动看板，选择 `review-north-full`。以下命令用于从头复现实验。
+下文记录 12 月 1 日的旧图实验，可从 [v1 Release 下载该场全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip)。将 ZIP 解压到本说明所在目录，按上文准备场景并启动看板，选择 `review-north-full`。要复现实验数值，请先检出提交 `368ca25`。
 
 在本目录激活项目虚拟环境并解压发布数据，然后运行以下三条命令。
 
@@ -51,7 +77,7 @@ python -m sim_review --minutes 600
 
 上述命令设置 600 分钟观察上限，全员到达指定交通终点时提前结束。启动看板后，可以打开[本机重跑结果](http://127.0.0.1:8036/?layout=north_end&view=building&scope=precinct&replay=north-connected-recovery-36000s&at=3600)。结果目录中的 `north-36000s.json` 给出停止原因、到达指标及逐分钟人数，`relocations.npz` 记录辅助移位。也可以直接将交付的回放 ZIP 解压到本目录，打开[归档回放](http://127.0.0.1:8036/?layout=north_end&view=building&scope=precinct&replay=review-north-full&at=3600)。
 
-## 同机运行结果
+## 12 月 1 日同机运行结果
 
 两组使用同一张重建图、45,000 人的座位、出发时刻和目标分配，均启用原有的辅助移位。人数与时间分别取自每组自己的完整运行。
 

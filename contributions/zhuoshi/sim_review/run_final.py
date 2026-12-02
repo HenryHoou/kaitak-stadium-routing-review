@@ -14,13 +14,21 @@ from .final_build import MODEL
 from .flow_model import DEMAND
 
 from .route_choice import delay, seat_pick, station_fields
-from .recording import Recording, source_hashes as replay_source_hashes
+from .recording import Recording, relocation_events, source_hashes as replay_source_hashes
 from . import row_passage, step_transfers
 
 CELL_LIMIT = 2
 HEIGHT_BAND = 1.5
 LAT_MAX = RES / 2
 K_LAT = 0.45
+# The first two counters partition rejected physical transfers. A missing graph
+# successor prevents a proposal altogether and is counted separately.
+EDGE_END_CAPACITY, EDGE_INTERIOR_CAPACITY, MISSING_SUCCESSOR = range(3)
+MOVEMENT_COUNT_NAMES = ("edge_end_capacity", "edge_interior_capacity", "missing_successor")
+
+
+def movement_counts(counts):
+    return {name: int(value) for name, value in zip(MOVEMENT_COUNT_NAMES, counts)}
 
 
 def occupancy_grid(xy, z):
@@ -263,13 +271,14 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             x,y,height,done,release,clock,bridge_area,areas,visits,base_n,local_exit,
             adaptive, branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
             preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1):
+            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None):
     active=ids.copy()
     budgets=np.full(len(cell),dt)
     flat=grid.reshape(-1)
     while len(active):
         src=np.empty(len(active),np.int64);dst=src.copy()
         proposal=np.empty((len(active),5))
+        at_edge_end=np.empty(len(active),np.bool_)
         following=np.empty_like(active)
         for at,i in enumerate(active):
             if blocked is not None:blocked[i]=-1
@@ -297,7 +306,9 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             j=aim[i]
             if j<0:
                 j=active_parent[c]
-                if j<0:continue
+                if j<0:
+                    if reason_counts is not None: reason_counts[MISSING_SUCCESSOR]+=1
+                    continue
                 if adaptive and c==start_cell[i] and seat_row[i]>=0:
                     j,quiet=seat_pick(i,c,e,seat_row,seat_ptr,target,aisle,field,parent,xy,z,bucket,count)
                     seat_stats[i,0]=j;seat_stats[i,1]=quiet
@@ -382,6 +393,8 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             nx=x[i]+piece*vx;ny=y[i]+piece*vy;nz=height[i]+piece*vz
             b=space(nx,ny,nz,origin)
             dst[at]=(b[0]*grid.shape[1]+b[1])*grid.shape[2]+b[2]
+            if reason_counts is not None and a!=b:
+                at_edge_end[at]=b==space(jx,jy,z[j],origin)
             proposal[at,0]=nx;proposal[at,1]=ny;proposal[at,2]=nz
             proposal[at,3]=frac[i]+remaining*ratio*scale*piece
             proposal[at,4]=take*piece
@@ -392,6 +405,9 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             take=proposal[at,4]
             if take<0:continue
             if not accepted[at]:
+                if reason_counts is not None:
+                    index=EDGE_END_CAPACITY if at_edge_end[at] else EDGE_INTERIOR_CAPACITY
+                    reason_counts[index]+=1
                 if wait_since is not None and not np.isfinite(wait_since[i]):
                     wait_since[i]=clock+dt-budgets[i]
                 if blocked is not None:blocked[i]=dst[at]
@@ -454,7 +470,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 following[nfollow]=i;nfollow+=1
         active=following[:nfollow]
 
-def transport_outcome(arrival_times):
+def transport_outcome(arrival_times, unreachable=0):
     """Use the whole initial population as the denominator for both milestones."""
     observed = np.sort(arrival_times[np.isfinite(arrival_times)])
     population = len(arrival_times)
@@ -463,15 +479,20 @@ def transport_outcome(arrival_times):
     return dict(
         arrived=len(observed),
         completed=completed,
-        stop_reason='all_arrived' if completed else 'time_limit',
+        stop_reason=('all_arrived' if completed else 'all_reachable_arrived'
+                     if len(observed) + unreachable == population else 'time_limit'),
         t90_s=float(observed[threshold - 1]) if threshold and len(observed) >= threshold else None,
         t100_s=float(observed[-1]) if population and completed else None,
     )
 
 
-def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False,record_assisted=False):
+def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False,record_assisted=False,
+         relocation_enabled=True):
     from pathlib import Path
     from hashlib import sha256
+    from .destinations import CERTIFICATE
+    registration = CACHE / CERTIFICATE
+    graph_digest = sha256(registration.read_bytes()).hexdigest() if registration.is_file() else None
     source_hashes = replay_source_hashes()
     for module in (row_passage, step_transfers):
         path = Path(module.__file__)
@@ -501,6 +522,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     shots={};tracks=[];track_t=[];ox=np.zeros(m);oy=np.zeros(m)
     grid,origin=occupancy_grid(xy,z)
     previous=np.full(m,-1,'i4');waiting=np.zeros(m,bool);events=np.zeros(7,'i8')
+    reason_counts=np.zeros(len(MOVEMENT_COUNT_NAMES),'i8')
     admitted=np.full(m,np.inf);order_rng=np.random.default_rng(91)
     measured_peak=0;checked_steps=0;nonempty_steps=0
     density_peak=0;frames_summary=[]
@@ -512,19 +534,28 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     if steer:
         if not quick_seconds:raise ValueError('Local steering trial requires --quick-seconds')
         dest=dest/'local-steering'
-    if assisted:dest=dest/'assisted-waves'/'connected-recovery'
+    if assisted:
+        mode_name = 'connected-recovery' if relocation_enabled else 'without-relocation'
+        dest=dest/'assisted-waves'/mode_name
     if record_assisted:
         if not assisted:raise ValueError('Recording this trial requires assisted waves')
         dest=dest/f'recorded-{int(quick_seconds)}s'
     dest.mkdir(parents=True,exist_ok=True)
     if assisted:
-        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',hypothesis='Staggered release and limited relocation can reduce persistent stalls',layout='north_end',inputs=source_hashes,people=m,departure_seed=1201,destination_seed=7,release_waves=20,release_window_s=1200,stuck_s=120,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step',seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
+        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',hypothesis='Staggered release and limited relocation can reduce persistent stalls',layout='north_end',inputs=source_hashes,people=m,departure_seed=1201,destination_seed=7,release_waves=20,release_window_s=1200,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
     atlas=json.loads((MODEL/'Arrival-event-north_end-area-atlas.json').read_bytes())
     recorder=None
     if record_assisted:
+        note = ('Twenty staggered departure waves. Stand approaches use prepared walking times. '
+                'The handoff waits for physical space; doors and walking ramps have no separate service clock. ')
+        note += ('Two-minute queues can trigger relocation along connected walking surfaces to a free onward step.'
+                 if relocation_enabled else 'Assisted relocation is disabled.')
         recorder=Recording([dict(p,release_s=float(t)) for p,t in zip(people,rel)],ep,atlas,
-                           directory=OUT.parent/'assembly-arrivals'/f'north-connected-recovery-{int(quick_seconds)}s',
-                           metadata=dict(assisted_scenario=True, operating_note='Twenty staggered departure waves. Stand approaches use prepared walking times. The handoff waits for physical space; doors and walking ramps have no separate service clock. Two-minute queues can trigger relocation along connected walking surfaces to a free onward step.'))
+                           directory=OUT.parent/'assembly-arrivals'/f'north-{mode_name}-{int(quick_seconds)}s',
+                           metadata=dict(assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled,
+                                         graph_registration_sha256=graph_digest,
+                                         relocation_event_log_complete=True,
+                                         relocation_event_timing='after_frame_at_same_time', operating_note=note))
     mode=np.full(m,-1,'i4');station_pick=mode.copy();quiet_pick=mode.copy()
     choice_time=np.full(m,np.nan);seat_stats=np.full((m,2),-1,'i4')
     preference=np.random.default_rng(72).logistic(0,16,m)
@@ -556,9 +587,13 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             field=np.hstack((field,pitch['field']))
             parent=np.hstack((parent,pitch['parent']))
             first=pitch['first']
-            parent[:,pitch_seats]=first
-            field[:,pitch_seats]=field[:,first]+np.maximum(.01,np.linalg.norm(xy[first]-xy[pitch_seats],axis=1)/1.25)
-            if not np.isfinite(field[:,pitch_seats]).all():raise ValueError('Unreachable pitch seat')
+            for e, targets in enumerate(first):
+                valid=targets>=0
+                parent[e,pitch_seats]=targets
+                field[e,pitch_seats]=np.inf
+                seats_ok, next_ok=pitch_seats[valid], targets[valid]
+                field[e,seats_ok]=field[e,next_ok]+np.maximum(.01,np.linalg.norm(xy[next_ok]-xy[seats_ok],axis=1)/1.25)
+            reachable=np.isfinite(field[ep,cell])
             seat_row[~bowl]=-1
             ptr=np.r_[ptr,np.full(pitch_start-base_n,ptr[-1],dtype=ptr.dtype),pitch['ptr'][1:]+ptr[-1]]
             idx=np.r_[idx,pitch['idx']];cost=np.r_[cost,pitch['cost']];portal=np.r_[portal,pitch['portal']]
@@ -585,7 +620,15 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     else:
         contacts=np.load(CACHE/'choice-edges.npz')['seat'] if (CACHE/'choice-edges.npz').exists() else np.empty((0,3),'i4')
         wide=row_passage.lane_offsets(xy,z,areas,base_n,parent,contacts,g['surf_id'],atlas,MODEL,w['anchors'])
-        np.save(certificate,wide)
+        # On/off trials may compute this cache concurrently on their first run.
+        from tempfile import NamedTemporaryFile
+        with NamedTemporaryFile(dir=CACHE, delete=False) as temp:
+            tmp_name=temp.name
+            np.save(temp,wide)
+        try:
+            os.replace(tmp_name,certificate)
+        finally:
+            Path(tmp_name).unlink(missing_ok=True)
     lanes=np.random.default_rng(93).integers(0,5,m,dtype='i1')
     travel=np.zeros(m)
     wait_since=np.full(m,np.inf)
@@ -599,7 +642,12 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         from . import metered_exits
         source_hashes['metered_exits.py']=sha256(Path(metered_exits.__file__).read_bytes()).hexdigest()
         ready,queues=metered_exits.plan(people,atlas,g,xy,z,bowl,rel,ep,field,dest)
+        reachable[bowl]=np.isfinite(ready[bowl])
         ordered=ordered[~bowl[ordered]]
+    unreachable = ~reachable
+    unserved = int(unreachable.sum())
+    if recorder:
+        recorder.set_unreachable(unreachable)
     print('Starting full run, adaptive =',adaptive,flush=True)
     sim_t=0.;dt=.5
     limit_s=quick_seconds
@@ -615,11 +663,11 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             tracks.append(np.c_[x[sample],y[sample],height[sample]].copy());track_t.append(sim_t)
         if step%1800==0 and step and not quick_seconds:
             shots[int(sim_t)]=(x.copy(),y.copy(),np.isfinite(done))
-        finished=np.isfinite(done).all()
+        finished=np.count_nonzero(np.isfinite(done))+unserved==m
         if recorder and (step%20==0 or finished or step==nstep-1):
             recorder.frame(sim_t,np.column_stack((x,y,height)),admitted,done)
         ids=np.flatnonzero(np.isfinite(admitted)&np.isnan(done))
-        if assisted and step and step%10==0 and step<nstep-1:
+        if assisted and relocation_enabled and step and step%10==0 and step<nstep-1:
             relocations.extend(assisted_wave.relocate(ids,sim_t,cell,aim,frac,x,y,height,ox,oy,previous,waiting,blocked,wait_since,
                 mode,ep,field,parent,branch_field,xy,z,base_n,pitch_start,
                 ptr,idx,portal,grid,origin,recovery_seen,recovery_tag))
@@ -638,8 +686,10 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             if step%120==0 or step==nstep-1 or finished:
                 stationary = (admitted[ids] <= sim_t - 300) & (last_move[ids] <= sim_t - 300)
                 frames_summary.append(dict(t_s=sim_t,walking=len(ids),arrived=int(np.isfinite(done).sum()),
+                    unreachable_assignment=unserved,
+                    movement_counts=movement_counts(reason_counts),
                     active_still_5min=int(np.count_nonzero(stationary)),
-                    reached_concourse=int(np.isfinite(local_exit).sum()),bowl_at_concourse=int(np.sum(bowl & np.isfinite(local_exit))),not_yet_admitted=int(np.isinf(admitted).sum())))
+                    reached_concourse=int(np.isfinite(local_exit).sum()),bowl_at_concourse=int(np.sum(bowl & np.isfinite(local_exit))),not_yet_admitted=int(np.sum(reachable & np.isinf(admitted)))))
         if metered and (step%120==0 or step==nstep-1 or finished):
             passed=bowl & np.isfinite(local_exit);down=passed & np.isnan(done)
             frames_summary[-1].update(bowl_queued=int(sum(bowl & (ready<=sim_t) & ~passed)),
@@ -666,7 +716,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ,dt,x,y,height,done,rel,sim_t,bridge,areas,visits,base_n,local_exit,
                 adaptive,branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
                 preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start)
+                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts)
         # Retain bounded soft separation within the same open grid cell. Narrow
         # source triangles use their exact path and the measured local density.
         sel=ids[(cell[ids]<base_n)&(aim[ids]>=0)&np.isnan(done[ids])]
@@ -681,14 +731,17 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     if quick_seconds:
         from pathlib import Path
         from hashlib import sha256
-        outcome = transport_outcome(done)
+        outcome = transport_outcome(done, unserved)
         summary=dict(local_retargets=int(events[5]),mid_edge_retargets=int(events[6]),people=m,sim_s=sim_t,**outcome,
+                     graph_registration_sha256=graph_digest,
+                     unreachable_assignment=unserved,
                      max_active_per_cell=measured_peak,cell_size_m=RES,height_band_m=HEIGHT_BAND,
                      checked_steps=checked_steps,nonempty_steps=nonempty_steps,max_active_per_1_5m_bin=density_peak,
                      blocked_attempts=int(events[0]),resumed_after_wait=int(events[1]),
+                     movement_counts=movement_counts(reason_counts),
                      lateral_alternatives_completed=int(events[2]),diagonal_alternatives_completed=int(events[3]),
-                     row_sideways_cell_moves=int(events[4]),eligible_not_admitted=int(np.sum((rel<=sim_t)&np.isinf(admitted))),
-                     held_before_scheduled_release=int((rel>sim_t).sum()),
+                     row_sideways_cell_moves=int(events[4]),eligible_not_admitted=int(np.sum(reachable&(rel<=sim_t)&np.isinf(admitted))),
+                     held_before_scheduled_release=int(np.sum(reachable & (rel>sim_t))),
                      runtime_s=round(time.perf_counter()-start,2),samples=frames_summary,
                      movement_sha256=source_hashes['run_final.py'])
         active=np.isfinite(admitted)&np.isnan(done)
@@ -697,7 +750,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         snapshot=dest/f'north-{int(quick_seconds)}s-state.npz'
         np.savez_compressed(snapshot,seat=np.array([p['seat_id'] for p in people]),release=rel,admitted=admitted,
                             concourse=local_exit,arrived=done,last_move=last_move,cell=own,blocked=blocked,
-                            active=active,local=cell>=base_n,endpoint=ep,area=areas[cell])
+                            active=active,unreachable_assignment=unreachable,local=cell>=base_n,endpoint=ep,area=areas[cell])
         if assisted:
             land=queues[-1];anchor=queues[3];successful=land>=0
             counts=[len(np.unique(land[successful&(anchor==a)])) for a in np.unique(anchor[successful])]
@@ -707,11 +760,11 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             moves=np.asarray(relocations,dtype='f8').reshape(-1,5)
             rescued=np.zeros(m,bool);rescued[moves[:,0].astype(int)]=True
             np.savez_compressed(dest/'relocations.npz',person=moves[:,0].astype(int),time_s=moves[:,1],source=moves[:,2].astype(int),target=moves[:,3].astype(int),distance_m=moves[:,4])
-            summary.update(relocations=len(moves),people_relocated=int(rescued.sum()),arrived_after_relocation=int(np.sum(rescued & np.isfinite(done))),arrived_without_relocation=int(np.sum(~rescued & np.isfinite(done))))
+            summary.update(relocation_enabled=relocation_enabled,relocations=len(moves),people_relocated=int(rescued.sum()),arrived_after_relocation=int(np.sum(rescued & np.isfinite(done))),arrived_without_relocation=int(np.sum(~rescued & np.isfinite(done))))
         summary['state_file']=snapshot.name
         if record_assisted:
-            recorder.finish(dict(people=m,**outcome,sim_s=sim_t,relocations=len(relocations),
-                overview_bounds_m=[position.min(axis=0).tolist(),position.max(axis=0).tolist()]),[],admitted)
+            recorder.finish(dict(people=m,**outcome,sim_s=sim_t,unreachable_assignment=unserved,relocations=len(moves),relocation_enabled=relocation_enabled,
+                overview_bounds_m=[position.min(axis=0).tolist(),position.max(axis=0).tolist()]),relocation_events(moves),admitted)
         summary['kernel_files_sha256']=source_hashes
         path=dest/f'north-{int(quick_seconds)}s.json' 
         path.write_text(json.dumps(summary,indent=2))
@@ -755,6 +808,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     shots[int(end)]=(x.copy(),y.copy(),arr)
     t90=float(np.partition(np.where(arr,done,np.inf),int(np.ceil(.9*m))-1)[int(np.ceil(.9*m))-1])
     log=dict(people=m,reachable=int(reachable.sum()),arrived=int(arr.sum()),unfinished=int((~arr).sum()),passed_local_exit=int(np.isfinite(local_exit).sum()),sim_s=end,t90_s=t90 if np.isfinite(t90) else None,
+             movement_counts=movement_counts(reason_counts),
              endpoints=[dict(name=name,assigned=int(sum(ep==i)),arrived=int(sum(arr&(ep==i)))) for i,(name,_) in enumerate(ENDPOINTS)],
              bridge_users=[int((visits[:,i]>0).sum()) for i in range(2)],wall_s=round(time.perf_counter()-start,1))
     if adaptive:
@@ -841,9 +895,11 @@ if __name__=='__main__':
     parser.add_argument('--local-steering',action='store_true')
     parser.add_argument('--assisted-waves',action='store_true')
     parser.add_argument('--record-assisted',action='store_true')
+    parser.add_argument('--relocation',choices=('on','off'),default='on')
     args=parser.parse_args()
     if args.quick_seconds<0:parser.error('Duration must be nonnegative.')
-    set_num_threads(8);main(args.adaptive,args.quick_seconds,args.metered_bowl,args.local_steering,args.assisted_waves,args.record_assisted)
+    set_num_threads(8);main(args.adaptive,args.quick_seconds,args.metered_bowl,args.local_steering,args.assisted_waves,args.record_assisted,
+                            relocation_enabled=args.relocation=='on')
 
 
 

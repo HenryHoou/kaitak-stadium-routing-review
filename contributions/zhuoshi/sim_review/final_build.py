@@ -31,21 +31,12 @@ from shapely import polygons, points
 from shapely.strtree import STRtree
 
 from .paths import MODEL, OUT, CACHE, DEMAND
+from .destinations import ENDPOINTS
+from .floor_grid import covered_centers, covered_steps
 
 RES, ERODE, SNAP, DZ = 0.6, 0.18, 0.90, 0.60
 WALK, STAIR, RAMP, ESC = 1.25, 0.65, 0.90, 0.50
 MAX_LINKS = 400
-
-ENDPOINTS = [('Kai Tak D (MTR)', .49), ('Sung Wong Toi D (MTR)', .32),
-             ('Special bus area (SWT Road)', .10), ('Arena carpark exit', .02),
-             ('Stadium carpark', .02), ('Coach park / Gate Y', .02),
-             ('Arena & Mall drop-off', .03)]
-ORIGIN_KEY = {'Kai Tak D (MTR)': 'Kai Tak D', 'Sung Wong Toi D (MTR)': 'Sung Wong Toi D',
-              'Special bus area (SWT Road)': 'Bus passenger area',
-              'Arena carpark exit': 'Arena parking pedestrian exit'}
-EXTRA = {'Stadium carpark': (153.7, -150.1), 'Coach park / Gate Y': (129.0, -72.4),
-         'Arena & Mall drop-off': (370.5, 130.9)}
-
 
 def build():
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -147,6 +138,8 @@ def build():
                 dr.polygon([((px / u - ax0) / RES, (py / u - ay0) / RES)
                             for px, py in ring.coords], fill=0)
         m = np.asarray(img, dtype=bool)
+        if s['kind'] == 'flat':
+            m = covered_centers(s['geom'], m, ax0, ay0, RES, u)
         if k in ramp_meshes:
             import shapely
             qx=(ax0+(np.arange(anx)+.5)*RES)*u;qy=(ay0+(np.arange(any_)+.5)*RES)*u
@@ -217,6 +210,9 @@ def build():
             if ok.any():
                 pi, qi = p[ok], q[ok]
                 c = np.full(len(pi), st * RES / v, np.float32)
+                if surfs[k]['kind'] == 'flat':
+                    supported = covered_steps(surfs[k]['geom'], cx, cy, pi, qi, u)
+                    pi, qi, c = pi[supported], qi[supported], c[supported]
                 if k in ramp_meshes:
                     axy=np.column_stack((cx[pi],cy[pi]));bxy=np.column_stack((cx[qi],cy[qi]))
                     ok=shapely.covers(surfs[k]['geom'],shapely.linestrings(np.stack((axy,bxy),axis=1)*u))
@@ -272,6 +268,10 @@ def build():
         for j in tree.query(geoms[i], predicate='dwithin', distance=SNAP_M * u):
             j = int(j)
             if j<=i:continue
+            if surfs[i]['kind'] == surfs[j]['kind'] == 'flat':
+                # The registered planar pass below checks source footprints,
+                # door openings and calibrated heights for these interfaces.
+                continue
             if i in ramp_meshes or j in ramp_meshes:
                 join_incline(i,j);continue
             if geoms[i].distance(geoms[j])>SNAP*u:continue
@@ -320,68 +320,7 @@ def build():
         c_added += len(a_ids)
     print(f'  width-tagged bowl contacts {c_added:,} links ({time.perf_counter()-t0:.1f} s)')
 
-    # every connection the atlas names, placed at the nearest cell pair
-    area_floor = {}
-    seen2 = set()
-    k2 = 0
-    for nd in atlas['body_nodes']:
-        ai = nd['area_index']
-        if ai in seen2:
-            continue
-        seen2.add(ai)
-        area_floor[ai] = by_id[f'flat:{ai}']
-    named = 0
-    for tr in atlas['transfers']:
-        if tr['kind'] in ('door','elevator','stairs','steps','ramp','bowl_incline'):
-            continue
-        ia = area_floor.get(atlas['body_nodes'][tr['a']]['area_index'])
-        ib = area_floor.get(atlas['body_nodes'][tr['b']]['area_index'])
-        if ia is None or ib is None or ia == ib:
-            continue
-        if ia in decks or ib in decks:
-            # Use the two actual registered landings even if the floors overlap in plan.
-            aa = np.asarray(tr['a_xy']) / u
-            bb = np.asarray(tr['b_xy']) / u
-            da, ja = trees[ia].query(aa)
-            db, jb = trees[ib].query(bb)
-            if max(da, db) > 1.5:
-                continue
-            heights = tr['heights_m']
-            rise = heights[1] - heights[0]
-            distance = math.hypot(float(np.linalg.norm(aa-bb)),rise)
-            kind = tr['kind']
-            t = max(0.4, distance / (ESC if kind == 'escalator' else STAIR if kind in ('stairs','steps') else WALK))
-            a, b = off[ia]+ja, off[ib]+jb
-            if kind != 'escalator' or rise <= 0: add(a,b,t)
-            if kind != 'escalator' or rise >= 0: add(b,a,t)
-            named += 1
-            continue
-        lo_a, hi_a = int(off[ia]), int(off[ia + 1])
-        if hi_a == lo_a:
-            continue
-        d, idx = trees[ib].query(np.column_stack([cx[lo_a:hi_a], cy[lo_a:hi_a]]))
-        keep = np.flatnonzero(d <= 1.5)
-        if not len(keep):
-            continue
-        if len(keep) > 6:
-            keep = keep[np.linspace(0, len(keep) - 1, 6).astype(int)]
-        a_ids = lo_a + keep
-        b_ids = int(off[ib]) + idx[keep]
-        rise = abs(float(zs[ia]) - float(zs[ib]))
-        kind = tr['kind']
-        if kind in ('stairs', 'steps', 'bowl_incline', 'ramp'):
-            c = math.hypot(max(float(d[keep].min()), 0.5), rise) / STAIR
-            add(a_ids, b_ids, c); add(b_ids, a_ids, c)
-        elif kind == 'escalator':
-            c = rise / ESC + 2.0
-            if zs[ia] >= zs[ib]:
-                add(a_ids, b_ids, c)
-            else:
-                add(b_ids, a_ids, c)
-        else:
-            add(a_ids, b_ids, 1.0); add(b_ids, a_ids, 1.0)
-        named += len(a_ids)
-    print(f'  atlas named connections {named:,} links ({time.perf_counter()-t0:.1f} s)')
+    area_floor = {nd['area_index']: by_id['flat:'+str(nd['area_index'])] for nd in atlas['body_nodes']}
     door_log=doors(MODEL,atlas,by_id,walk_xy,cell_z,cs,off,add)
     (CACHE/'walking-seams.json').write_text(json.dumps(dict(doors=door_log,
         snap_m=SNAP_M,height_m=HEIGHT_M,inclines={fid:sorted(map(int,ramp_joins[fid])) for fid in set(ramp_owner.values())}),indent=2))
@@ -442,56 +381,26 @@ def build():
         portals_wired += 1
     print(f'  bowl portals wired {portals_wired} ({time.perf_counter()-t0:.1f} s)')
 
-    f_links = 0
-    for f in vert.get('flights') or []:
-        terms = f.get('terminals') or []
-        kind = f.get('kind')
-        if len(terms) != 2 or kind != 'escalator':
-            continue
-        za = float(terms[0]['elevation_m']); zb = float(terms[1]['elevation_m'])
-        pa = np.asarray(terms[0]['xy'], float) / u
-        pb = np.asarray(terms[1]['xy'], float) / u
-        length = max(float(np.linalg.norm(pb - pa)), 0.5)
-        area = float(f.get('full_source_area_m2') or 0.0)
-        width = max(area / length, 0.9)
-        speed = STAIR if kind in ('stairs', 'steps') else (RAMP if kind == 'ramp' else ESC)
-        cost = math.hypot(length, abs(zb - za)) / speed
-        n = max(1, min(int(width / RES), 12))
-        ka = np.union1d(np.flatnonzero(np.abs(zs - za) <= 1.6), list(decks))
-        kb = np.union1d(np.flatnonzero(np.abs(zs - zb) <= 1.6), list(decks))
-        if not len(ka) or not len(kb):
-            continue
-
-        def grab(ks, pt, want, height):
-            out = []
-            for k in ks:
-                if k in bridge_meshes or k in ramp_meshes: continue
-                lo, hi = int(off[k]), int(off[k + 1])
-                dd = np.hypot(cx[lo:hi] - pt[0], cy[lo:hi] - pt[1])
-                for i in np.argsort(dd)[:want]:
-                    if dd[i] <= 8.0 and abs(cell_z[lo + i]-height) <= 1.6:
-                        out.append((float(dd[i]), lo + int(i)))
-            out.sort()
-            return np.asarray([o[1] for o in out[:want]], np.int64)
-
-        A = grab(ka, pa, n, za); B = grab(kb, pb, n, zb)
-        if not len(A) or not len(B):
-            continue
-        m = min(len(A), len(B))
-        if kind == 'escalator':
-            if za > zb:
-                add(A[:m], B[:m], cost)
-            else:
-                add(B[:m], A[:m], cost)
-        else:
-            add(A[:m], B[:m], cost); add(B[:m], A[:m], cost)
-        f_links += 1
-    print(f'  flights {f_links} ({time.perf_counter()-t0:.1f} s)')
+    from .vertical_links import bowl_steps, escalators
+    step_pairs, step_costs, step_report = bowl_steps(
+        atlas, [s['id'] for s in surfs], off, walk_xy, cell_z, STAIR)
+    add(step_pairs[:,0], step_pairs[:,1], step_costs)
+    print('  named bowl step registration:', step_report, flush=True)
+    escalator_pairs, ride_costs, ride_report = escalators(
+        atlas, vert, [s['id'] for s in surfs], cs, walk_xy, cell_z, RES, ESC)
+    add(escalator_pairs[:,0], escalator_pairs[:,1], ride_costs)
+    print('  escalator registration:', ride_report, flush=True)
 
     src = np.concatenate(src); dst = np.concatenate(dst); cst = np.concatenate(cst)
     pt = np.concatenate(pt)
+    # Calibration rechecks these provisionally linked rides against final elevations.
+    named_vertical = np.zeros(len(src), dtype=bool)
+    named_count = len(step_pairs) + len(escalator_pairs)
+    if named_count:
+        named_vertical[-named_count:] = True
     order = np.argsort(src, kind='stable')
     src, dst, cst, pt = src[order], dst[order], cst[order], pt[order]
+    named_vertical = named_vertical[order]
     ptr = np.zeros(total + 1, np.int64)
     np.add.at(ptr, src + 1, 1)
     ptr = np.cumsum(ptr)
@@ -531,7 +440,7 @@ def build():
               {float(vals[i]): int(cnts[i]) for i in order})
 
     np.savez_compressed(CACHE / 'graph.npz', ptr=ptr, idx=dst.astype(np.int32), cost=cst,
-                        portal=pt,
+                        portal=pt, named_vertical=named_vertical,
                         cell_x=cx, cell_y=cy, cell_area=cs, cell_z=cell_z,
                         off=off, nx=nx, ny=ny, x0=x0, y0=y0,
                         label=lab.astype(np.int32), main=main,
@@ -541,25 +450,19 @@ def build():
 
 
 def fields():
+    # The base-graph diagnostics and the movement graph share the registered
+    # receivers, including the calibrated elevation of outdoor surfaces.
+    from .connect import main as connect_source_surfaces
+    sinks = connect_source_surfaces()
     g = np.load(CACHE / 'graph.npz')
     ptr, idx, cost = g['ptr'], g['idx'], g['cost']
-    cx, cy, lab, main = g['cell_x'], g['cell_y'], g['label'], int(g['main'])
-    u = float(g['units_per_metre']); n = len(cx)
-    atlas = json.load(open(MODEL / 'Arrival-event-north_end-area-atlas.json', encoding='utf-8'))
-    origins = atlas['origins']
-    srcs = []
-    for name, _ in ENDPOINTS:
-        p = (np.asarray(EXTRA[name], float) if name in EXTRA else
-             np.asarray(next(x for x in origins if x['id'] == ORIGIN_KEY[name])['source_point_xy'],
-                        float) / u)
-        d = np.hypot(cx - p[0], cy - p[1])
-        d[lab != main] = np.inf
-        srcs.append(int(np.argmin(d)))
-    srcs = np.asarray(srcs, np.int32)
-    print('  anchors:', dict(zip([e[0] for e in ENDPOINTS], srcs.tolist())))
+    n = len(ptr) - 1
+    srcs = np.asarray([ids[0] for ids in sinks], np.int32)
     t = time.perf_counter()
     G = csr_matrix((cost.astype(np.float64), idx, ptr), shape=(n, n))
-    fld = dijkstra(G.T.tocsr(), directed=True, indices=srcs).astype(np.float32)
+    reverse = G.T.tocsr()
+    fld = np.stack([dijkstra(reverse, directed=True, indices=ids, min_only=True).astype(np.float32)
+                    for ids in sinks])
     np.save(CACHE / 'fields.npy', fld); np.save(CACHE / 'sources.npy', srcs)
     print(f'  fields {time.perf_counter()-t:.1f} s; reachability '
           f'{[round(float(np.isfinite(fld[i]).mean()), 3) for i in range(len(srcs))]}')
@@ -572,8 +475,3 @@ if __name__ == '__main__':
         build()
     if stage in ('fields', 'all'):
         fields()
-
-
-    if stage == 'all':
-        from .connect import main as connect_source_surfaces
-        connect_source_surfaces()

@@ -35,6 +35,7 @@ def doors(model, atlas, by_id, xy, z, area, off, add):
         raw.extend(dict(gate_id=ref,source_line=line,candidates=[]) for line in features.get(ref,{}).get('lines',[]))
     unit_cache={};grid_trees={};result=[];pairs=set()
     public_masks={k:geometry(row) for k,row in levels.items()}
+    overlaps = 0
     # Flat components within a level are already dissolved in the source.
     # Stitch shared walkable edges between separately drawn sheets as well.
     # Their common strip must be present in the floor outlines (including holes).
@@ -45,6 +46,17 @@ def doors(model, atlas, by_id, xy, z, area, off, add):
             if jx<=ix:continue
             j=keys[jx];fb=footprints[j]
             if max(height_range[i][0],height_range[j][0])>min(height_range[i][1],height_range[j][1])+HEIGHT_M:continue
+            li,lj=floors[i]['profile'].get('level_id'),floors[j]['profile'].get('level_id')
+            overlap=fa.intersection(fb)
+            if overlap.area>0 and (not li or not lj or li==lj):
+                # Join only cells within the common footprint. A thin wall or
+                # gap between nearby outlines needs an explicit mapped opening.
+                left=np.arange(off[i],off[i+1]); right=np.arange(off[j],off[j+1])
+                a,b=overlap_steps(overlap,xy,z,left,right)
+                if len(a):
+                    dt=np.maximum(.01,np.hypot(np.linalg.norm(xy[a]-xy[b],axis=1),z[a]-z[b])/1.25)
+                    add(a,b,dt,False);add(b,a,dt,False)
+                    overlaps+=len(a)
             common=shapely.line_merge(fa.boundary.intersection(fb.boundary))
             for piece in shapely.get_parts(common):
                 if piece.geom_type=='LineString' and piece.length>=.55:
@@ -120,7 +132,34 @@ def doors(model, atlas, by_id, xy, z, area, off, add):
         a,b=np.array(sorted(pairs)).T
         dt=np.hypot(np.linalg.norm(xy[a]-xy[b],axis=1),z[a]-z[b])/1.25
         add(a,b,dt,False);add(b,a,dt,False)
+    print(f'  planar overlap pairs on compatible floors: {overlaps}', flush=True)
     return result
+
+
+def overlap_steps(overlap, xy, z, left, right):
+    """Coincident drawings need a continuous shared walkable strip and compatible height."""
+    shapely.prepare(overlap)
+    left = left[shapely.intersects_xy(overlap, *xy[left].T)]
+    right = right[shapely.intersects_xy(overlap, *xy[right].T)]
+    if not len(left) or not len(right):
+        return left[:0], right[:0]
+    # One nearest receiving cell per center in either direction keeps the
+    # contact distributed across the overlap without multiplying route choices.
+    limit = .90
+    def nearest(a, b):
+        distance, index = cKDTree(xy[b]).query(xy[a], distance_upper_bound=limit)
+        good = np.isfinite(distance)
+        return a[good], b[index[good]]
+    a1, b1 = nearest(left, right)
+    b2, a2 = nearest(right, left)
+    a, b = np.unique(np.column_stack((np.r_[a1,a2],np.r_[b1,b2])),axis=0).T
+    level = np.abs(z[a]-z[b]) <= HEIGHT_M
+    a,b = a[level], b[level]
+    same = np.all(xy[a]==xy[b],axis=1)
+    supported = same.copy()
+    segments = shapely.linestrings(np.stack((xy[a[~same]],xy[b[~same]]),axis=1))
+    supported[~same] = shapely.covers(overlap, segments)
+    return a[supported], b[supported]
 
 
 def calibrated_graph(graph, atlas, xy, z, model, cache):
@@ -135,14 +174,31 @@ def calibrated_graph(graph, atlas, xy, z, model, cache):
     # Replace the provisional planar pass; keep the incline and facility graph.
     flat=np.char.startswith(names,'flat:')
     old_walk=(~stored['portal'])&flat[area[src]]&flat[area[dst]]&(area[src]!=area[dst])
-    keep=~old_walk
+    if 'named_vertical' not in graph:
+        raise ValueError('Rebuild the base graph with python -m sim_review.final_build all to register vertical links.')
+    vertical=json.loads((model/'Vertical-assembly.json').read_bytes())
+    # The ground datum can change after the provisional compile. Revalidate
+    # ordinary floor/incline contacts and re-register the dedicated ride edges.
+    inclined = {sid for f in vertical['flights'] if f['kind'] in ('stairs','steps','ramp')
+                for sid in f['surface_ids']}
+    inclined.update(sid for t in atlas['transfers'] if t['kind']=='bowl_incline'
+                    for sid in t.get('source_surface_ids',[]))
+    incline = np.isin(names, list(inclined))
+    ramp_contact = ((incline[area[src]] & flat[area[dst]]) | (flat[area[src]] & incline[area[dst]]))
+    bad_height = ~stored['portal'] & ramp_contact & (np.abs(z[src]-z[dst]) > HEIGHT_M)
+    keep=~old_walk & ~graph['named_vertical'] & ~bad_height
     left=[src[keep]];right=[dst[keep]];cost=[stored['cost'][keep]];portal=[stored['portal'][keep]]
     def add(a,b,w,p=False):
         left.append(a);right.append(b);cost.append(w);portal.append(np.full(len(a),p,bool))
     report=doors(model,atlas,{s:i for i,s in enumerate(names)},xy,z,area,off,add)
     # Sloping outside surfaces may meet ordinary stairs at ground elevations
     # unavailable until the exterior height field is registered.
-    vertical=json.loads((model/'Vertical-assembly.json').read_bytes())
+    from .vertical_links import bowl_steps, escalators
+    from .final_build import RES, ESC, STAIR
+    pairs, step_costs, step_report = bowl_steps(atlas, names, off, xy, z, STAIR)
+    add(pairs[:,0], pairs[:,1], step_costs, True)
+    pairs, ride_costs, ride_report = escalators(atlas, vertical, names, area, xy, z, RES, ESC)
+    add(pairs[:,0], pairs[:,1], ride_costs, True)
     catalog={s['id']:s for s in vertical['surfaces']}
     owner={s:i for i,s in enumerate(names)}
     floor_keys=np.flatnonzero(flat)
@@ -185,6 +241,9 @@ def calibrated_graph(graph, atlas, xy, z, model, cache):
     temp=target.with_suffix('.new.npz')
     np.savez(temp,**edges);os.replace(temp,target)
     path=cache/'walking-seams.json';details=json.loads(path.read_bytes());details['doors']=report
+    details['escalators'] = ride_report
+    details['named_bowl_steps'] = step_report
+    details['rejected_incline_contacts_after_height_calibration'] = int(bad_height.sum())
     for fid,ks in heights.items():details['inclines'][fid]=sorted(set(details['inclines'].get(fid,[]))|ks)
     path.write_text(json.dumps(details,indent=2))
     return edges

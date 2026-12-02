@@ -8,7 +8,8 @@ from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import connected_components, dijkstra
 from shapely.geometry import Point, LineString, shape
 from shapely.strtree import STRtree
-from .final_build import CACHE, MODEL, OUT, ENDPOINTS, EXTRA, ORIGIN_KEY
+from .final_build import CACHE, MODEL, OUT
+from .destinations import registered_sinks, save_registration
 
 def main(choice_edges=False):
     g=np.load(CACHE/'graph.npz')
@@ -140,20 +141,11 @@ def main(choice_edges=False):
     order=np.lexsort((cost,dst,src));src,dst,cost=src[order],dst[order],cost[order]
     keep=np.r_[True,(src[1:]!=src[:-1])|(dst[1:]!=dst[:-1])]
     G=csr_matrix((cost[keep],(src[keep],dst[keep])),shape=(len(xy),len(xy)));GT=G.T.tocsr()
-    origin={o['id']:o for o in a['origins']}; sources=[];fields=[];parents=[];sinks=[]
-    for name,_ in ENDPOINTS:
-        if name in ORIGIN_KEY:
-            o=origin[ORIGIN_KEY[name]];k=area(o['body_node']);ids=np.arange(off[k],off[k+1]);p=np.asarray(o['source_point_xy'])/u
-            if 'spawn_region' in o:
-                poly=shape(o['spawn_region']).buffer(-.28*u)
-                ids=ids[shapely.intersects_xy(poly,base[ids,0]*u,base[ids,1]*u)]
-            else:ids=ids[np.linalg.norm(base[ids]-p,axis=1)<2.]
-        else:
-            p=np.array(EXTRA[name]);anchor=np.argmin(np.linalg.norm(base-p,axis=1));k=areas[anchor]
-            ids=np.arange(off[k],off[k+1]);ids=ids[np.linalg.norm(base[ids]-p,axis=1)<2.]
-        if not len(ids):raise RuntimeError(name+' missing sink')
+    sinks, destination_reports = registered_sinks(a, base, z, areas, g['surf_id'])
+    sources=[];fields=[];parents=[]
+    for ids in sinks:
         d,pr,_=dijkstra(GT,indices=ids,min_only=True,return_predecessors=True)
-        fields.append(d.astype('f4'));parents.append(pr);sinks.append(ids);sources.append(ids[0])
+        fields.append(d.astype('f4'));parents.append(pr);sources.append(ids[0])
     # Directed local proof stops at the concourse; outside detours cannot help.
     from scipy.sparse.csgraph import breadth_first_order
     roots=np.unique(exits); subset=np.r_[roots,np.arange(n,len(xy))]
@@ -173,6 +165,12 @@ def main(choice_edges=False):
     np.savez(CACHE/'walk.npz',xy=xy.astype('f4'),z=heights.astype('f4'),areas=area_ids,seat_ids=seat_ids,anchors=anchors,base_count=n,sources=sources)
     np.save(CACHE/'successors.npy',np.asarray(parents))
     np.save(CACHE/'remaining-time.npy',np.asarray(fields))
+    for row, field in zip(destination_reports, fields):
+        row['reachable_origin_anchors'] = int(np.isfinite(field[anchors]).sum())
+        row['origin_anchors_checked'] = int(len(anchors))
+    save_registration(destination_reports)
+    return sinks
+
 if __name__=='__main__':
     import sys
     main('--choice-edges' in sys.argv)

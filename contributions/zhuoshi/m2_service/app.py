@@ -151,6 +151,11 @@ async def layouts():
 
 
 # ---------------------------------------------------------------------------------------- runs
+async def store_guidance(g):
+    await db.guidance.replace_one({"id": g["id"]}, g, upsert=True)
+    await hub.publish("guidance", g)
+
+
 async def end_run(status):
     run, hub.run = hub.run, None
     if hub.proc and hub.proc.poll() is None:
@@ -160,6 +165,10 @@ async def end_run(status):
         hub.replay.close()
         hub.replay = None
     if run and run["status"] == "running":
+        if hub.session:
+            withdrawn = hub.session.supersede_pending("rule:run-ended")
+            if withdrawn:
+                await store_guidance(withdrawn)
         run["status"], run["ended_at"] = status, now()
         await db.runs.update_one({"run_id": run["run_id"]}, {"$set": {"status": status, "ended_at": run["ended_at"]}})
         await hub.publish("run", run)
@@ -212,8 +221,10 @@ async def get_run(run_id: str):
     return r
 
 
-def active(run_id):
-    if not hub.run or hub.run["run_id"] != run_id:
+def active(run_id=None):
+    if not hub.run or hub.run["status"] != "running":
+        raise HTTPException(409, "no active run")
+    if run_id is not None and hub.run["run_id"] != run_id:
         raise HTTPException(409, f"run {run_id} is not the active run")
     return hub.session
 
@@ -234,8 +245,7 @@ async def readings(batch: ReadingBatch):
         except DuplicateKeyError:
             raise HTTPException(409, "batch already stored")
         for g in events:
-            await db.guidance.replace_one({"id": g["id"]}, g, upsert=True)
-            await hub.publish("guidance", g)
+            await store_guidance(g)
         if batch.sent_wall:
             hub.latency = (hub.latency + [(time.time() - batch.sent_wall) * 1000])[-200:]
             state["latency_ms"] = round(hub.latency[-1], 1)
@@ -272,24 +282,24 @@ async def guidance(run_id: str):
 @app.post("/api/guidance/{guidance_id}/decision")
 async def decide(guidance_id: str, d: Decision):
     async with hub.lock:
-        s = hub.session
-        if not s or not s.eng.pending or s.eng.pending["id"] != guidance_id:
+        s = active()
+        if not s.eng.pending or s.eng.pending["id"] != guidance_id:
             raise HTTPException(409, "this proposal is no longer pending")
         g = s.decide(d.action, d.by, d.drop_zones)
-        await db.guidance.replace_one({"id": g["id"]}, g, upsert=True)
-        await hub.publish("guidance", g)
+        await store_guidance(g)
         return g
 
 
 @app.put("/api/facilities/{zone_id}")
-async def facility(zone_id: str, f: FacilityStatus):
+async def facility(zone_id: str, f: FacilityStatus, run_id: str | None = None):
     async with hub.lock:
-        if not hub.session:
-            raise HTTPException(409, "no active run")
+        s = active(run_id)
         try:
-            hub.session.set_facility(zone_id, f.status)
+            withdrawn = s.set_facility(zone_id, f.status)
         except Rejected as e:
             raise HTTPException(422, str(e))
+        if withdrawn:
+            await store_guidance(withdrawn)
         ev = {"run_id": hub.run["run_id"], "zone_id": zone_id, "status": f.status, "by": f.by, "t_s": hub.session.t, "at": now()}
         await db.facility_events.insert_one(dict(ev))
         await hub.publish("facility", ev)
@@ -300,11 +310,11 @@ async def facility(zone_id: str, f: FacilityStatus):
 @app.post("/api/runs/{run_id}/evaluation")
 async def evaluation(run_id: str, record: dict):
     """Ground truth from the testbed. Stored and shown for evaluation only; M3 and M4 never read it."""
-    record["run_id"] = run_id
-    initial = record.pop("initial_tracks", None)
-    if "tracks" in record:
-        async with hub.lock:
-            active(run_id)
+    async with hub.lock:
+        active(run_id)
+        record["run_id"] = run_id
+        initial = record.pop("initial_tracks", None)
+        if "tracks" in record:
             if hub.replay is None:
                 hub.replay = ReplayWriter(LIBRARY / (uuid4().hex+".sqlite"), run_id,
                                           RunControl(**hub.run["config"]), hub.venue)
@@ -314,20 +324,20 @@ async def evaluation(run_id: str, record: dict):
                 hub.replay.append(record["tracks"], record.get("events", []))
             except (ValueError, KeyError) as error:
                 raise HTTPException(422, str(error)) from error
-    await db.evaluations.update_one({"run_id":run_id,"seq":record["seq"]},
-                                    {"$set":{k:v for k,v in record.items() if k != "tracks"}}, upsert=True)
-    await hub.publish("evaluation", record)
+        await db.evaluations.update_one({"run_id":run_id,"seq":record["seq"]},
+                                        {"$set":{k:v for k,v in record.items() if k != "tracks"}}, upsert=True)
+        await hub.publish("evaluation", record)
     return {"ok": True}
 
 
 @app.post("/api/runs/{run_id}/result")
 async def result(run_id: str, summary: dict):
     async with hub.lock:
+        active(run_id)
         await db.runs.update_one({"run_id": run_id}, {"$set": {"result": summary}})
-        if hub.run and hub.run["run_id"] == run_id:
-            hub.run["result"] = summary
-            hub.proc = None
-            await end_run("completed" if summary.get("completed") else "stopped")
+        hub.run["result"] = summary
+        hub.proc = None
+        await end_run("completed" if summary.get("completed") else "stopped")
     return {"ok": True}
 
 

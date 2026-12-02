@@ -89,16 +89,18 @@ def build(atlas, graph, xy, areas, field, seats):
         local_fields.append(dist[:size]);local_parents.append(nxt)
     # Preserve exact individual origins. Validate the short first segment too.
     lengths, near = tree.query(xy[seats],k=16)
-    first=np.full(len(seats),-1,'i4')
+    first=np.full((len(field),len(seats)),-1,'i4')
+    local_fields=np.asarray(local_fields,'f4')
     for col in range(near.shape[1]):
-        rows=np.flatnonzero(first<0)
+        rows=np.flatnonzero(np.any(first<0,axis=0))
         if not len(rows):break
         j=near[rows,col]
-        good=(lengths[rows,col]<.75)&np.isfinite(local_fields[0][j])&supported(xy[seats[rows]],pts[j])
-        first[rows[good]]=j[good]
-    if np.any(first<0):raise ValueError(f'{sum(first<0)} pitch seats lack a contained first step; {np.isfinite(local_fields[0]).sum()}/{size} pitch nodes reachable')
+        good=(lengths[rows,col]<.75)&supported(xy[seats[rows]],pts[j])
+        for e in range(len(field)):
+            use=good & (first[e,rows]<0) & np.isfinite(local_fields[e,j])
+            first[e,rows[use]]=j[use]+start
     s=np.r_[src,entry]; order=np.argsort(s,kind='stable')
-    return dict(points=pts.astype('f4'), level=level,area=area,first=first+start,
+    return dict(points=pts.astype('f4'), level=level,area=area,first=first,
                 field=np.asarray(local_fields,'f4'),parent=np.asarray(local_parents,'i4'),
                 ptr=np.r_[0,np.cumsum(np.bincount(s,minlength=size))],
                 idx=np.r_[dst+start,land][order].astype('i4'),cost=np.r_[cost,crossing][order].astype('f4'),

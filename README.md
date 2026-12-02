@@ -1,8 +1,8 @@
 # 启德主场馆 · 全场散场模拟
 
-修订版模拟 45,000 名观众从北舞台活动散场到指定交通终点，全员到站用时 189 分 49 秒模拟时间。原有课程模型启用了辅助移位。运行步骤、同机对照和几何检查见[中文交接说明](contributions/zhuoshi/HANDOFF.zh-CN.md)。
+12 月 2 日更新了七个交通终点的接收格，并按源模型重新核对普通楼面、看台步级和扶梯的连接。45,000 人全场模拟支持在相同出发条件下开关辅助移位。模型检查、两组结果和复现命令见[中文交接说明](contributions/zhuoshi/HANDOFF.zh-CN.md)。
 
-[下载全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
+[旧图 v1 全员到站 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
 
 ## 散场数字孪生原型（v0.1）
 

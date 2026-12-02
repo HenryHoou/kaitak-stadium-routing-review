@@ -41,7 +41,8 @@ class HttpLink:
         return r.json()
 
     def set_facility(self, zone_id, status):
-        self._call("PUT", f"/api/facilities/{zone_id}", json={"status": status, "by": "venue-ops"})
+        self._call("PUT", f"/api/facilities/{zone_id}", params={"run_id": self.run_id},
+                   json={"status": status, "by": "venue-ops"})
 
     def send(self, batch):
         return self._call("POST", "/api/readings", json=batch)

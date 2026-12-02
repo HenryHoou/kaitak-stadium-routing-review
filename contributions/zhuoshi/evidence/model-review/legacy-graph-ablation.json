@@ -1,0 +1,155 @@
+{
+  "task": "Paired 200-minute relocation ablation on the legacy graph",
+  "provenance": {
+    "graph_revision": "368ca25",
+    "graph_description": "Previously built cache used with revision 368ca25 before the new graph rebuild. Both commands resolved the same local graph and demand paths. File digests below were calculated after the runs and matched a separate preserved copy byte for byte. The replay format did not record a per-run cache digest at launch.",
+    "cache_files_sha256": {
+      "runs/sim-review/cache-continuous/choice-edges.npz": "875d39a84329fb552874bed6526a788d3f1d1759252ba7d887390f05f0578f52",
+      "runs/sim-review/cache-continuous/fields.npy": "20e6bcec9e1ab195067508a7e4cb85216664afd5d5b247716a1c612a6192ec63",
+      "runs/sim-review/cache-continuous/graph.npz": "23f8a7e4c97edcd45b56c582bc797e6d8f85180e1bf921489022b41ad4ecfdc0",
+      "runs/sim-review/cache-continuous/registered-edges.npz": "c11bfcedf69b8c34b81e982ba2dea185a9dff3d7fec7c936ec3733510237a2d9",
+      "runs/sim-review/cache-continuous/remaining-time.npy": "0a7eabd9bb2436f575580b8c1c974301ba065abe71d7abd419c41460253df935",
+      "runs/sim-review/cache-continuous/row-width-6393b4e01f36e907.npy": "d529b8eb413429dc12876a153afe046432034abcb2ae6fd8a03ba330d3ab6cc8",
+      "runs/sim-review/cache-continuous/sources.npy": "4087eb4040ec23ef88bd774c20a740912b50556376634c6b64eb1e1254239cdf",
+      "runs/sim-review/cache-continuous/successors.npy": "fc538ede2ba2d2cf278e04235ef2425475e4d9c8cedb842013e239da74e29da1",
+      "runs/sim-review/cache-continuous/walk.npz": "302cbc0cfc9bba965406a102be215a62e6284add67e3e4d39b6fdcbcb79ec408",
+      "runs/sim-review/cache-continuous/walking-seams.json": "ad36c6fcfc72926538fce43856199b2056ae780334359e390f0040240300a7fb",
+      "runs/sim-review/repair-evidence.json": "1cf450db1de2f8fb48b4e1fd55a2b3bfea57ad978d71fe072a70925f2732c8c7"
+    },
+    "cache_manifest_sha256": "9e1c9f14ba761f471fbb23200884586643b33b447a24b2648574d6dda800a072",
+    "prepared_demand_sha256": "05b5f66bf6b6a67caaf8311abb63d9f005c30246d6488dff20b800b6c663a9f4",
+    "recorded_atlas_sha256": "c482b329fc412d031a185ce1720d7d5fce6a76d505b51c61e5199971e78ab892",
+    "recorded_movement_sources_sha256": {
+      "run_final.py": "a1f97d91b30159eece401028096a060138676848c54899ebb1c1eddb5401bbcb",
+      "route_choice.py": "b227bda82af72b7c94152dcd17bc7a986df1c07f6ae556ee9f9de6c59a2a3721",
+      "flow_model.py": "b4956e3a45be8d4bd484e8c2d7c7541bfd5a091d686b7d1d592166bda20a4cda",
+      "connect.py": "6ee834149e04edc09c63ca718145999b519d2c4e01686bd8a9189c2ee218e109",
+      "final_build.py": "387f49c5a1ddc801f4af6e09f181a778430c7c0a2c9e0e0737669ba9b07e443e",
+      "row_passage.py": "3fc3c597ec95af0e1349eedabc86a5fa4391986c2bf06712983500801bae72a6",
+      "step_transfers.py": "4e9def9456137721a86d3024f1559d59cda649ae2fafa8957d221fb6e516cca4",
+      "assisted_wave.py": "5f147bf12a9494e2dce2abee664d8e29d8512c0fc1354d98111309459fdd9af3",
+      "pitch_grid.py": "92cf6b7960b1aec8d99591074020e442ec1f154cdb213f0af1304d4dec93a84c",
+      "metered_exits.py": "778d41e1521f6f97e94cd4fb3fb2a3dcd94d68f8e9f284ca83331e17732e2672"
+    }
+  },
+  "pairing": {
+    "population": 45000,
+    "duration_limit_s": 12000,
+    "common_comparison_frame_s": 10800.0,
+    "departure_seed": 1201,
+    "destination_seed": 7,
+    "assignment_fields": "All per-person replay metadata except actual admission time. Includes identity, seat, assigned destination, and scheduled release. Each ordered record was compared with prepared demand, seeded destinations and release times.",
+    "ordered_assignment_sha256": "1ac293bad5ed0e7c2694c812ad6f61af95461d878c2588715f115ce671d4085a",
+    "initial_xyz_and_states_sha256": "e27227b0e1c87f89deb2edc7128d51f738e8f9e573a6e175a491c2d6473aa8a1",
+    "non_intervention_trial_fields_match": true,
+    "kernel_file_digests_match": true
+  },
+  "validation": {
+    "integrity_check": "ok for both SQLite files",
+    "frame_checks": "Decoded every stored frame. Exactly 45,000 finite XYZ positions and one of three mutually exclusive states per person, monotone per-person state transitions, no missing 10-second frame, and an optional shorter last interval. Reconciled every stored census with its frame. Terminal person states and exact arrival milestones matched the saved snapshots.",
+    "events_check": "Every embedded relocation row matched its sidecar in sequence. At the comparison frame, only events strictly before 10,800 seconds are counted because a frame at an event time precedes the move.",
+    "progress_method": "sim_review.audit_progress.audit(directory, until=10800). Net displacement between recorded samples. Denominator includes intervals with the person active at both ends, excluding intervals with a relocation. The statistic cannot separate a physical wait from slow or reversing travel."
+  },
+  "runs": {
+    "on": {
+      "command": "python -m sim_review --minutes 200 --relocation on",
+      "at_180min": {
+        "frame_s": 10800.0,
+        "not_yet_admitted": 0,
+        "active": 1252,
+        "arrived": 43748,
+        "active_stationary_at_least_300s": 0,
+        "relocated_spectators": 27167,
+        "sampled_progress": {
+          "people": 45000,
+          "frames": 1081,
+          "first_s": 0.0,
+          "last_s": 10800.0,
+          "relocation_log": "sqlite",
+          "relocation_events": 160775,
+          "active_at_both_ends_person_s": 187387060.0,
+          "excluded_relocation_person_s": 1607750.0,
+          "eligible_person_s": 185779310.0,
+          "identical_endpoint_fraction": 0.47460726385516233,
+          "net_speed_below_fraction": {
+            "0.05": 0.5881198503751575,
+            "0.1": 0.6904836173629884,
+            "0.2": 0.7603544226749469
+          },
+          "per_spectator_seconds_below_0_10_m_s": {
+            "median": 2070.0,
+            "p90": 7050.0
+          }
+        }
+      },
+      "at_last_frame": {
+        "frame_s": 11389.5,
+        "not_yet_admitted": 0,
+        "active": 0,
+        "arrived": 45000,
+        "active_stationary_at_least_300s": 0,
+        "stop_reason": "all_arrived",
+        "t90_s": 9416.31820898738,
+        "t100_s": 11389.28589058107,
+        "assisted_relocations": 160775,
+        "relocated_spectators": 27167,
+        "arrived_with_relocation": 27167,
+        "arrived_without_relocation": 17833
+      },
+      "checked_frames": 1140,
+      "checked_census_samples": 191,
+      "replay_sha256": "d26ef6ae77ea8eca3e9d6846c56de7fa894cb4b5fdec3eedab7c1475ba2af783",
+      "run_summary_sha256": "bbc7877a83fd2ce73ac389765a2f7c1ed5498b084f4b185447c3159436cf9d9d"
+    },
+    "off": {
+      "command": "python -m sim_review --minutes 200 --relocation off",
+      "at_180min": {
+        "frame_s": 10800.0,
+        "not_yet_admitted": 0,
+        "active": 1341,
+        "arrived": 43659,
+        "active_stationary_at_least_300s": 0,
+        "relocated_spectators": 0,
+        "sampled_progress": {
+          "people": 45000,
+          "frames": 1081,
+          "first_s": 0.0,
+          "last_s": 10800.0,
+          "relocation_log": "sqlite",
+          "relocation_events": 0,
+          "active_at_both_ends_person_s": 192589790.0,
+          "excluded_relocation_person_s": 0.0,
+          "eligible_person_s": 192589790.0,
+          "identical_endpoint_fraction": 0.5529922432544321,
+          "net_speed_below_fraction": {
+            "0.05": 0.6310853758135361,
+            "0.1": 0.7016639355596161,
+            "0.2": 0.7643051586483375
+          },
+          "per_spectator_seconds_below_0_10_m_s": {
+            "median": 2170.0,
+            "p90": 7410.0
+          }
+        }
+      },
+      "at_last_frame": {
+        "frame_s": 11435.5,
+        "not_yet_admitted": 0,
+        "active": 0,
+        "arrived": 45000,
+        "active_stationary_at_least_300s": 0,
+        "stop_reason": "all_arrived",
+        "t90_s": 9695.181695423607,
+        "t100_s": 11435.034245018129,
+        "assisted_relocations": 0,
+        "relocated_spectators": 0,
+        "arrived_with_relocation": 0,
+        "arrived_without_relocation": 45000
+      },
+      "checked_frames": 1145,
+      "checked_census_samples": 192,
+      "replay_sha256": "0cd270c0a5487dbbe75bcadd550500572c24a5b86d908725b2bdb4c078b5eb6f",
+      "run_summary_sha256": "63ea0ed1d28160190c9dcad32cd185032fe3f878f7085c6d49f87c65eda0b52e"
+    }
+  }
+}

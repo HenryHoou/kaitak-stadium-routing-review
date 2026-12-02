@@ -7,6 +7,7 @@ import sqlite3
 import zlib
 from contextlib import closing
 from pathlib import Path
+from zipfile import BadZipFile
 import numpy as np
 from fastapi import APIRouter,HTTPException,Query
 
@@ -28,6 +29,33 @@ def recording(key):
     p=catalogue().get(key)
     if p is None:raise HTTPException(404,'Arrival recording not found')
     return p
+
+
+def legacy_relocations(directory, person):
+    sidecar = directory / "relocations.npz"
+    if not sidecar.is_file():
+        return None
+    try:
+        result = directory / "result.json"
+        expected = json.loads(result.read_bytes()).get("assisted_recoveries") if result.is_file() else None
+        with np.load(sidecar, allow_pickle=False) as moves:
+            ids = moves["person"]
+            if ids.ndim != 1 or ids.dtype.kind not in "iu" or (expected is not None and len(ids) != expected):
+                return None
+            selected = ids == person
+            columns = []
+            for key in ("time_s", "distance_m", "source", "target"):
+                values = moves[key]
+                if values.shape != ids.shape:
+                    return None
+                values = values[selected]
+                if not np.all(np.isfinite(values)) or np.any(values < 0):
+                    return None
+                columns.append(values)
+        return [dict(t=float(t), kind="relocation", distance_m=float(d), source=int(s), target=int(k))
+                for t,d,s,k in zip(*columns)]
+    except (OSError, ValueError, KeyError, BadZipFile):
+        return None
 
 
 @router.get('')
@@ -83,4 +111,12 @@ def person_history(key:str,person:int):
             xyz=np.frombuffer(zlib.decompress(positions),dtype='<f4').reshape(-1,3)[person]
             state=zlib.decompress(states)[person];samples.append([t,*map(float,xyz),state])
         events=[dict(t=t,kind=kind,**json.loads(info)) for t,kind,info in db.execute('SELECT t,kind,info FROM events WHERE person=? ORDER BY t,rowid',(person,))]
-    return dict(person=person,**info,samples=samples,events=events)
+        meta=json.loads(db.execute('SELECT info FROM meta').fetchone()[0])
+    complete = bool(meta.get("relocation_event_log_complete"))
+    if not complete:
+        moves = legacy_relocations(p.parent, person)
+        if moves is not None:
+            events = [e for e in events if e["kind"] != "relocation"] + moves
+            events.sort(key=lambda e: e["t"])
+            complete = True
+    return dict(person=person,**info,samples=samples,events=events,relocation_history_complete=complete)
