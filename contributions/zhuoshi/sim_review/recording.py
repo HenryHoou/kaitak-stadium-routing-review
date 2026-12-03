@@ -75,4 +75,5 @@ class Recording:
         (self.directory/'result.json').write_text(json.dumps(dict(all_arrived=log['arrived']==log['people'],summary=log,
             assisted_recoveries=log.get('relocations',0))))
         (self.directory/'replay-acceptance.json').unlink(missing_ok=True)
+        (self.directory/'boundary-milestones.json').unlink(missing_ok=True)
         self.tmp.replace(self.directory/'arrival-replay.sqlite')

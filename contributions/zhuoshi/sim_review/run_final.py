@@ -640,7 +640,7 @@ def transport_outcome(arrival_times, unreachable=0):
 
 
 def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False,record_assisted=False,
-         relocation_enabled=True):
+         relocation_enabled=True, departure='waves'):
     from pathlib import Path
     from hashlib import sha256
     from .destinations import CERTIFICATE
@@ -659,13 +659,17 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     with sqlite3.connect(DEMAND.as_uri()+'?mode=ro',uri=True) as con:
         people=[json.loads(r[0]) for r in con.execute('select info from people order by rowid')]
     m=len(people);cell=np.array([seats[p['seat_id']] for p in people],dtype=np.int32)
-    rel=np.array([float(p.get('release_s',0)) for p in people]);rng=np.random.default_rng(7)
+    rng=np.random.default_rng(7)
+    if departure != 'waves' and not assisted:
+        raise ValueError('Departure policy selection requires the full recorded scenario.')
     if assisted:
         from . import assisted_wave
         if not (metered and steer and quick_seconds):raise ValueError('Assisted waves require the metered steering trial')
-        rel=assisted_wave.releases(m)
+        rel,departure_spec=assisted_wave.departure_scenario(people,departure)
         relocations=[]
         source_hashes['assisted_wave.py']=sha256(Path(assisted_wave.__file__).read_bytes()).hexdigest()
+    else:
+        rel=np.array([float(p.get('release_s',0)) for p in people])
     ep=rng.choice(len(ENDPOINTS),m,p=[s for _,s in ENDPOINTS]).astype('i4')
     reachable=np.isfinite(field[ep,cell]);x,y=xy[cell].T.astype('f8');height=z[cell].astype('f8')
     done=np.full(m,np.nan);local_exit=done.copy();frac=np.zeros(m);aim=np.full(m,-1,np.int32)
@@ -689,23 +693,25 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         dest=dest/'local-steering'
     if assisted:
         mode_name = 'connected-recovery' if relocation_enabled else 'without-relocation'
+        if departure != 'waves':
+            mode_name += '-' + departure
         dest=dest/'assisted-waves'/mode_name
     if record_assisted:
         if not assisted:raise ValueError('Recording this trial requires assisted waves')
         dest=dest/f'recorded-{int(quick_seconds)}s'
     dest.mkdir(parents=True,exist_ok=True)
     if assisted:
-        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',hypothesis='Staggered release and limited relocation can reduce persistent stalls',layout='north_end',inputs=source_hashes,people=m,departure_seed=1201,destination_seed=7,release_waves=20,release_window_s=1200,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
+        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',layout='north_end',inputs=source_hashes,people=m,**departure_spec,destination_seed=7,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
     atlas=json.loads((MODEL/'Arrival-event-north_end-area-atlas.json').read_bytes())
     recorder=None
     if record_assisted:
-        note = ('Twenty staggered departure waves. Stand approaches use prepared walking times. '
+        note = (departure_spec['release_note'] + ' Stand approaches use prepared walking times. '
                 'The handoff waits for physical space; doors and walking ramps have no separate service clock. ')
         note += ('Two-minute queues can trigger relocation along connected walking surfaces to a free onward step.'
                  if relocation_enabled else 'Assisted relocation is disabled.')
         recorder=Recording([dict(p,release_s=float(t)) for p,t in zip(people,rel)],ep,atlas,
                            directory=OUT.parent/'assembly-arrivals'/f'north-{mode_name}-{int(quick_seconds)}s',
-                           metadata=dict(assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled,
+                           metadata=dict(assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled, **departure_spec,
                                          graph_registration_sha256=graph_digest,
                                          relocation_event_log_complete=True,
                                          relocation_event_timing='after_frame_at_same_time', operating_note=note))
@@ -1055,10 +1061,11 @@ if __name__=='__main__':
     parser.add_argument('--assisted-waves',action='store_true')
     parser.add_argument('--record-assisted',action='store_true')
     parser.add_argument('--relocation',choices=('on','off'),default='on')
+    parser.add_argument('--departure', choices=('waves','at-end','prepared'), default='waves')
     args=parser.parse_args()
     if args.quick_seconds<0:parser.error('Duration must be nonnegative.')
     set_num_threads(8);main(args.adaptive,args.quick_seconds,args.metered_bowl,args.local_steering,args.assisted_waves,args.record_assisted,
-                            relocation_enabled=args.relocation=='on')
+                            relocation_enabled=args.relocation=='on', departure=args.departure)
 
 
 

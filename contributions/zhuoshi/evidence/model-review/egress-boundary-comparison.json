@@ -1,0 +1,1278 @@
+{
+  "official": {
+    "event_date": "2025-02-04",
+    "event": "Football match followed by natural dispersal",
+    "attendees": 50000,
+    "retained_for_separate_fire_drill": 2000,
+    "naturally_departing": 48000,
+    "milestones": [
+      "About 80% left the venue at around 15 minutes.",
+      "Everyone had left the sports park at around 40 minutes."
+    ],
+    "source": "https://www.info.gov.hk/gia/general/202502/05/P2025020500029.htm"
+  },
+  "model": {
+    "event": "North-stage concert",
+    "population": 45000,
+    "bowl": 33100,
+    "pitch": 11900,
+    "clock": "From model event end; 10-second replay sampling",
+    "primary_count": "Admitted spectators outside the mapped outline in the frame, counted once each, including retired transport endpoints at their final model position.",
+    "first_exit": "A distinct identity seen outside following an admitted inside observation; brief movements between frames may be missed.",
+    "boundary_note": "2-D course map projections. The primary park boundary is the contiguous mapped component containing the entire stadium; the full mapped multi-component venue is reported separately. The official counting lines are not published in the cited transcript.",
+    "comparability": "All three trials share a graph and seat/destination assignment, use no relocation, and vary the release schedule. The course population, seating layout, departure data and map are not calibrated to the football exercise.",
+    "boundaries": {
+      "stadium": {
+        "source": "data/source/Native-model.json",
+        "source_sha256": "bc6a9a261c7c01e146be2598f15a55a388fab1bce36d5032b6dfbd2c37ab906f",
+        "source_layer": "mapxus_building",
+        "feature_id": "ed49fa3930943599",
+        "triangles": 161,
+        "outer_footprint_area_m2": 55026.50238227435,
+        "model_units_per_metre": 0.4256229246837587,
+        "building_name": "Kai Tak Sports Park Kai Tak Stadium",
+        "building_id": "419ecb79c6c341e083fc4b83c70a3194",
+        "interior_rings_filled": 0,
+        "interpretation": "Plan projection of the course building exterior across all elevations. The facade line counts as inside. This model proxy lacks surveyed exit thresholds."
+      },
+      "precinct": {
+        "source": "data/source/Native-model.json",
+        "source_sha256": "bc6a9a261c7c01e146be2598f15a55a388fab1bce36d5032b6dfbd2c37ab906f",
+        "source_layer": "mapxus_venue",
+        "feature_id": "715728aff5db66ff",
+        "triangles": 228,
+        "outer_footprint_area_m2": 276221.9412143082,
+        "model_units_per_metre": 0.4256229246837587,
+        "venue_name": "Kai Tak Sports Park",
+        "venue_id": "bad67832f11d48078384adfbf9c75d49",
+        "source_components": 7,
+        "source_total_area_m2": 281315.074340304,
+        "selected_components": 1,
+        "include_detached": false,
+        "interpretation": "Only the connected mapped park component covering the entire stadium. The perimeter counts as inside. The event operator's counting perimeter has not been registered to this course map."
+      },
+      "union": {
+        "source": "data/source/Native-model.json",
+        "source_sha256": "bc6a9a261c7c01e146be2598f15a55a388fab1bce36d5032b6dfbd2c37ab906f",
+        "source_layer": "mapxus_venue",
+        "feature_id": "715728aff5db66ff",
+        "triangles": 228,
+        "outer_footprint_area_m2": 281315.0743403037,
+        "model_units_per_metre": 0.4256229246837587,
+        "venue_name": "Kai Tak Sports Park",
+        "venue_id": "bad67832f11d48078384adfbf9c75d49",
+        "source_components": 7,
+        "source_total_area_m2": 281315.074340304,
+        "selected_components": 7,
+        "include_detached": true,
+        "interpretation": "All mapped venue components including detached sites. The perimeter counts as inside. The event operator's counting perimeter has not been registered to this course map."
+      }
+    }
+  },
+  "runs": {
+    "waves_v3": {
+      "replay_sha256": "a6a27d575cad2da18b6da28ed797364242acad6b5056cfb9a72f2ba979a1d598",
+      "graph_registration_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+      "observed_s": 12982.0,
+      "completed": true,
+      "t100_transport_s": 12981.842439832446,
+      "boundaries": {
+        "stadium": {
+          "deadline": {
+            "time_s": 900.0,
+            "scheduled": 33750,
+            "admitted": 31945,
+            "admitted_currently_outside": 9232,
+            "observed_boundary_exits": 9232,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 0,
+            "transport_arrivals": 1347,
+            "transport_arrivals_inside_boundary": 0
+          },
+          "last": {
+            "time_s": 12982.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 45000,
+            "observed_boundary_exits": 45000,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 4,
+            "transport_arrivals": 45000,
+            "transport_arrivals_inside_boundary": 0
+          },
+          "first_sample_80pct_ever_crossed_s": 7480.0,
+          "first_sample_100pct_ever_crossed_s": 12180.0,
+          "first_sample_100pct_outside_after_observed_exit_s": 12180.0,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 0,
+              "admitted": 0,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 11250,
+              "admitted": 11083,
+              "admitted_currently_outside": 1724,
+              "observed_boundary_exits": 1724,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 68,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 22500,
+              "admitted": 21783,
+              "admitted_currently_outside": 5424,
+              "observed_boundary_exits": 5424,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 431,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 33750,
+              "admitted": 31945,
+              "admitted_currently_outside": 9232,
+              "observed_boundary_exits": 9232,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 1347,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 42040,
+              "admitted_currently_outside": 13028,
+              "observed_boundary_exits": 13028,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 3045,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 43437,
+              "admitted_currently_outside": 16317,
+              "observed_boundary_exits": 16317,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 4999,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 43571,
+              "admitted_currently_outside": 19152,
+              "observed_boundary_exits": 19152,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1,
+              "transport_arrivals": 6694,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 43651,
+              "admitted_currently_outside": 21818,
+              "observed_boundary_exits": 21818,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1,
+              "transport_arrivals": 8165,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 43725,
+              "admitted_currently_outside": 24264,
+              "observed_boundary_exits": 24264,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3,
+              "transport_arrivals": 9469,
+              "transport_arrivals_inside_boundary": 0
+            }
+          ]
+        },
+        "precinct": {
+          "deadline": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 43725,
+            "admitted_currently_outside": 8997,
+            "observed_boundary_exits": 9051,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 2881,
+            "transport_arrivals": 9469,
+            "transport_arrivals_inside_boundary": 1817
+          },
+          "last": {
+            "time_s": 12982.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 40836,
+            "observed_boundary_exits": 40836,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 4588,
+            "transport_arrivals": 45000,
+            "transport_arrivals_inside_boundary": 4164
+          },
+          "first_sample_80pct_ever_crossed_s": 10100.0,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 0,
+              "admitted": 0,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 11250,
+              "admitted": 11083,
+              "admitted_currently_outside": 8,
+              "observed_boundary_exits": 72,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 64,
+              "transport_arrivals": 68,
+              "transport_arrivals_inside_boundary": 68
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 22500,
+              "admitted": 21783,
+              "admitted_currently_outside": 524,
+              "observed_boundary_exits": 921,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 506,
+              "transport_arrivals": 431,
+              "transport_arrivals_inside_boundary": 369
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 33750,
+              "admitted": 31945,
+              "admitted_currently_outside": 1886,
+              "observed_boundary_exits": 2578,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1250,
+              "transport_arrivals": 1347,
+              "transport_arrivals_inside_boundary": 741
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 42040,
+              "admitted_currently_outside": 3487,
+              "observed_boundary_exits": 4055,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1814,
+              "transport_arrivals": 3045,
+              "transport_arrivals_inside_boundary": 1093
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 43437,
+              "admitted_currently_outside": 5088,
+              "observed_boundary_exits": 5539,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2326,
+              "transport_arrivals": 4999,
+              "transport_arrivals_inside_boundary": 1405
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 43571,
+              "admitted_currently_outside": 6576,
+              "observed_boundary_exits": 6797,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2615,
+              "transport_arrivals": 6694,
+              "transport_arrivals_inside_boundary": 1587
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 43651,
+              "admitted_currently_outside": 7829,
+              "observed_boundary_exits": 7965,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2800,
+              "transport_arrivals": 8165,
+              "transport_arrivals_inside_boundary": 1713
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 43725,
+              "admitted_currently_outside": 8997,
+              "observed_boundary_exits": 9051,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2881,
+              "transport_arrivals": 9469,
+              "transport_arrivals_inside_boundary": 1817
+            }
+          ]
+        },
+        "union": {
+          "deadline": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 43725,
+            "admitted_currently_outside": 1344,
+            "observed_boundary_exits": 8997,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 7662,
+            "transport_arrivals": 9469,
+            "transport_arrivals_inside_boundary": 9469
+          },
+          "last": {
+            "time_s": 12982.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 0,
+            "observed_boundary_exits": 40836,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 40836,
+            "transport_arrivals": 45000,
+            "transport_arrivals_inside_boundary": 45000
+          },
+          "first_sample_80pct_ever_crossed_s": 10110.0,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 0,
+              "admitted": 0,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 11250,
+              "admitted": 11083,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 68,
+              "transport_arrivals_inside_boundary": 68
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 22500,
+              "admitted": 21783,
+              "admitted_currently_outside": 428,
+              "observed_boundary_exits": 490,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 62,
+              "transport_arrivals": 431,
+              "transport_arrivals_inside_boundary": 431
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 33750,
+              "admitted": 31945,
+              "admitted_currently_outside": 1250,
+              "observed_boundary_exits": 1858,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 616,
+              "transport_arrivals": 1347,
+              "transport_arrivals_inside_boundary": 1347
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 42040,
+              "admitted_currently_outside": 1502,
+              "observed_boundary_exits": 3461,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1971,
+              "transport_arrivals": 3045,
+              "transport_arrivals_inside_boundary": 3045
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 43437,
+              "admitted_currently_outside": 1476,
+              "observed_boundary_exits": 5074,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3604,
+              "transport_arrivals": 4999,
+              "transport_arrivals_inside_boundary": 4999
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 43571,
+              "admitted_currently_outside": 1458,
+              "observed_boundary_exits": 6569,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 5119,
+              "transport_arrivals": 6694,
+              "transport_arrivals_inside_boundary": 6694
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 43651,
+              "admitted_currently_outside": 1375,
+              "observed_boundary_exits": 7828,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 6461,
+              "transport_arrivals": 8165,
+              "transport_arrivals_inside_boundary": 8165
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 43725,
+              "admitted_currently_outside": 1344,
+              "observed_boundary_exits": 8997,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 7662,
+              "transport_arrivals": 9469,
+              "transport_arrivals_inside_boundary": 9469
+            }
+          ]
+        }
+      }
+    },
+    "prepared": {
+      "replay_sha256": "e38e7882c1c9d1444130cdad6f81804a361d10ed54caa6544352e64f7f7ace44",
+      "graph_registration_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+      "observed_s": 13025.5,
+      "completed": true,
+      "t100_transport_s": 13025.403476034142,
+      "boundaries": {
+        "stadium": {
+          "deadline": {
+            "time_s": 900.0,
+            "scheduled": 45000,
+            "admitted": 43286,
+            "admitted_currently_outside": 11083,
+            "observed_boundary_exits": 11083,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 3,
+            "transport_arrivals": 1660,
+            "transport_arrivals_inside_boundary": 0
+          },
+          "last": {
+            "time_s": 13025.5,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 45000,
+            "observed_boundary_exits": 45000,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 5,
+            "transport_arrivals": 45000,
+            "transport_arrivals_inside_boundary": 0
+          },
+          "first_sample_80pct_ever_crossed_s": 7340.0,
+          "first_sample_100pct_ever_crossed_s": 12280.0,
+          "first_sample_100pct_outside_after_observed_exit_s": 12280.0,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 0,
+              "admitted": 0,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 38733,
+              "admitted": 36358,
+              "admitted_currently_outside": 2871,
+              "observed_boundary_exits": 2871,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 109,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 43688,
+              "admitted": 41712,
+              "admitted_currently_outside": 7660,
+              "observed_boundary_exits": 7660,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3,
+              "transport_arrivals": 629,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 45000,
+              "admitted": 43286,
+              "admitted_currently_outside": 11083,
+              "observed_boundary_exits": 11083,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3,
+              "transport_arrivals": 1660,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 43942,
+              "admitted_currently_outside": 14167,
+              "observed_boundary_exits": 14167,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3,
+              "transport_arrivals": 3333,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 44085,
+              "admitted_currently_outside": 17088,
+              "observed_boundary_exits": 17088,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 4,
+              "transport_arrivals": 5177,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 44154,
+              "admitted_currently_outside": 19859,
+              "observed_boundary_exits": 19859,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 5,
+              "transport_arrivals": 6805,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 44277,
+              "admitted_currently_outside": 22423,
+              "observed_boundary_exits": 22423,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 5,
+              "transport_arrivals": 8308,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 44352,
+              "admitted_currently_outside": 24393,
+              "observed_boundary_exits": 24393,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 5,
+              "transport_arrivals": 9532,
+              "transport_arrivals_inside_boundary": 0
+            }
+          ]
+        },
+        "precinct": {
+          "deadline": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 44352,
+            "admitted_currently_outside": 9049,
+            "observed_boundary_exits": 9127,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 2941,
+            "transport_arrivals": 9532,
+            "transport_arrivals_inside_boundary": 1810
+          },
+          "last": {
+            "time_s": 13025.5,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 40836,
+            "observed_boundary_exits": 40836,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 4641,
+            "transport_arrivals": 45000,
+            "transport_arrivals_inside_boundary": 4164
+          },
+          "first_sample_80pct_ever_crossed_s": 10120.0,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 0,
+              "admitted": 0,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 38733,
+              "admitted": 36358,
+              "admitted_currently_outside": 36,
+              "observed_boundary_exits": 185,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 149,
+              "transport_arrivals": 109,
+              "transport_arrivals_inside_boundary": 109
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 43688,
+              "admitted": 41712,
+              "admitted_currently_outside": 583,
+              "observed_boundary_exits": 1320,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 927,
+              "transport_arrivals": 629,
+              "transport_arrivals_inside_boundary": 534
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 45000,
+              "admitted": 43286,
+              "admitted_currently_outside": 2227,
+              "observed_boundary_exits": 2816,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1506,
+              "transport_arrivals": 1660,
+              "transport_arrivals_inside_boundary": 945
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 43942,
+              "admitted_currently_outside": 3777,
+              "observed_boundary_exits": 4207,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1953,
+              "transport_arrivals": 3333,
+              "transport_arrivals_inside_boundary": 1204
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 44085,
+              "admitted_currently_outside": 5230,
+              "observed_boundary_exits": 5584,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2365,
+              "transport_arrivals": 5177,
+              "transport_arrivals_inside_boundary": 1365
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 44154,
+              "admitted_currently_outside": 6635,
+              "observed_boundary_exits": 6946,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2738,
+              "transport_arrivals": 6805,
+              "transport_arrivals_inside_boundary": 1535
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 44277,
+              "admitted_currently_outside": 7982,
+              "observed_boundary_exits": 8047,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2839,
+              "transport_arrivals": 8308,
+              "transport_arrivals_inside_boundary": 1681
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 44352,
+              "admitted_currently_outside": 9049,
+              "observed_boundary_exits": 9127,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2941,
+              "transport_arrivals": 9532,
+              "transport_arrivals_inside_boundary": 1810
+            }
+          ]
+        },
+        "union": {
+          "deadline": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 44352,
+            "admitted_currently_outside": 1322,
+            "observed_boundary_exits": 9049,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 7736,
+            "transport_arrivals": 9532,
+            "transport_arrivals_inside_boundary": 9532
+          },
+          "last": {
+            "time_s": 13025.5,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 0,
+            "observed_boundary_exits": 40836,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 40836,
+            "transport_arrivals": 45000,
+            "transport_arrivals_inside_boundary": 45000
+          },
+          "first_sample_80pct_ever_crossed_s": 10120.0,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 0,
+              "admitted": 0,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 38733,
+              "admitted": 36358,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 109,
+              "transport_arrivals_inside_boundary": 109
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 43688,
+              "admitted": 41712,
+              "admitted_currently_outside": 465,
+              "observed_boundary_exits": 561,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 97,
+              "transport_arrivals": 629,
+              "transport_arrivals_inside_boundary": 629
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 45000,
+              "admitted": 43286,
+              "admitted_currently_outside": 1481,
+              "observed_boundary_exits": 2200,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 724,
+              "transport_arrivals": 1660,
+              "transport_arrivals_inside_boundary": 1660
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 43942,
+              "admitted_currently_outside": 1630,
+              "observed_boundary_exits": 3762,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2144,
+              "transport_arrivals": 3333,
+              "transport_arrivals_inside_boundary": 3333
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 44085,
+              "admitted_currently_outside": 1404,
+              "observed_boundary_exits": 5219,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3824,
+              "transport_arrivals": 5177,
+              "transport_arrivals_inside_boundary": 5177
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 44154,
+              "admitted_currently_outside": 1360,
+              "observed_boundary_exits": 6633,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 5281,
+              "transport_arrivals": 6805,
+              "transport_arrivals_inside_boundary": 6805
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 44277,
+              "admitted_currently_outside": 1353,
+              "observed_boundary_exits": 7981,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 6632,
+              "transport_arrivals": 8308,
+              "transport_arrivals_inside_boundary": 8308
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 44352,
+              "admitted_currently_outside": 1322,
+              "observed_boundary_exits": 9049,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 7736,
+              "transport_arrivals": 9532,
+              "transport_arrivals_inside_boundary": 9532
+            }
+          ]
+        }
+      },
+      "independent_terminal_and_census_validation": {
+        "checks": {
+          "900": {
+            "scheduled": 45000,
+            "admitted": 43286,
+            "reached_local_concourse": 34640,
+            "transport_arrivals": 1660
+          },
+          "2400": {
+            "scheduled": 45000,
+            "admitted": 44352,
+            "reached_local_concourse": 36546,
+            "transport_arrivals": 9532
+          }
+        },
+        "final_frame_s": 13025.5,
+        "frames": 1304,
+        "total": 45000,
+        "at_assigned_destination": 45000,
+        "t90_s": 10722.18045078984,
+        "t100_s": 13025.403476034142,
+        "relocations": 0,
+        "max_terminal_coordinate_error_m": 0.0,
+        "archive_sha256": "e38e7882c1c9d1444130cdad6f81804a361d10ed54caa6544352e64f7f7ace44"
+      }
+    },
+    "at_end": {
+      "replay_sha256": "2649fed89b51cb6679fc7ea42700e10da11cf428af6261b0c2aaecea53fbe432",
+      "graph_registration_sha256": "ef2b5bb13a92684966b3341732feaa7c8923f440689a66fbd48cb09ec5450f9b",
+      "observed_s": 2400.0,
+      "completed": false,
+      "t100_transport_s": null,
+      "boundaries": {
+        "stadium": {
+          "deadline": {
+            "time_s": 900.0,
+            "scheduled": 45000,
+            "admitted": 44539,
+            "admitted_currently_outside": 11734,
+            "observed_boundary_exits": 11734,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 10,
+            "transport_arrivals": 1712,
+            "transport_arrivals_inside_boundary": 0
+          },
+          "last": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 25161,
+            "observed_boundary_exits": 25161,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 11,
+            "transport_arrivals": 9929,
+            "transport_arrivals_inside_boundary": 0
+          },
+          "first_sample_80pct_ever_crossed_s": null,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 45000,
+              "admitted": 11900,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 45000,
+              "admitted": 43714,
+              "admitted_currently_outside": 3831,
+              "observed_boundary_exits": 3831,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 4,
+              "transport_arrivals": 188,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 45000,
+              "admitted": 44088,
+              "admitted_currently_outside": 8616,
+              "observed_boundary_exits": 8616,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 9,
+              "transport_arrivals": 655,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 45000,
+              "admitted": 44539,
+              "admitted_currently_outside": 11734,
+              "observed_boundary_exits": 11734,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 10,
+              "transport_arrivals": 1712,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 44750,
+              "admitted_currently_outside": 14805,
+              "observed_boundary_exits": 14805,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 10,
+              "transport_arrivals": 3540,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 44919,
+              "admitted_currently_outside": 18067,
+              "observed_boundary_exits": 18067,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 11,
+              "transport_arrivals": 5607,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 44966,
+              "admitted_currently_outside": 20720,
+              "observed_boundary_exits": 20720,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 11,
+              "transport_arrivals": 7322,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 45000,
+              "admitted_currently_outside": 23145,
+              "observed_boundary_exits": 23145,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 11,
+              "transport_arrivals": 8765,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 45000,
+              "admitted_currently_outside": 25161,
+              "observed_boundary_exits": 25161,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 11,
+              "transport_arrivals": 9929,
+              "transport_arrivals_inside_boundary": 0
+            }
+          ]
+        },
+        "precinct": {
+          "deadline": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 9429,
+            "observed_boundary_exits": 9489,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 3177,
+            "transport_arrivals": 9929,
+            "transport_arrivals_inside_boundary": 1826
+          },
+          "last": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 9429,
+            "observed_boundary_exits": 9489,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 3177,
+            "transport_arrivals": 9929,
+            "transport_arrivals_inside_boundary": 1826
+          },
+          "first_sample_80pct_ever_crossed_s": null,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 45000,
+              "admitted": 11900,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 45000,
+              "admitted": 43714,
+              "admitted_currently_outside": 31,
+              "observed_boundary_exits": 290,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 259,
+              "transport_arrivals": 188,
+              "transport_arrivals_inside_boundary": 188
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 45000,
+              "admitted": 44088,
+              "admitted_currently_outside": 745,
+              "observed_boundary_exits": 1707,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1242,
+              "transport_arrivals": 655,
+              "transport_arrivals_inside_boundary": 530
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 45000,
+              "admitted": 44539,
+              "admitted_currently_outside": 2539,
+              "observed_boundary_exits": 3206,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1822,
+              "transport_arrivals": 1712,
+              "transport_arrivals_inside_boundary": 896
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 44750,
+              "admitted_currently_outside": 4239,
+              "observed_boundary_exits": 4610,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2238,
+              "transport_arrivals": 3540,
+              "transport_arrivals_inside_boundary": 1088
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 44919,
+              "admitted_currently_outside": 5680,
+              "observed_boundary_exits": 6127,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2744,
+              "transport_arrivals": 5607,
+              "transport_arrivals_inside_boundary": 1426
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 44966,
+              "admitted_currently_outside": 7108,
+              "observed_boundary_exits": 7384,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3030,
+              "transport_arrivals": 7322,
+              "transport_arrivals_inside_boundary": 1610
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 45000,
+              "admitted_currently_outside": 8383,
+              "observed_boundary_exits": 8426,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3110,
+              "transport_arrivals": 8765,
+              "transport_arrivals_inside_boundary": 1722
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 45000,
+              "admitted_currently_outside": 9429,
+              "observed_boundary_exits": 9489,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 3177,
+              "transport_arrivals": 9929,
+              "transport_arrivals_inside_boundary": 1826
+            }
+          ]
+        },
+        "union": {
+          "deadline": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 1315,
+            "observed_boundary_exits": 9421,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 8112,
+            "transport_arrivals": 9929,
+            "transport_arrivals_inside_boundary": 9929
+          },
+          "last": {
+            "time_s": 2400.0,
+            "scheduled": 45000,
+            "admitted": 45000,
+            "admitted_currently_outside": 1315,
+            "observed_boundary_exits": 9421,
+            "observed_outside_without_inside_pair": 0,
+            "ever_observed_reentry": 8112,
+            "transport_arrivals": 9929,
+            "transport_arrivals_inside_boundary": 9929
+          },
+          "first_sample_80pct_ever_crossed_s": null,
+          "first_sample_100pct_ever_crossed_s": null,
+          "first_sample_100pct_outside_after_observed_exit_s": null,
+          "curve_first_40min": [
+            {
+              "time_s": 0.0,
+              "scheduled": 45000,
+              "admitted": 11900,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 0,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 0,
+              "transport_arrivals": 0,
+              "transport_arrivals_inside_boundary": 0
+            },
+            {
+              "time_s": 300.0,
+              "scheduled": 45000,
+              "admitted": 43714,
+              "admitted_currently_outside": 0,
+              "observed_boundary_exits": 1,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 1,
+              "transport_arrivals": 188,
+              "transport_arrivals_inside_boundary": 188
+            },
+            {
+              "time_s": 600.0,
+              "scheduled": 45000,
+              "admitted": 44088,
+              "admitted_currently_outside": 591,
+              "observed_boundary_exits": 718,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 133,
+              "transport_arrivals": 655,
+              "transport_arrivals_inside_boundary": 655
+            },
+            {
+              "time_s": 900.0,
+              "scheduled": 45000,
+              "admitted": 44539,
+              "admitted_currently_outside": 1710,
+              "observed_boundary_exits": 2528,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 831,
+              "transport_arrivals": 1712,
+              "transport_arrivals_inside_boundary": 1712
+            },
+            {
+              "time_s": 1200.0,
+              "scheduled": 45000,
+              "admitted": 44750,
+              "admitted_currently_outside": 1774,
+              "observed_boundary_exits": 4233,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 2472,
+              "transport_arrivals": 3540,
+              "transport_arrivals_inside_boundary": 3540
+            },
+            {
+              "time_s": 1500.0,
+              "scheduled": 45000,
+              "admitted": 44919,
+              "admitted_currently_outside": 1476,
+              "observed_boundary_exits": 5659,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 4192,
+              "transport_arrivals": 5607,
+              "transport_arrivals_inside_boundary": 5607
+            },
+            {
+              "time_s": 1800.0,
+              "scheduled": 45000,
+              "admitted": 44966,
+              "admitted_currently_outside": 1386,
+              "observed_boundary_exits": 7103,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 5724,
+              "transport_arrivals": 7322,
+              "transport_arrivals_inside_boundary": 7322
+            },
+            {
+              "time_s": 2100.0,
+              "scheduled": 45000,
+              "admitted": 45000,
+              "admitted_currently_outside": 1339,
+              "observed_boundary_exits": 8383,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 7054,
+              "transport_arrivals": 8765,
+              "transport_arrivals_inside_boundary": 8765
+            },
+            {
+              "time_s": 2400.0,
+              "scheduled": 45000,
+              "admitted": 45000,
+              "admitted_currently_outside": 1315,
+              "observed_boundary_exits": 9421,
+              "observed_outside_without_inside_pair": 0,
+              "ever_observed_reentry": 8112,
+              "transport_arrivals": 9929,
+              "transport_arrivals_inside_boundary": 9929
+            }
+          ]
+        }
+      }
+    }
+  }
+}

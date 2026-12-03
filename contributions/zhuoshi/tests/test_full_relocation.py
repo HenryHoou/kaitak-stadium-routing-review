@@ -25,15 +25,19 @@ def test_cli_only_switches_relocation(tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(run_final, "main", lambda **kwargs: calls.append(kwargs))
 
-    for arguments in ([], ["--relocation", "on"], ["--relocation", "off"]):
+    for arguments in ([], ["--relocation", "on"], ["--relocation", "off"],
+                      ["--relocation", "off", "--departure", "prepared"],
+                      ["--relocation", "off", "--departure", "at-end"]):
         monkeypatch.setattr(sys, "argv", ["sim_review", "--minutes", "4", *arguments])
         runpy.run_module("sim_review.__main__", run_name="__main__")
 
-    default, enabled, disabled = calls
+    default, enabled, disabled, prepared, prompt = calls
     assert default == enabled
     assert enabled == dict(disabled, relocation_enabled=True)
     assert disabled == dict(adaptive=True, quick_seconds=240, metered=True, steer=True,
-                            assisted=True, record_assisted=True, relocation_enabled=False)
+                            assisted=True, record_assisted=True, relocation_enabled=False, departure="waves")
+    assert prepared == dict(disabled, departure="prepared")
+    assert prompt == dict(disabled, departure="at-end")
 
 
 @pytest.mark.parametrize("moves", [
@@ -46,8 +50,10 @@ def test_relocation_event_round_trip(tmp_path, monkeypatch, moves):
     monkeypatch.setattr(recording, "MODEL", tmp_path)
     dest = tmp_path / "recording"
     writer = recording.Recording([{"seat_id": "a"}, {"seat_id": "b"}], [0, 0], atlas, dest)
+    (dest / "boundary-milestones.json").write_text("{}")
     writer.finish(dict(people=2, arrived=0, relocations=len(moves)),
                   recording.relocation_events(np.asarray(moves).reshape(-1, 5)), np.zeros(2))
+    assert not (dest / "boundary-milestones.json").exists()
 
     with closing(sqlite3.connect(dest / "arrival-replay.sqlite")) as db:
         for person in (0, 1):

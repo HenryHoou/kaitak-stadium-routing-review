@@ -111,6 +111,11 @@
         <label>Spectator size <input id="arrival-marker-size" type="range" min="2" max="12" value="6" step=".5"></label>
         <input id="arrival-replay-time" type="range" min="0" max="1" value="0" step="any" aria-label="Audience replay time">
         <p id="arrival-replay-status" class="note" role="status"></p>
+        <section id="arrival-boundary" hidden aria-labelledby="arrival-boundary-title">
+          <strong id="arrival-boundary-title">Model boundary counts</strong>
+          <ul id="arrival-boundary-counts"></ul>
+          <p class="note">Counts begin when spectators enter the walking simulation. Arrived spectators retain their final position.</p>
+        </section>
         <label>Spectator ID<input id="arrival-person" type="number" min="1" value="1"></label>
         <div class="row"><button id="arrival-person-show" type="button">Follow from start</button><button id="arrival-person-overview" type="button">View full route</button></div>
         <label class="check"><input id="arrival-person-follow" type="checkbox"> Follow spectator</label>

@@ -12,6 +12,29 @@ def releases(n,seed=1201):
     return t
 
 
+def departure_scenario(people, schedule):
+    """Return the modeled permission to start, measured from the end of the event."""
+    if schedule == 'waves':
+        return releases(len(people)), dict(departure_schedule=schedule, departure_seed=1201, release_waves=20,
+                                      release_window_s=1200,
+                                      release_note='Twenty staggered departure waves over twenty minutes.')
+    if schedule == 'at-end':
+        return np.zeros(len(people)), dict(departure_schedule=schedule, departure_seed=None, release_waves=1,
+                                      release_window_s=0,
+                                      release_note='All spectators are eligible from event end. Seat travel and physical queues still apply.')
+    if schedule == 'prepared':
+        values = [person.get('release_s') for person in people]
+        if any(isinstance(t, bool) or not isinstance(t, (float, int)) for t in values):
+            raise ValueError('Prepared demand requires a numeric release_s for every spectator.')
+        times = np.array(values, dtype=float)
+        if not np.isfinite(times).all() or np.any(times < 0):
+            raise ValueError('Prepared release_s values must be finite and nonnegative.')
+        return times, dict(departure_schedule=schedule, departure_seed=None, release_waves=None,
+                           release_window_s=float(times.max(initial=0)),
+                           release_note='Individual start times from the prepared outbound course demand.')
+    raise ValueError(f'Unknown departure schedule: {schedule}')
+
+
 @njit(cache=True)
 def find_landing(start, old, field, xy, z, ptr, idx, portal, grid, origin,
                  pitch_start, seen, tag):

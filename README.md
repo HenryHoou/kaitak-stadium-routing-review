@@ -1,8 +1,8 @@
 # 启德主场馆 · 全场散场模拟
 
-v3 修正了单人自由步速和改道时的边通行时间，并允许持续受阻的观众沿同一楼面绕行。沿用 v2 核验过的七个模型交通终点，45,000 人在关闭辅助移位时全部到站，用时 3 小时 36 分 22 秒。与相同输入的 v2 相比，末人早到约 43 秒，90% 到站晚约 17 秒，十秒净速度低于 0.10 米/秒的人时占比由 72.58% 降至 72.42%。[中文交接说明与复现命令](contributions/zhuoshi/HANDOFF.zh-CN.md)
+v4 分别统计第 15 分钟已在主场馆外、第 40 分钟已在连续园区外，以及到达指定交通终点的人数。参照来自 2025 年 2 月 4 日的足球演练，模型沿用课程的 45,000 人演唱会布局，并恢复了原始需求中的逐人出发时刻。[政府演练记录](https://www.info.gov.hk/gia/general/202502/05/P2025020500029.htm) · [中文交接说明与复现命令](contributions/zhuoshi/HANDOFF.zh-CN.md)
 
-[下载 v3 速度修订版全场 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/speed-review-v3/speed-review-v3-off-600min-replay.zip) · [v2 终点与楼面修订版回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/model-review-v2/model-review-v2-off-600min-replay.zip) · [v1 辅助模式回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
+[下载 v4 全场 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/egress-review-v4/egress-review-v4-prepared-replay.zip) · [v3 速度修订版回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/speed-review-v3/speed-review-v3-off-600min-replay.zip) · [v2 终点与楼面修订版回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/model-review-v2/model-review-v2-off-600min-replay.zip) · [v1 辅助模式回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)
 
 ## 散场数字孪生原型（v0.1）
 

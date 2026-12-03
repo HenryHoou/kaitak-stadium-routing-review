@@ -142,6 +142,23 @@ export async function assemblyArrival(view, root, manifest) {
     run=runs.find(r=>r.key===$('arrival-replay-run').value);time=0;lastFrame=-1;personHistory=null;overview=false
     live=null;liveProposal=null;rerouted=new Map();$('arrival-live-control').hidden=true
     document.dispatchEvent(new CustomEvent('assembly-twin-state',{detail:null}))
+    const milestones=run?.boundary_milestones || []
+    $('arrival-boundary').hidden=!milestones.length
+    $('arrival-boundary-counts').replaceChildren(...milestones.map(milestone=>{
+      const item=document.createElement('li')
+      const share=(100*milestone.outside_now/run.people).toFixed(1)
+      const jump=document.createElement('button')
+      jump.type='button';jump.textContent=clock(milestone.t_s)
+      jump.setAttribute('aria-label',`Show replay at ${clock(milestone.t_s)}`)
+      jump.onclick=()=>{
+        playing=false;$('arrival-replay-play').textContent='Play'
+        $('arrival-live-follow').checked=false
+        time=milestone.t_s;$('arrival-replay-time').value=String(time)
+        lastFrame=-1;showFrame()
+      }
+      item.append(jump, ` ${milestone.label} · ${milestone.outside_now.toLocaleString()} of ${run.people.toLocaleString()} outside (${share}%). ${milestone.observed_first_exits.toLocaleString()} observed crossing at least once.`)
+      return item
+    }))
     if(!run)return
     const checks=Object.values(run.replay_acceptance?.requirements||{})
     $('arrival-acceptance').hidden=checks.length===0

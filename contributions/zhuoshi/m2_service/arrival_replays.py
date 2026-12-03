@@ -58,6 +58,35 @@ def legacy_relocations(directory, person):
         return None
 
 
+def boundary_milestones(directory, people, db, last):
+    """An optional sidecar describes model-boundary counts at recorded frames."""
+    try:
+        report = json.loads((directory / "boundary-milestones.json").read_bytes())
+    except (OSError, ValueError, RecursionError):
+        return []
+    if (last is None or not isinstance(report, dict) or type(report.get("schema")) is not int or report["schema"] != 1
+            or type(report.get("people")) is not int or report["people"] != people or people < 1):
+        return []
+    milestones = report.get("milestones")
+    if not isinstance(milestones, list):
+        return []
+    rows = []
+    for row in milestones:
+        if not isinstance(row, dict):
+            return []
+        t, label = row.get("t_s"), row.get("label")
+        now, observed = row.get("outside_now"), row.get("observed_first_exits")
+        if (type(t) not in (int, float) or not 0 <= t <= last
+                or not isinstance(label, str) or not label.strip()
+                or type(now) is not int or not 0 <= now <= people
+                or type(observed) is not int or not 0 <= observed <= people):
+            return []
+        if db.execute("SELECT 1 FROM frames WHERE t=?", (float(t),)).fetchone() is None:
+            return []
+        rows.append(dict(t_s=t, label=label.strip(), outside_now=now, observed_first_exits=observed))
+    return sorted(rows, key=lambda row: row["t_s"])
+
+
 @router.get('')
 def list_runs():
     rows=[]
@@ -65,6 +94,7 @@ def list_runs():
         try:
             with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True)) as db:
                 info=json.loads(db.execute('SELECT info FROM meta').fetchone()[0]);last=db.execute('SELECT max(t) FROM frames').fetchone()[0]
+                info["boundary_milestones"] = boundary_milestones(p.parent, info.get("people"), db, last)
             if last is None:continue
             result=json.loads((p.parent/'result.json').read_bytes()) if (p.parent/'result.json').exists() else None
             acceptance=json.loads((p.parent/'replay-acceptance.json').read_bytes()) if (p.parent/'replay-acceptance.json').exists() else None

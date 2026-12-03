@@ -10,6 +10,8 @@ if __name__ == "__main__":
     parser.add_argument("--minutes", type=int, default=60)
     parser.add_argument("--relocation", choices=("on", "off"), default="on",
                         help="Enable or disable assisted relocation under the same departure schedule.")
+    parser.add_argument("--departure", choices=("waves", "at-end", "prepared"), default="waves",
+                        help="Use twenty staggered waves, eligibility at event end, or individual course demand times.")
     args = parser.parse_args()
     if args.minutes <= 0:
         parser.error("Choose a positive number of minutes.")
@@ -23,4 +25,4 @@ if __name__ == "__main__":
         parser.error(str(error))
     set_num_threads(min(8, config.NUMBA_NUM_THREADS))
     main(adaptive=True, quick_seconds=args.minutes * 60, metered=True, steer=True,
-         assisted=True, record_assisted=True, relocation_enabled=args.relocation == "on")
+         assisted=True, record_assisted=True, relocation_enabled=args.relocation == "on", departure=args.departure)
