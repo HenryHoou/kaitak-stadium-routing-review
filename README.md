@@ -1,6 +1,6 @@
 # 启德主场馆 · 全场散场模拟
 
-**手机拥堵提示 A/B 对照**新增了两段同机位视频，分别展示西半场改走建筑外门、全场内场观众改走邻近通道。西半场第 15 分钟，有提示组比无远程消息组多 502 人出馆。[西半场外门视频](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/app-guidance-v6/kaitak-west-exterior-ab.mp4) · [全场 Blender 视频](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/app-guidance-v6/kaitak-app-comparison.mp4) · [门区数量、实际使用情况与复现](docs/app-guidance-ab.md)
+**手机拥堵提示 A/B 对照**的两段 Blender 视频均为左侧有提示、右侧无提示，左右画面共用机位和模拟时钟。西半场第 15 分钟，有提示组比无远程消息组多 502 人出馆。[西半场外门视频（20 秒）](videos/kaitak-west-exterior-ab.mp4) · [全场内场通道视频（71 秒）](videos/kaitak-app-comparison.mp4) · [中文交接与通道口核验](docs/app-guidance-ab.md) · [下载视频与交互回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/tag/app-guidance-v6)
 
 全场动态寻路模拟器已整合到根目录的 `sim_review/`。本次用新图重跑 45,000 人北舞台演唱会场景，并将实际三维轨迹导出为带中文计时和人数统计的视频。[下载 MP4 视频](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/routing-review-v5/kaitak-routing-review-v5.mp4) · [下载交互回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/routing-review-v5/routing-review-v5-prepared-replay.zip) · [中文交接与根目录运行命令](docs/full-venue-routing.md)
 
