@@ -208,8 +208,11 @@ def calibrated_graph(graph, atlas, xy, z, model, cache):
     heights={}
     for flight in vertical['flights']:
         if flight['kind'] not in ('stairs','steps','ramp'):continue
-        for end in flight.get('terminal_areas',[]):
-            terminal=shape(end['geometry'])
+        terminals = [shape(end['geometry']) for end in flight.get('terminal_areas', []) if end.get('geometry')]
+        if not terminals and flight['kind'] == 'ramp':
+            terminals = [shape(catalog[sid]['geometry']) for sid in flight['surface_ids']
+                         if sid in catalog and catalog[sid].get('geometry')]
+        for terminal in terminals:
             for ix in floor_tree.query(terminal,predicate='dwithin',distance=.4*units):
                 k=floor_keys[ix];floor=polygons[ix]
                 for sid in flight['surface_ids']:

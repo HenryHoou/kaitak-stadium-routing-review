@@ -105,4 +105,5 @@ def build(atlas, graph, xy, areas, field, seats):
                 ptr=np.r_[0,np.cumsum(np.bincount(s,minlength=size))],
                 idx=np.r_[dst+start,land][order].astype('i4'),cost=np.r_[cost,crossing][order].astype('f4'),
                 portal=np.r_[np.zeros(len(src),bool),np.ones(len(entry),bool)][order],
-                landing_count=len(landings))
+                landing_count=len(landings),
+                edges=(src, dst, cost, entry, landings, back, crossing))

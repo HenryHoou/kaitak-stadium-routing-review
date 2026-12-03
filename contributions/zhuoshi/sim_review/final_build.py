@@ -35,7 +35,7 @@ from .destinations import ENDPOINTS
 from .floor_grid import covered_centers, covered_steps
 
 RES, ERODE, SNAP, DZ = 0.6, 0.18, 0.90, 0.60
-WALK, STAIR, RAMP, ESC = 1.25, 0.65, 0.90, 0.50
+WALK, STAIR, RAMP, ESC = 1.25, 0.65, 0.90, 0.65
 MAX_LINKS = 400
 
 def build():
@@ -120,7 +120,8 @@ def build():
     for k, s in enumerate(surfs):
         g = s['geom']
         if s['kind'] == 'flat' and ERODE > 0:
-            e = g.buffer(-ERODE, join_style=2)
+            # ERODE is in metres; source geometries are in model units.
+            e = g.buffer(-ERODE * u, join_style=2)
             if not e.is_empty:
                 g = e
         b = g.bounds
@@ -295,9 +296,26 @@ def build():
                 keep = keep[(np.abs(cell_z[left]-cell_z[right]) <= DZ) & near_edge]
             if not len(keep):
                 continue
-            c = 0.4
-            add(off[i] + keep, off[j] + idx[keep], c)
-            add(off[j] + idx[keep], off[i] + keep, c)
+            left_ids = off[i] + keep
+            right_ids = off[j] + idx[keep]
+            planar = d[keep]
+            dz_ab = cell_z[right_ids] - cell_z[left_ids]
+            dist_3d = np.hypot(planar, dz_ab)
+            if bridge_pair:
+                c_ab = np.maximum(0.4, dist_3d / WALK)
+                c_ba = c_ab
+            else:
+                aisle_step = (surfs[i]['kind'] == 'aisle') or (surfs[j]['kind'] == 'aisle')
+                spd_ab = np.where(dz_ab > 0.05, 0.50, np.where(dz_ab < -0.05, STAIR, 1.05 if aisle_step else WALK))
+                spd_ba = np.where(dz_ab < -0.05, 0.50, np.where(dz_ab > 0.05, STAIR, 1.05 if aisle_step else WALK))
+                c_ab = np.maximum(0.4, dist_3d / spd_ab)
+                c_ba = np.maximum(0.4, dist_3d / spd_ba)
+                if surfs[i]['kind'] == 'flat' and surfs[j]['kind'] == 'aisle':
+                    c_ab = c_ab + 0.8
+                elif surfs[j]['kind'] == 'flat' and surfs[i]['kind'] == 'aisle':
+                    c_ba = c_ba + 0.8
+            add(left_ids, right_ids, c_ab)
+            add(right_ids, left_ids, c_ba)
             pairs += 1; seam += 2 * len(keep)
     print(f'  physical contacts {pairs}, links {seam:,} ({time.perf_counter()-t0:.1f} s)')
 
@@ -315,8 +333,14 @@ def build():
         order = keep[np.argsort(d[keep])][:n]
         a_ids = off[ia] + order
         b_ids = off[ib] + idx[order]
-        c = 0.8
-        add(a_ids, b_ids, c); add(b_ids, a_ids, c)
+        planar = d[order]
+        dz_ab = cell_z[b_ids] - cell_z[a_ids]
+        dist_3d = np.hypot(planar, dz_ab)
+        spd_ab = np.where(dz_ab > 0.05, 0.50, np.where(dz_ab < -0.05, STAIR, 1.05))
+        spd_ba = np.where(dz_ab < -0.05, 0.50, np.where(dz_ab > 0.05, STAIR, 1.05))
+        c_ab = np.maximum(0.5, dist_3d / spd_ab)
+        c_ba = np.maximum(0.5, dist_3d / spd_ba)
+        add(a_ids, b_ids, c_ab); add(b_ids, a_ids, c_ba)
         c_added += len(a_ids)
     print(f'  width-tagged bowl contacts {c_added:,} links ({time.perf_counter()-t0:.1f} s)')
 
