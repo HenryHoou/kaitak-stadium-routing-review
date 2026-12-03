@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js'
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js'
-import { walkingSegments } from './replayTrail.js'
+import { crowdNoticeStatus, walkingSegments } from './replayTrail.js'
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js'
 
 // Complete recorded and live microscopic movement in the same architectural
@@ -102,7 +102,7 @@ export async function assemblyArrival(view, root, manifest) {
         const historyLabel = personHistory.relocation_history_complete
           ? ` Assisted moves so far: ${moves.length}.${latest ? ` Last at ${clock(latest.t)} (${latest.distance_m.toFixed(1)} m).` : ''}`
           : (run.relocation_enabled ?? run.assisted_scenario) ? ' Assistance history unavailable. Walking trail hidden.' : ''
-        $('arrival-person-info').textContent=`Spectator ${selection+1} · ${personHistory.origin_label||personHistory.origin} → ${personHistory.destination_label||personHistory.seat_id}. ${status}. ${arrival?`Arrival ${clock(arrival[0])}${released?` · journey ${clock(arrival[0]-released[0])}`:''}.`:'This recording has not reached the destination.'}${historyLabel}`
+        $('arrival-person-info').textContent=`Spectator ${selection+1} · ${personHistory.origin_label||personHistory.origin} → ${personHistory.destination_label||personHistory.seat_id}. ${status}. ${arrival?`Arrival ${clock(arrival[0])}${released?` · journey ${clock(arrival[0]-released[0])}`:''}.`:'This recording has not reached the destination.'}${historyLabel}${crowdNoticeStatus(personHistory.events,frame.t)}`
       }
     } catch(error) {playing=false;$('arrival-replay-play').textContent='Play';info(error.message)} finally {
       busy=false
@@ -113,7 +113,8 @@ export async function assemblyArrival(view, root, manifest) {
   }
   async function showPerson(focus=false) {
     if(!run)return
-    $('arrival-operating-note').textContent=run.operating_note||'Facility access and operating directions have not been field-verified.'
+    const appLabel = {on:'A · Pitch spectators can accept a nearby exit suggested by the app. ',off:'B · Spectators receive no remote crowd notices. '}
+    $('arrival-operating-note').textContent=(appLabel[run.crowd_app]||'') + (run.operating_note||'Facility access and operating directions have not been field-verified.')
     selection=Math.max(0,Math.min(run.people-1,Number($('arrival-person').value)-1));$('arrival-person').value=String(selection+1)
     const serial=request,current=run,person=selection,data=await get(`/api/assembly-arrivals/${run.key}/people/${person}`)
     if(serial!==request||current!==run||person!==selection)return

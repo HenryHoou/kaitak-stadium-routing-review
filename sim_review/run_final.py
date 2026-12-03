@@ -369,7 +369,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             x,y,height,done,release,clock,bridge_area,areas,visits,base_n,local_exit,
             adaptive, branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
             preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None,wait_seconds=None,detours=None,dynamic_routing=False):
+            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None,wait_seconds=None,detours=None,dynamic_routing=False,notice_routes=None):
     active=ids.copy()
     budgets=np.full(len(cell),dt)
     flat=grid.reshape(-1)
@@ -397,6 +397,10 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 r=2*e+station_pick[i];mode[i]=r
             active_field=field[e] if r<0 else branch_field[r]
             active_parent=parent[e] if r<0 else branch_parent[r]
+            if notice_routes is not None and c>=pitch_start and notice_routes[0][i]>=0:
+                gate=notice_routes[0][i]
+                active_field=notice_routes[1][gate]
+                active_parent=notice_routes[2][gate]
             f=active_field[c]
             if f==0:
                 grid[space(x[i],y[i],height[i],origin)]-=1
@@ -565,6 +569,8 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                 if steer and pitch_start>=0 and frac[i]>0:
                     c=cell[i]; j=aim[i]; r=mode[i]
                     active_field=field[ep[i]] if r<0 else branch_field[r]
+                    if notice_routes is not None and c>=pitch_start and notice_routes[0][i]>=0:
+                        active_field=notice_routes[1][notice_routes[0][i]]
                     alternative, distance = retreat_option(
                         i,c,j,previous[i],frac[i],x[i],y[i],height[i],speed[i],budgets[i],
                         active_field,xy,z,areas,ptr,idx,cost,portal,grid,origin,base_n,pitch_start)
@@ -588,6 +594,10 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             c=cell[i];j=aim[i];e=ep[i];r=mode[i]
             active_parent=parent[e] if r<0 else branch_parent[r]
             active_field=field[e] if r<0 else branch_field[r]
+            if notice_routes is not None and c>=pitch_start and notice_routes[0][i]>=0:
+                gate=notice_routes[0][i]
+                active_field=notice_routes[1][gate]
+                active_parent=notice_routes[2][gate]
             crossed=r>=0 and r%2==1 and areas[c]==bridge_area[e] and areas[j]!=bridge_area[e]
             next_f=branch_field[r-1,j] if crossed else active_field[j]
             nx,ny,nz,fraction=proposal[at,:4]
@@ -607,6 +617,8 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
                     following[nfollow]=i;nfollow+=1
                 continue
             if c>=base_n and j<base_n:local_exit[i]=clock+dt-budget
+            if notice_routes is not None and c>=pitch_start and j<base_n:
+                notice_routes[4][i]=notice_routes[3][j]
             for b in range(2):
                 if areas[c]!=bridge_area[b] and areas[j]==bridge_area[b]:
                     visits[i,b]+=1
@@ -641,7 +653,7 @@ def transport_outcome(arrival_times, unreachable=0):
 
 
 def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False,record_assisted=False,
-         relocation_enabled=True, departure='waves', dynamic_routing=False):
+         relocation_enabled=True, departure='waves', dynamic_routing=False, crowd_app=None):
     from pathlib import Path
     from hashlib import sha256
     from .destinations import CERTIFICATE
@@ -649,6 +661,15 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     graph_digest = sha256(registration.read_bytes()).hexdigest() if registration.is_file() else None
     source_hashes = replay_source_hashes()
     routing_policy = 'dynamic' if dynamic_routing else 'static'
+    notice_spec={}
+    notices=None
+    if crowd_app is not None:
+        if crowd_app not in ('on','off') or dynamic_routing or relocation_enabled or not record_assisted:
+            raise ValueError('The crowd-app pair uses recorded static routing with relocation off.')
+        from . import app_guidance
+        source_hashes['app_guidance.py']=sha256(Path(app_guidance.__file__).read_bytes()).hexdigest()
+        notice_spec=dict(crowd_app=crowd_app, eligible_scope='concert-floor spectators', notice_seed=app_guidance.SEED,
+                         uptake_probability=app_guidance.UPTAKE, signal_interval_s=app_guidance.INTERVAL_S)
     if dynamic_routing:
         from . import dynamic_routing as dyn
         source_hashes['dynamic_routing.py'] = sha256(Path(dyn.__file__).read_bytes()).hexdigest()
@@ -702,6 +723,8 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             mode_name += '-' + departure
         if dynamic_routing:
             mode_name += '-dynamic'
+        if crowd_app is not None:
+            mode_name += '-app-'+crowd_app
         dest=dest/'assisted-waves'/mode_name
     elif dynamic_routing:
         dest=dest/'dynamic'
@@ -710,7 +733,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         dest=dest/f'recorded-{int(quick_seconds)}s'
     dest.mkdir(parents=True,exist_ok=True)
     if assisted:
-        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',layout='north_end',routing_policy=routing_policy,inputs=source_hashes,people=m,**departure_spec,destination_seed=7,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
+        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',layout='north_end',routing_policy=routing_policy,inputs=source_hashes,people=m,**departure_spec,**notice_spec,destination_seed=7,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
     atlas=json.loads((MODEL/'Arrival-event-north_end-area-atlas.json').read_bytes())
     recorder=None
     if record_assisted:
@@ -720,7 +743,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
                  if relocation_enabled else 'Assisted relocation is disabled.')
         recorder=Recording([dict(p,release_s=float(t)) for p,t in zip(people,rel)],ep,atlas,
                            directory=OUT.parent/'assembly-arrivals'/f'north-{mode_name}-{int(quick_seconds)}s',
-                           metadata=dict(routing_policy=routing_policy, movement_source_sha256=source_hashes, assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled, **departure_spec,
+                           metadata=dict(routing_policy=routing_policy, movement_source_sha256=source_hashes, assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled, **departure_spec, **notice_spec,
                                          graph_registration_sha256=graph_digest,
                                          relocation_event_log_complete=True,
                                          relocation_event_timing='after_frame_at_same_time', operating_note=note))
@@ -803,6 +826,9 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     wait_seconds=np.zeros(len(MOVEMENT_COUNT_NAMES))
     wait_since=np.full(m,np.inf)
     detours=detour_state(m)
+    if crowd_app is not None:
+        notices=app_guidance.CrowdNotices(pitch,pitch_start,field,parent,m,crowd_app=='on')
+    notice_routes=notices.args if notices is not None else None
     blocked=np.full(m,-1,'i8')
     last_move=np.zeros(m)
     if quick_seconds:
@@ -849,6 +875,8 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         if recorder and (step%20==0 or finished or step==nstep-1):
             recorder.frame(sim_t,np.column_stack((x,y,height)),admitted,done)
         ids=np.flatnonzero(np.isfinite(admitted)&np.isnan(done))
+        if notices is not None and step and sim_t%app_guidance.INTERVAL_S==0 and step<nstep-1:
+            notices.update(sim_t, ids, cell, ep, aim, frac, detours[0])
         if assisted and relocation_enabled and step and step%10==0 and step<nstep-1:
             relocations.extend(assisted_wave.relocate(ids,sim_t,cell,aim,frac,x,y,height,ox,oy,previous,waiting,blocked,wait_since,
                 mode,ep,field,parent,branch_field,xy,z,base_n,pitch_start,
@@ -874,6 +902,8 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
                     active_still_5min=int(np.count_nonzero(stationary)),
                     reached_concourse=int(np.isfinite(local_exit).sum()),bowl_at_concourse=int(np.sum(bowl & np.isfinite(local_exit))),not_yet_admitted=int(np.sum(reachable & np.isinf(admitted)))))
         if metered and (step%120==0 or step==nstep-1 or finished):
+            if notices is not None:
+                frames_summary[-1]['crowd_notices']=notices.summary()
             passed=bowl & np.isfinite(local_exit);down=passed & np.isnan(done)
             frames_summary[-1].update(bowl_queued=int(sum(bowl & (ready<=sim_t) & ~passed)),
                 bowl_transport=int(sum(passed & np.isfinite(done))), bowl_walking_downstream=int(down.sum()),
@@ -901,7 +931,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ,dt,x,y,height,done,rel,sim_t,bridge,areas,visits,base_n,local_exit,
                 adaptive,branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
                 preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts,wait_seconds,detours,dynamic_routing)
+                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts,wait_seconds,detours,dynamic_routing,notice_routes)
         # Retain bounded soft separation within the same open grid cell. Narrow
         # source triangles use their exact path and the measured local density.
         sel=ids[(cell[ids]<base_n)&(aim[ids]>=0)&np.isnan(done[ids])]
@@ -951,9 +981,13 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             np.savez_compressed(dest/'relocations.npz',person=moves[:,0].astype(int),time_s=moves[:,1],source=moves[:,2].astype(int),target=moves[:,3].astype(int),distance_m=moves[:,4])
             summary.update(relocation_enabled=relocation_enabled,relocations=len(moves),people_relocated=int(rescued.sum()),arrived_after_relocation=int(np.sum(rescued & np.isfinite(done))),arrived_without_relocation=int(np.sum(~rescued & np.isfinite(done))))
         summary['state_file']=snapshot.name
+        if notices is not None:
+            summary['crowd_notices']=dict(**notices.summary(),eligible_spectators=int((~bowl).sum()),**notice_spec)
         if record_assisted:
+            from itertools import chain
+            extra_events=notices.events(local_exit) if notices is not None else ()
             recorder.finish(dict(people=m,routing_policy=routing_policy,**outcome,sim_s=sim_t,unreachable_assignment=unserved,relocations=len(moves),relocation_enabled=relocation_enabled,
-                overview_bounds_m=[position.min(axis=0).tolist(),position.max(axis=0).tolist()]),relocation_events(moves),admitted)
+                overview_bounds_m=[position.min(axis=0).tolist(),position.max(axis=0).tolist()]),chain(relocation_events(moves),extra_events),admitted)
         summary['kernel_files_sha256']=source_hashes
         path=dest/f'north-{int(quick_seconds)}s.json' 
         path.write_text(json.dumps(summary,indent=2))

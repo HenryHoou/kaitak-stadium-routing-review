@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { walkingSegments } from '../src/replayTrail.js'
+import { crowdNoticeStatus, walkingSegments } from '../src/replayTrail.js'
+
+test('phone receipt, decision and confirmed passage use their own event times', () => {
+  const events = [{kind:'crowd_notice', t:10, accepted:true, suggested:1}, {kind:'pitch_exit', t:22, passage:1}]
+  assert.equal(crowdNoticeStatus(events, 5), '')
+  assert.match(crowdNoticeStatus(events, 12), /accepted/)
+  assert.match(crowdNoticeStatus(events, 22), /walked through/)
+  assert.match(crowdNoticeStatus([{...events[0],accepted:false}], 12), /kept their route/)
+})
 
 // Each endpoint carries the original time, xyz and state. Consecutive pairs
 // are independent line segments, including when the renderer skips a jump.

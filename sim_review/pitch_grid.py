@@ -58,8 +58,8 @@ def build(atlas, graph, xy, areas, field, seats):
     # Connect every coincident receiving cell along both original door lines.
     off = graph['off']; base = np.arange(off[area],off[area+1])
     tree = cKDTree(pts)
-    entry,land = [],[]
-    for gate in pitch['exit_areas']:
+    entry,land,exit_index = [],[],[]
+    for gate_index,gate in enumerate(pitch['exit_areas']):
         line = shapely.transform(shape(gate['geometry']),lambda q:q/u)
         strip = line.buffer(.7)
         candidates = base[shapely.intersects_xy(strip,*xy[base].T)]
@@ -67,7 +67,7 @@ def build(atlas, graph, xy, areas, field, seats):
         for k in candidates:
             for a in tree.query_ball_point(xy[k],.66):
                 if supported(pts[a:a+1],xy[k:k+1])[0]:
-                    entry.append(a);land.append(k)
+                    entry.append(a);land.append(k);exit_index.append(gate_index)
         if len(land)==count: raise ValueError('No supported landing at '+gate['id'])
     entry,land = np.asarray(entry),np.asarray(land)
     crossing = np.maximum(.01,np.linalg.norm(pts[entry]-xy[land],axis=1)/1.25)
@@ -105,5 +105,5 @@ def build(atlas, graph, xy, areas, field, seats):
                 ptr=np.r_[0,np.cumsum(np.bincount(s,minlength=size))],
                 idx=np.r_[dst+start,land][order].astype('i4'),cost=np.r_[cost,crossing][order].astype('f4'),
                 portal=np.r_[np.zeros(len(src),bool),np.ones(len(entry),bool)][order],
-                landing_count=len(landings),
+                landing_count=len(landings), exit_index=np.asarray(exit_index, dtype='i4'),
                 edges=(src, dst, cost, entry, landings, back, crossing))

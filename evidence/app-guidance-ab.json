@@ -1,0 +1,332 @@
+{
+  "comparison": "One paired model run per setting at fixed seeds; no imposed closure or assisted relocation. A receives optional notices and B receives no remote congestion information.",
+  "full_venue_scope": "45,000 concert spectators; the app can affect 11,900 assigned to the pitch through two pitch-to-concourse openings. Static global base routing and the same local avoidance rules in both arms.",
+  "full_venue": {
+    "A": {
+      "people": 45000,
+      "eligible": 11900,
+      "unique_recipients": 10249,
+      "accepted": 5206,
+      "accepted_used_alternative": 5206,
+      "registered_pitch_exits": 11900,
+      "t90_pitch_s": 4743.095291527104,
+      "t100_pitch_s": 6534.763173088128,
+      "t90_transport_s": 6175.846352896913,
+      "t100_transport_s": 7801.43767076488,
+      "relocations": 0,
+      "frames_verified": 782,
+      "max_terminal_error_m": 0.0,
+      "graph_sha256": "43100002afa378037d9eaae651fb4b6a2389189de5d614bbd7fbce362741d219",
+      "movement_sha256": "9d60d9d7d0e0bcd7ec08a8ddcddf1eeb0371c185aebad6a02cca306af6911605",
+      "replay_sha256": "6164b1c68acdc1f08f967c4b7ecadfa19900f6dcafc0ab02dd83b04f492e002e",
+      "checkpoints": {
+        "stadium": {
+          "t_s": 900,
+          "currently_outside": 14104,
+          "ever_observed_outside": 14104
+        },
+        "park": {
+          "t_s": 2400,
+          "currently_outside": 17667,
+          "ever_observed_outside": 17726
+        }
+      }
+    },
+    "B": {
+      "people": 45000,
+      "eligible": 11900,
+      "unique_recipients": 0,
+      "accepted": 0,
+      "accepted_used_alternative": 0,
+      "registered_pitch_exits": 11900,
+      "t90_pitch_s": 7937.698549393468,
+      "t100_pitch_s": 9690.148096201498,
+      "t90_transport_s": 7030.679498099002,
+      "t100_transport_s": 10873.278993568898,
+      "relocations": 0,
+      "frames_verified": 1089,
+      "max_terminal_error_m": 0.0,
+      "graph_sha256": "43100002afa378037d9eaae651fb4b6a2389189de5d614bbd7fbce362741d219",
+      "movement_sha256": "9d60d9d7d0e0bcd7ec08a8ddcddf1eeb0371c185aebad6a02cca306af6911605",
+      "replay_sha256": "35e7eda743ddd9fc3869373adcd8de360ed8f5f33324b411c5749759f119b6c6",
+      "checkpoints": {
+        "stadium": {
+          "t_s": 900,
+          "currently_outside": 14240,
+          "ever_observed_outside": 14240
+        },
+        "park": {
+          "t_s": 2400,
+          "currently_outside": 17905,
+          "ever_observed_outside": 17928
+        }
+      }
+    },
+    "within_pair": {
+      "seated_assigned_and_scheduled_identically": 45000,
+      "accepted_and_actual_passage_differs_from_B": 5206,
+      "accepted_used_suggestion_and_actual_passage_differs_from_B": 5206,
+      "any_pitch_spectator_actual_passage_differs": 5207
+    }
+  },
+  "west_half": {
+    "A": {
+      "scope": "west-half exterior gate stages",
+      "seed": 1,
+      "people": 9899,
+      "named_exit_stages": 4,
+      "initially_matched_sha256": "996f72962e0330566588a86970fe7d527cbd3f353af67345c104db5b9e67ca45",
+      "app": true,
+      "assumptions": {
+        "refresh_s": 15,
+        "individual_acceptance_probability": 0.5,
+        "candidate_nearest_gates": 2,
+        "minimum_expected_gain_s": 10,
+        "forced_gate_closures": 0
+      },
+      "samples": [
+        {
+          "t_s": 60,
+          "exited": 23,
+          "received": 55,
+          "accepted": 27,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 120,
+          "exited": 578,
+          "received": 1883,
+          "accepted": 963,
+          "exited_at_suggested_gate": 14
+        },
+        {
+          "t_s": 180,
+          "exited": 1212,
+          "received": 2530,
+          "accepted": 1281,
+          "exited_at_suggested_gate": 110
+        },
+        {
+          "t_s": 240,
+          "exited": 1820,
+          "received": 2637,
+          "accepted": 1327,
+          "exited_at_suggested_gate": 255
+        },
+        {
+          "t_s": 300,
+          "exited": 2497,
+          "received": 2647,
+          "accepted": 1330,
+          "exited_at_suggested_gate": 412
+        },
+        {
+          "t_s": 360,
+          "exited": 3184,
+          "received": 3225,
+          "accepted": 1623,
+          "exited_at_suggested_gate": 591
+        },
+        {
+          "t_s": 420,
+          "exited": 3814,
+          "received": 3225,
+          "accepted": 1623,
+          "exited_at_suggested_gate": 761
+        },
+        {
+          "t_s": 480,
+          "exited": 4273,
+          "received": 3225,
+          "accepted": 1623,
+          "exited_at_suggested_gate": 860
+        },
+        {
+          "t_s": 540,
+          "exited": 4568,
+          "received": 3225,
+          "accepted": 1623,
+          "exited_at_suggested_gate": 957
+        },
+        {
+          "t_s": 600,
+          "exited": 4856,
+          "received": 3686,
+          "accepted": 1851,
+          "exited_at_suggested_gate": 1075
+        },
+        {
+          "t_s": 660,
+          "exited": 5106,
+          "received": 3686,
+          "accepted": 1851,
+          "exited_at_suggested_gate": 1184
+        },
+        {
+          "t_s": 720,
+          "exited": 5353,
+          "received": 3932,
+          "accepted": 1985,
+          "exited_at_suggested_gate": 1301
+        },
+        {
+          "t_s": 780,
+          "exited": 5638,
+          "received": 4022,
+          "accepted": 2028,
+          "exited_at_suggested_gate": 1428
+        },
+        {
+          "t_s": 840,
+          "exited": 5850,
+          "received": 4104,
+          "accepted": 2073,
+          "exited_at_suggested_gate": 1550
+        },
+        {
+          "t_s": 900,
+          "exited": 6107,
+          "received": 4168,
+          "accepted": 2105,
+          "exited_at_suggested_gate": 1668
+        }
+      ],
+      "last": {
+        "t_s": 900,
+        "exited": 6107,
+        "received": 4168,
+        "accepted": 2105,
+        "exited_at_suggested_gate": 1668
+      }
+    },
+    "B": {
+      "scope": "west-half exterior gate stages",
+      "seed": 1,
+      "people": 9899,
+      "named_exit_stages": 4,
+      "initially_matched_sha256": "996f72962e0330566588a86970fe7d527cbd3f353af67345c104db5b9e67ca45",
+      "app": false,
+      "assumptions": {
+        "refresh_s": 15,
+        "individual_acceptance_probability": 0.5,
+        "candidate_nearest_gates": 2,
+        "minimum_expected_gain_s": 10,
+        "forced_gate_closures": 0
+      },
+      "samples": [
+        {
+          "t_s": 60,
+          "exited": 23,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 120,
+          "exited": 565,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 180,
+          "exited": 1221,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 240,
+          "exited": 1906,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 300,
+          "exited": 2431,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 360,
+          "exited": 2865,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 420,
+          "exited": 3198,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 480,
+          "exited": 3542,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 540,
+          "exited": 3871,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 600,
+          "exited": 4181,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 660,
+          "exited": 4493,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 720,
+          "exited": 4803,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 780,
+          "exited": 5156,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 840,
+          "exited": 5405,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        },
+        {
+          "t_s": 900,
+          "exited": 5605,
+          "received": 0,
+          "accepted": 0,
+          "exited_at_suggested_gate": 0
+        }
+      ],
+      "last": {
+        "t_s": 900,
+        "exited": 5605,
+        "received": 0,
+        "accepted": 0,
+        "exited_at_suggested_gate": 0
+      }
+    }
+  }
+}

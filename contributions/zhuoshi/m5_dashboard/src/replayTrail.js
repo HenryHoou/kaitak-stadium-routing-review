@@ -13,3 +13,11 @@ export function walkingSegments(history, run) {
   }
   return pairs
 }
+
+export function crowdNoticeStatus(events, time) {
+  const notice = events.find(e => e.kind === 'crowd_notice' && e.t <= time)
+  if (!notice) return ''
+  if (!notice.accepted) return ' App suggested a quieter pitch exit. Spectator kept their route.'
+  const passed = events.some(e => e.kind === 'pitch_exit' && e.t >= notice.t && e.t <= time && e.passage === notice.suggested)
+  return passed ? ' Spectator walked through the pitch exit suggested by the app.' : ' Spectator accepted a nearby pitch exit suggested by the app.'
+}
