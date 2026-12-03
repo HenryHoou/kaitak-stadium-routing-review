@@ -27,17 +27,20 @@ def test_cli_only_switches_relocation(tmp_path, monkeypatch):
 
     for arguments in ([], ["--relocation", "on"], ["--relocation", "off"],
                       ["--relocation", "off", "--departure", "prepared"],
-                      ["--relocation", "off", "--departure", "at-end"]):
+                      ["--relocation", "off", "--departure", "at-end"],
+                      ["--relocation", "off", "--routing", "static"]):
         monkeypatch.setattr(sys, "argv", ["sim_review", "--minutes", "4", *arguments])
         runpy.run_module("sim_review.__main__", run_name="__main__")
 
-    default, enabled, disabled, prepared, prompt = calls
+    default, enabled, disabled, prepared, prompt, static = calls
     assert default == enabled
     assert enabled == dict(disabled, relocation_enabled=True)
     assert disabled == dict(adaptive=True, quick_seconds=240, metered=True, steer=True,
-                            assisted=True, record_assisted=True, relocation_enabled=False, departure="waves")
+                            assisted=True, record_assisted=True, relocation_enabled=False,
+                            departure="waves", dynamic_routing=True)
     assert prepared == dict(disabled, departure="prepared")
     assert prompt == dict(disabled, departure="at-end")
+    assert static == dict(disabled, dynamic_routing=False)
 
 
 @pytest.mark.parametrize("moves", [

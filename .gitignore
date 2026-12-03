@@ -14,3 +14,7 @@ m5_dashboard/tools/shots/
 *.blend
 *.blend1
 docs/*.pdf
+/data/
+/runs/
+/recordings/
+/m5_dashboard/public/assembly/

@@ -30,6 +30,7 @@ from contracts.venue import DEFAULT_LAYOUT, M1_OUT, Venue, list_presets, preset_
 from m2_service.core import Rejected, TwinSession
 from m2_service.replays import router as replays
 from m2_service.arrival_replays import router as arrival_replays
+from sim_review.paths import ROOT as COURSE_ASSETS
 from testbed.replay import LIBRARY, ReplayWriter
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -357,6 +358,9 @@ async def ws(sock: WebSocket):
 
 
 app.mount("/m1", StaticFiles(directory=M1_OUT), name="m1")
+assembly_assets = COURSE_ASSETS / "m5_dashboard/public/assembly"
+if assembly_assets.is_dir():
+    app.mount("/assembly", StaticFiles(directory=assembly_assets), name="assembly")
 if DIST.exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 

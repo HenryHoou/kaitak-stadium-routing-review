@@ -369,7 +369,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             x,y,height,done,release,clock,bridge_area,areas,visits,base_n,local_exit,
             adaptive, branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
             preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None,wait_seconds=None,detours=None):
+            ox,oy,grid,origin,previous,waiting,events,lanes=None,wide=None,blocked=None,travel=None,wait_since=None,steer=False,pitch_start=-1,reason_counts=None,wait_seconds=None,detours=None,dynamic_routing=False):
     active=ids.copy()
     budgets=np.full(len(cell),dt)
     flat=grid.reshape(-1)
@@ -387,7 +387,7 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             proposal[at,4]=-1.
             c=cell[i]; e=ep[i]
             r=mode[i]
-            if adaptive and r<0 and e<2 and aim[i]<0 and c<base_n and approaches[e,c]:
+            if adaptive and not dynamic_routing and r<0 and e<2 and aim[i]<0 and c<base_n and approaches[e,c]:
                 free=branch_field[2*e+1,c]-branch_field[2*e,c]+preference[i]
                 quiet_pick[i]=int(free<0)
                 via_delay=delay(c,branch_field[2*e+1],branch_parent[2*e+1],bucket,count,30.)
@@ -503,11 +503,12 @@ def advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ
             duration=max(.008,length/max(speed[i],.04))
             crossed=r>=0 and r%2==1 and areas[c]==bridge_area[e] and areas[j]!=bridge_area[e]
             next_f=branch_field[r-1,j] if crossed else active_field[j]
-            if j==active_parent[c]:
+            if not dynamic_routing and j==active_parent[c]:
                 duration=max(duration,f-next_f)
             else:
                 # A difference of destination costs gives the edge time only
-                # on a shortest-path successor. Detours can be slower edges.
+                # on a static shortest-path successor. Detours and dynamic
+                # congestion fields always use the registered physical duration.
                 duration=max(duration,registered_seconds(c,j,ptr,idx,cost))
             remaining=1-frac[i]
             distance_left=((jx-x[i])**2+(jy-y[i])**2+(z[j]-height[i])**2)**.5
@@ -640,13 +641,17 @@ def transport_outcome(arrival_times, unreachable=0):
 
 
 def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False,record_assisted=False,
-         relocation_enabled=True, departure='waves'):
+         relocation_enabled=True, departure='waves', dynamic_routing=False):
     from pathlib import Path
     from hashlib import sha256
     from .destinations import CERTIFICATE
     registration = CACHE / CERTIFICATE
     graph_digest = sha256(registration.read_bytes()).hexdigest() if registration.is_file() else None
     source_hashes = replay_source_hashes()
+    routing_policy = 'dynamic' if dynamic_routing else 'static'
+    if dynamic_routing:
+        from . import dynamic_routing as dyn
+        source_hashes['dynamic_routing.py'] = sha256(Path(dyn.__file__).read_bytes()).hexdigest()
     for module in (row_passage, step_transfers):
         path = Path(module.__file__)
         source_hashes[path.name] = sha256(path.read_bytes()).hexdigest()
@@ -695,13 +700,17 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         mode_name = 'connected-recovery' if relocation_enabled else 'without-relocation'
         if departure != 'waves':
             mode_name += '-' + departure
+        if dynamic_routing:
+            mode_name += '-dynamic'
         dest=dest/'assisted-waves'/mode_name
+    elif dynamic_routing:
+        dest=dest/'dynamic'
     if record_assisted:
         if not assisted:raise ValueError('Recording this trial requires assisted waves')
         dest=dest/f'recorded-{int(quick_seconds)}s'
     dest.mkdir(parents=True,exist_ok=True)
     if assisted:
-        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',layout='north_end',inputs=source_hashes,people=m,**departure_spec,destination_seed=7,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
+        (dest/'trial-spec.json').write_text(json.dumps(dict(question=f'How many reach assigned transport within {quick_seconds:g} seconds?',layout='north_end',routing_policy=routing_policy,inputs=source_hashes,people=m,**departure_spec,destination_seed=7,relocation_enabled=relocation_enabled,stuck_s=120 if relocation_enabled else None,recovery_search='Connected ordinary walking surfaces, including ramps; spare landing and onward step' if relocation_enabled else None,seconds=quick_seconds,wall_budget_s=600,acceptance='All identities accounted for, cell limit two, only assigned transport arrivals counted, assisted arrivals separately identified; report incomplete at time limit.'),indent=2))
     atlas=json.loads((MODEL/'Arrival-event-north_end-area-atlas.json').read_bytes())
     recorder=None
     if record_assisted:
@@ -711,7 +720,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
                  if relocation_enabled else 'Assisted relocation is disabled.')
         recorder=Recording([dict(p,release_s=float(t)) for p,t in zip(people,rel)],ep,atlas,
                            directory=OUT.parent/'assembly-arrivals'/f'north-{mode_name}-{int(quick_seconds)}s',
-                           metadata=dict(assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled, **departure_spec,
+                           metadata=dict(routing_policy=routing_policy, movement_source_sha256=source_hashes, assisted_scenario=relocation_enabled, relocation_enabled=relocation_enabled, **departure_spec,
                                          graph_registration_sha256=graph_digest,
                                          relocation_event_log_complete=True,
                                          relocation_event_timing='after_frame_at_same_time', operating_note=note))
@@ -810,8 +819,19 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
     unserved = int(unreachable.sum())
     if recorder:
         recorder.set_unreachable(unreachable)
-    print('Starting full run, adaptive =',adaptive,flush=True)
+    print('Starting full run, adaptive =',adaptive,'dynamic_routing =',dynamic_routing,flush=True)
     sim_t=0.;dt=.5
+    router=None;replan_steps=0
+    if dynamic_routing:
+        if not field.flags.writeable:
+            field=field.copy()
+            parent=parent.copy()
+        router=dyn.DynamicRouter(
+            base_n,xy,z,areas,ptr,idx,cost,portal,field,
+            pitch=pitch if (adaptive and assisted) else None,
+            pitch_start=pitch_start,
+        )
+        replan_steps=max(1,int(round(router.interval_s/dt)))
     limit_s=quick_seconds
     nstep=int(limit_s/dt)+1 if limit_s>0 else 21601
     for step in range(nstep):
@@ -862,6 +882,9 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             print("Simulated minutes", sim_t/60, json.dumps(frames_summary[-1]), flush=True)
         if step==nstep-1 or finished:break
         if not len(ids):continue
+        if router is not None and step>0 and step%replan_steps==0:
+            unfinished_mask=reachable&np.isnan(done)
+            router.update(x[ids],y[ids],height[ids],ep[unfinished_mask],field,parent)
         order_rng.shuffle(ids)
         # Among walkers competing for a vacancy now, serve the longest wait
         # first. Equal waits retain the seeded shuffle. No future cell is held.
@@ -878,7 +901,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         advance(ids,cell,frac,aim,ep,speed,xy,z,field,parent,ptr,idx,cost,portal,occ,dt,x,y,height,done,rel,sim_t,bridge,areas,visits,base_n,local_exit,
                 adaptive,branch_field,branch_parent,approaches,mode,station_pick,choice_time,quiet_pick,
                 preference,bucket,count,start_cell,seat_row,seat_ptr,target,aisle,seat_stats,
-                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts,wait_seconds,detours)
+                ox,oy,grid,origin,previous,waiting,events,lanes,wide,blocked,travel,wait_since,steer,pitch_start,reason_counts,wait_seconds,detours,dynamic_routing)
         # Retain bounded soft separation within the same open grid cell. Narrow
         # source triangles use their exact path and the measured local density.
         sel=ids[(cell[ids]<base_n)&(aim[ids]>=0)&np.isnan(done[ids])]
@@ -898,6 +921,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
         outcome = transport_outcome(done, unserved)
         summary=dict(local_retargets=int(events[5]),mid_edge_retargets=int(events[6]),people=m,sim_s=sim_t,**outcome,
                      graph_registration_sha256=graph_digest,local_detours_planned=int(detours[2][0]),
+                     dynamic_routing=dynamic_routing,dynamic_replans=int(router.replan_count) if router is not None else 0,
                      unreachable_assignment=unserved,
                      max_active_per_cell=measured_peak,cell_size_m=RES,height_band_m=HEIGHT_BAND,
                      checked_steps=checked_steps,nonempty_steps=nonempty_steps,max_active_per_1_5m_bin=density_peak,
@@ -928,7 +952,7 @@ def main(adaptive=False,quick_seconds=0,metered=False,steer=False,assisted=False
             summary.update(relocation_enabled=relocation_enabled,relocations=len(moves),people_relocated=int(rescued.sum()),arrived_after_relocation=int(np.sum(rescued & np.isfinite(done))),arrived_without_relocation=int(np.sum(~rescued & np.isfinite(done))))
         summary['state_file']=snapshot.name
         if record_assisted:
-            recorder.finish(dict(people=m,**outcome,sim_s=sim_t,unreachable_assignment=unserved,relocations=len(moves),relocation_enabled=relocation_enabled,
+            recorder.finish(dict(people=m,routing_policy=routing_policy,**outcome,sim_s=sim_t,unreachable_assignment=unserved,relocations=len(moves),relocation_enabled=relocation_enabled,
                 overview_bounds_m=[position.min(axis=0).tolist(),position.max(axis=0).tolist()]),relocation_events(moves),admitted)
         summary['kernel_files_sha256']=source_hashes
         path=dest/f'north-{int(quick_seconds)}s.json' 
@@ -1062,10 +1086,12 @@ if __name__=='__main__':
     parser.add_argument('--record-assisted',action='store_true')
     parser.add_argument('--relocation',choices=('on','off'),default='on')
     parser.add_argument('--departure', choices=('waves','at-end','prepared'), default='waves')
+    parser.add_argument('--routing', choices=('dynamic','static'), default='dynamic')
     args=parser.parse_args()
     if args.quick_seconds<0:parser.error('Duration must be nonnegative.')
     set_num_threads(8);main(args.adaptive,args.quick_seconds,args.metered_bowl,args.local_steering,args.assisted_waves,args.record_assisted,
-                            relocation_enabled=args.relocation=='on', departure=args.departure)
+                            relocation_enabled=args.relocation=='on', departure=args.departure,
+                            dynamic_routing=args.routing=='dynamic')
 
 
 

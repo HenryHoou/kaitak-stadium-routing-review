@@ -1,0 +1,1 @@
+"""Full-venue pedestrian simulation."""

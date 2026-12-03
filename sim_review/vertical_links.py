@@ -102,7 +102,7 @@ def escalators(atlas, vertical, names, owners, xy, z, resolution, ride_speed):
             continue
         length = np.linalg.norm(np.subtract(terminals[0]["xy"], terminals[1]["xy"])) / units
         width = max(.9, float(flight.get("full_source_area_m2", 0.)) / max(.5, length))
-        lanes = max(1, min(12, int(width / resolution)))
+        lanes = max(1, min(12, int(round(width / resolution))))
         options = []
         named_floors = [set(), set()]  # uphill and downhill end respectively
         for t in transfers[flight["id"]]:
@@ -146,8 +146,9 @@ def escalators(atlas, vertical, names, owners, xy, z, resolution, ride_speed):
                 for kb in np.unique(owners[low]):
                     if ka == kb:
                         continue
-                    a = high[owners[high] == ka][:lanes*2]
-                    b = low[owners[low] == kb][:lanes*2]
+                    pool = max(lanes * 8, 24)
+                    a = high[owners[high] == ka][:pool]
+                    b = low[owners[low] == kb][:pool]
                     corridor = shapely.union_all([support, floor[ka].intersection(ends[0][0]),
                                                   floor[kb].intersection(ends[1][0])]).buffer(.015*units)
                     aa, bb = np.meshgrid(a, b, indexing="ij")

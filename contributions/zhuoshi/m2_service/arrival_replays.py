@@ -20,8 +20,9 @@ router=APIRouter(prefix='/api/assembly-arrivals')
 def catalogue():
     paths=set(ROOT.rglob('arrival-replay.sqlite'))
     if ROOT == DEFAULT_ROOT:
-        for directory in (PACKAGE_ROOT / 'recordings', PACKAGE_ROOT / 'runs' / 'assembly-arrivals'):
-            paths.update(directory.rglob('arrival-replay.sqlite'))
+        for base in (PACKAGE_ROOT, PACKAGE_ROOT.parents[1]):
+            for directory in (base / 'recordings', base / 'runs' / 'assembly-arrivals'):
+                paths.update(directory.rglob('arrival-replay.sqlite'))
     return {hashlib.sha256(str(p.resolve()).encode()).hexdigest()[:24]:p for p in paths}
 
 

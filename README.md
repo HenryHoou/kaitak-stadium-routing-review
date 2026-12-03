@@ -1,5 +1,7 @@
 # 启德主场馆 · 全场散场模拟
 
+全场动态寻路模拟器已整合到根目录的 `sim_review/`。本次用新图重跑 45,000 人北舞台演唱会场景，并将实际三维轨迹导出为带中文计时和人数统计的视频。[下载 MP4 视频](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/routing-review-v5/kaitak-routing-review-v5.mp4) · [下载交互回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/routing-review-v5/routing-review-v5-prepared-replay.zip) · [中文交接与根目录运行命令](docs/full-venue-routing.md)
+
 v4 分别统计第 15 分钟已在主场馆外、第 40 分钟已在连续园区外，以及到达指定交通终点的人数。参照来自 2025 年 2 月 4 日的足球演练，模型沿用课程的 45,000 人演唱会布局，并恢复了原始需求中的逐人出发时刻。[政府演练记录](https://www.info.gov.hk/gia/general/202502/05/P2025020500029.htm) · [中文交接说明与复现命令](contributions/zhuoshi/HANDOFF.zh-CN.md)
 
 [下载 v4 全场 3D 回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/egress-review-v4/egress-review-v4-prepared-replay.zip) · [v3 速度修订版回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/speed-review-v3/speed-review-v3-off-600min-replay.zip) · [v2 终点与楼面修订版回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/model-review-v2/model-review-v2-off-600min-replay.zip) · [v1 辅助模式回放](https://github.com/HenryHoou/kaitak-stadium-routing-review/releases/download/full-venue-v1/full-venue-replay.zip) · [Zhuoshi 的原始课程交付](https://github.com/tranhmor/kaitak-stadium-twin/pull/1)

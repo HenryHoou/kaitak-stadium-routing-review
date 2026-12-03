@@ -10,7 +10,8 @@ def test_catalogue_finds_generated_archived_and_legacy_runs(tmp_path, monkeypatc
     package = tmp_path / "contributions" / "zhuoshi"
     legacy = package.parent / "zhuoshi-runs" / "assembly-arrivals"
     custom = tmp_path / "external"
-    roots = (legacy, package / "recordings", package / "runs" / "assembly-arrivals", custom)
+    roots = (legacy, package / "recordings", package / "runs" / "assembly-arrivals",
+             tmp_path / "recordings", tmp_path / "runs" / "assembly-arrivals", custom)
     files = []
     for directory in roots:
         recording = directory / "example" / "arrival-replay.sqlite"
@@ -21,10 +22,10 @@ def test_catalogue_finds_generated_archived_and_legacy_runs(tmp_path, monkeypatc
     monkeypatch.setattr(arrival_replays, "PACKAGE_ROOT", package)
     monkeypatch.setattr(arrival_replays, "DEFAULT_ROOT", legacy)
     monkeypatch.setattr(arrival_replays, "ROOT", legacy)
-    assert set(arrival_replays.catalogue().values()) == set(files[:3])
+    assert set(arrival_replays.catalogue().values()) == set(files[:-1])
 
     monkeypatch.setattr(arrival_replays, "ROOT", custom)
-    assert set(arrival_replays.catalogue().values()) == {files[3]}
+    assert set(arrival_replays.catalogue().values()) == {files[-1]}
 
 
 @pytest.fixture

@@ -1,5 +1,7 @@
 # Kai Tak Stadium · Zhuoshi's handoff
 
+The full-venue simulator now lives in the repository root under `sim_review/`. The original course entry point still works. [MP4 video, interactive replay and root-level instructions](../../docs/full-venue-routing.md)
+
 [中文交接与演示步骤](HANDOFF.zh-CN.md)
 
 This standalone course package contains the roadmap testbed for the west half and the later full-precinct simulation. Run the commands below from the directory containing this README. In the team repository that directory is `contributions/zhuoshi`. Both versions share the local dashboard. The parent repository keeps its own application and dependencies.

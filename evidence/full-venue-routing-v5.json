@@ -1,0 +1,87 @@
+{
+  "source_pr": "https://github.com/HenryHoou/kaitak-stadium-routing-review/pull/1",
+  "pr_head": "56198aa15723928140cb7088b5ec93fca1fc7924",
+  "baseline": "egress-review-v4",
+  "scenario": "45,000 people, north-stage concert, prepared individual departures, assigned transport endpoints, no assisted relocation.",
+  "results": {
+    "observed_s": 5778.5,
+    "t90_s": 4325.616581712816,
+    "t100_s": 5778.234883669555,
+    "frames": 579,
+    "people": 45000,
+    "arrived": 45000,
+    "relocations": 0,
+    "graph_registration_sha256": "43100002afa378037d9eaae651fb4b6a2389189de5d614bbd7fbce362741d219",
+    "routing_policy": "dynamic",
+    "dynamic_replans": 385,
+    "boundary_milestones": [
+      {
+        "t_s": 900,
+        "label": "Stadium exterior",
+        "outside_now": 25402,
+        "observed_first_exits": 25676
+      },
+      {
+        "t_s": 2400,
+        "label": "Contiguous sports park exterior",
+        "outside_now": 35657,
+        "observed_first_exits": 36160
+      }
+    ]
+  },
+  "individual_validation": {
+    "checks": {
+      "900": {
+        "scheduled": 45000,
+        "admitted": 44699,
+        "reached_local_concourse": 40849,
+        "transport_arrivals": 2168
+      },
+      "2400": {
+        "scheduled": 45000,
+        "admitted": 45000,
+        "reached_local_concourse": 45000,
+        "transport_arrivals": 21087
+      }
+    },
+    "final_frame_s": 5778.5,
+    "frames": 579,
+    "total": 45000,
+    "at_assigned_destination": 45000,
+    "t90_s": 4325.616581712816,
+    "t100_s": 5778.234883669555,
+    "relocations": 0,
+    "max_terminal_coordinate_error_m": 0.0,
+    "archive_sha256": "c80e66fb8aa49f362b969f82d72b3cfcfe65362a50a90ba146c2afecc5a5fe3d"
+  },
+  "source_floor_check": {
+    "flat_surfaces": 783,
+    "flat_centers": 1426252,
+    "owner_mismatches": 0,
+    "invalid_polygons": 0,
+    "unchecked_centers": 0,
+    "outside_centers": 0,
+    "max_outside_m": 0.0,
+    "model_units_per_metre": 0.4256229246748016
+  },
+  "replay": {
+    "filename": "routing-review-v5-prepared-replay.zip",
+    "bytes": 160156653,
+    "sha256": "7e7f1d063c80b726b630c9c97c7d01e9dfde355cd660134d8056746aafc52b4c"
+  },
+  "mp4": {
+    "filename": "kaitak-routing-review-v5.mp4",
+    "sha256": "ca911316aaa09c8af6a73b96c0034d0cd1d6235f08d94891c383d34f37be6546",
+    "bytes": 22736686,
+    "codec": "H.264",
+    "dimensions": [
+      1600,
+      900
+    ],
+    "fps": 24,
+    "audio": false,
+    "frames": 1314,
+    "duration_s": 54.75,
+    "source_sqlite_sha256": "c80e66fb8aa49f362b969f82d72b3cfcfe65362a50a90ba146c2afecc5a5fe3d"
+  }
+}
